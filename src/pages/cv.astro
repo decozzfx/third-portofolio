@@ -1,0 +1,34 @@
+---
+import Base from "../layouts/Base.astro";
+
+const CV_URL = encodeURI("/CV - Moch Fathurrozi.pdf");
+---
+
+<Base
+  title="CV — decoz"
+  description="CV Moch Fathurrozi (decoz), web developer."
+>
+  <section class="section">
+    <div class="wrap">
+      <h1>CV</h1>
+      <p>
+        <a class="btn sm" href={CV_URL} download>
+          Unduh CV (PDF)
+        </a>
+      </p>
+      <iframe src={CV_URL} title="CV Moch Fathurrozi"></iframe>
+    </div>
+  </section>
+</Base>
+
+<style>
+  p {
+    margin: 16px 0 24px;
+  }
+  iframe {
+    width: 100%;
+    height: 80vh;
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+  }
+</style>

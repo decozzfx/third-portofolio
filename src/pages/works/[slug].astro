@@ -1,0 +1,221 @@
+---
+import type { GetStaticPaths } from "astro";
+import Base from "../../layouts/Base.astro";
+import { works, getWorkBySlug } from "../../data/works";
+import { readPublicImageSize, smallVariant } from "../../data/image-size";
+import WaCta from "../../components/WaCta.astro";
+
+export const getStaticPaths = (() =>
+  works.map((w) => ({ params: { slug: w.slug } }))) satisfies GetStaticPaths;
+
+const work = getWorkBySlug(Astro.params.slug!)!;
+const description =
+  work.description.length <= 160
+    ? work.description
+    : work.description.slice(0, 160).replace(/\s+\S*$/, "") + "…";
+const measured = work.images.map((src, index) => {
+  const size = readPublicImageSize(src);
+  const portrait = !!size && size.height > size.width * 1.2;
+  const small = smallVariant(src, size?.width);
+  const srcset = small ? `${small} 800w, ${src} ${size!.width}w` : undefined;
+  return { src, size, portrait, index, srcset };
+});
+// Display order = wide first, then phones; `index` keeps the original position for canvas deep links.
+const shots = [
+  ...measured.filter((s) => !s.portrait),
+  ...measured.filter((s) => s.portrait),
+].map((s) => ({ ...s, alt: `${work.title} — layar ${s.index + 1}` }));
+const wide = shots.filter((s) => !s.portrait);
+const phones = shots.filter((s) => s.portrait);
+const [lead, ...restWide] = wide;
+// DOM order: lead, wide grid, phone tiles. First one gets eager loading.
+const firstSrc = (lead ?? phones[0]).src;
+// Matches .lead (max 1100px) and .wide (two columns inside the 1160px wrap, one under 720px).
+const LEAD_SIZES = "(min-width: 1160px) 1100px, 100vw";
+const WIDE_SIZES = "(min-width: 1160px) 568px, (min-width: 721px) 50vw, 100vw";
+// Only very large portrait shots (full-page captures) have a srcset.
+const PHONE_SIZES = "(min-width: 721px) 260px, 50vw";
+const canvasHref = (index: number) => `/prototype/${work.slug}?f=${index}`;
+const prefill = `Halo kak, saya lihat karya ${work.title}, mau bikin yang mirip untuk usaha saya.`;
+const links =
+  typeof work.website === "string"
+    ? [{ label: "Kunjungi website", url: work.website }]
+    : (work.website ?? []);
+---
+
+<Base
+  title={`${work.title} — decoz`}
+  description={description}
+  image={work.images[0]}
+>
+  <article class="section">
+    <div class="wrap">
+      <p class="meta">
+        {work.platform} · {work.year}
+      </p>
+      <h1>{work.title}</h1>
+      <p class="desc">{work.description}</p>
+      {links.length > 0 && (
+        <p class="links">
+          {links.map((l) => (
+            <a
+              class="link"
+              href={l.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {l.label} ↗
+            </a>
+          ))}
+        </p>
+      )}
+      {work.video && (
+        <video
+          src={work.video}
+          poster={work.images[0]}
+          id="work-video"
+          muted
+          loop
+          playsinline
+          controls
+          preload="metadata"
+        />
+      )}
+      <div class="gallery" id="work-gallery">
+        {lead && (
+          <a class="shot lead" href={canvasHref(lead.index)}>
+            <img src={lead.src} srcset={lead.srcset} sizes={lead.srcset && LEAD_SIZES} width={lead.size?.width} height={lead.size?.height} alt={lead.alt} loading="eager" fetchpriority="high" />
+          </a>
+        )}
+        {restWide.length > 0 && (
+          <div class="wide">
+            {restWide.map((s) => (
+              <a class="shot" href={canvasHref(s.index)}>
+                <img src={s.src} srcset={s.srcset} sizes={s.srcset && WIDE_SIZES} width={s.size?.width} height={s.size?.height} alt={s.alt} loading="lazy" />
+              </a>
+            ))}
+          </div>
+        )}
+        {phones.length > 0 && (
+          <div class="phones">
+            {phones.map((s) => (
+              <a class="shot" href={canvasHref(s.index)}>
+                <img
+                  src={s.src}
+                  srcset={s.srcset}
+                  sizes={s.srcset && PHONE_SIZES}
+                  width={s.size?.width}
+                  height={s.size?.height}
+                  alt={s.alt}
+                  loading={s.src === firstSrc ? "eager" : "lazy"}
+                  fetchpriority={s.src === firstSrc ? "high" : undefined}
+                />
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+      <p class="canvas">
+        <a class="link" href={`/prototype/${work.slug}`}>Lihat semua layar di canvas →</a>
+      </p>
+      <aside class="closing" aria-labelledby="work-cta-h">
+        <h2 id="work-cta-h">Mau dibikinin yang kayak gini?</h2>
+        <WaCta location="work-detail-bottom" prefill={prefill} />
+      </aside>
+    </div>
+  </article>
+</Base>
+
+<script>
+  const video = document.getElementById(
+    "work-video",
+  ) as HTMLVideoElement | null;
+  if (video && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    video.play().catch(() => {});
+  }
+</script>
+
+<style>
+  .meta {
+    color: var(--ink-2);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .desc {
+    margin-top: 16px;
+    color: var(--ink-2);
+    font-size: 1.1875rem;
+    max-width: 62ch;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    margin-top: 16px;
+  }
+  video,
+  .shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+  }
+  video {
+    margin-top: 36px;
+  }
+  .gallery {
+    display: grid;
+    gap: 24px;
+    margin-top: 36px;
+  }
+  .shot {
+    display: block;
+    border-radius: var(--r-card);
+  }
+  .shot:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .lead {
+    max-width: 1100px;
+  }
+  .wide {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+  /* Phone tiles never exceed 260px, well under the 728px native width. */
+  .phones {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 260px));
+    gap: 20px;
+    justify-content: start;
+  }
+  .canvas {
+    margin-top: 24px;
+  }
+  .closing {
+    margin-top: clamp(56px, 8vw, 104px);
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .closing h2 {
+    font-size: var(--fs-h2);
+  }
+
+  @media (max-width: 720px) {
+    .wide {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .phones {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+  }
+</style>

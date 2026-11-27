@@ -1,0 +1,1060 @@
+---
+import WaCta from "../WaCta.astro";
+import {
+  HERO_THUMBS,
+  HERO_WORKS,
+  ROTATING_WORDS,
+  TRUSTED,
+} from "../../data/hero";
+import { works } from "../../data/works";
+
+const EAGER_CARDS = 5;
+---
+
+<section id="hero" class="hero" aria-label="Pengantar">
+  <div class="inner">
+    <div class="d-grid">
+      <div class="copy">
+        <p class="eyebrow">
+          <span class="av" aria-hidden="true">D</span><span><b>Decoz</b> · Solusi digital untuk usaha</span>
+        </p>
+
+        <h1 data-words={JSON.stringify(ROTATING_WORDS)}>
+          <span class="sr"
+            >Biar kasir-mu jalan rapi, kami yang cariin solusinya.</span
+          >
+          <span aria-hidden="true"
+            >Biar <span class="rotwrap"
+              ><span class="rot" id="rot"
+                ><span class="live"
+                  ><span class="w" data-draw
+                    ><span class="t" id="rotT">kasir</span><i class="caret"
+                    ></i><svg
+                      class="ul pen"
+                      viewBox="0 0 100 10"
+                      preserveAspectRatio="none"
+                      ><path pathLength="1" d="M0 6 Q30 2 52 5 T100 4"
+                      ></path></svg
+                    ></span
+                  >-mu,</span
+                ></span
+              ></span
+            > jalan rapi, kami yang cariin solusinya.</span
+          >
+        </h1>
+
+        <p class="sub">
+          Dari kasir laundry, ERP distributor, sampai toko voucher game — kami
+          bikin sistem yang langsung kepake. Prototype-nya gratis, bayar nanti
+          kalau udah cocok.
+        </p>
+
+        <div class="cta-row">
+          <WaCta size="hero" fullOnMobile data-wa-hero location="hero" />
+          <a class="link" href="#karya">Lihat hasil kerja ↓</a>
+        </div>
+
+        <p class="price-line"><b>Mulai Rp190rb</b></p>
+        <ol
+          class="process"
+          aria-label="Alur kerja: chat, prototype, DP, jadi"
+          data-draw
+        >
+          <li class="st s-chat"><b>1</b>Chat</li>
+          <li class="arr" aria-hidden="true">
+            <svg viewBox="0 0 18 10"
+              ><path d="M1 6 C5 3 9 8 16 5 M12 2 L16 5 L12 8"></path></svg
+            >
+          </li>
+          <li class="st s-proto">
+            <b>2</b><span>Prototype<span class="gr"> gratis</span></span>
+            <span class="pnote" aria-hidden="true"
+              ><svg viewBox="0 0 22 30"
+                ><use href="#arr-up-s" class="pen"></use></svg
+              ><span class="note note-text" style="--d:.5s"
+                >prototype gratis, bayar nanti</span
+              ></span
+            >
+          </li>
+          <li class="arr" aria-hidden="true">
+            <svg viewBox="0 0 18 10"
+              ><path d="M1 5 C5 8 9 2 16 5 M12 2 L16 5 L12 8"></path></svg
+            >
+          </li>
+          <li class="st s-dp"><b>3</b>DP</li>
+          <li class="arr" aria-hidden="true">
+            <svg viewBox="0 0 18 10"
+              ><path d="M1 6 C5 3 9 8 16 5 M12 2 L16 5 L12 8"></path></svg
+            >
+          </li>
+          <li class="st s-done"><b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg></b>Jadi</li>
+        </ol>
+
+        <div class="proof">
+          <span class="stack" aria-hidden="true">
+            {
+              HERO_THUMBS.map((src) => (
+                <img src={src} width="96" height="96" alt="" loading="lazy" />
+              ))
+            }
+          </span>
+          <p class="t">
+            <b>{works.length} aplikasi</b> pernah kami kerjain<small
+              >4+ tahun pengalaman</small
+            >
+          </p>
+        </div>
+
+        <ul class="chips">
+          {
+            ["Trusted", "Fast delivery", "Happy clients"].map((label) => (
+              <li>
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="m3 8.5 3.2 3.2L13 4.8" />
+                </svg>
+                {label}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="rcol">
+        <div class="note-g" data-draw>
+          <span class="note note-text">beberapa aplikasi yang udah jalan</span
+          ><svg class="pen" viewBox="0 0 80 40" aria-hidden="true"
+            ><use href="#arr-right"></use></svg
+          >
+        </div>
+        <div
+          class="gal"
+          id="gal"
+          tabindex="0"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Contoh aplikasi yang pernah kami kerjain. Gunakan panah kiri dan kanan untuk menggeser."
+        >
+          {
+            HERO_WORKS.map((w, i) => {
+              const loading = i < EAGER_CARDS ? "eager" : "lazy";
+              return (
+                <a
+                  class="gc"
+                  href={`/works/${w.slug}`}
+                  draggable="false"
+                  aria-label={`${w.title}, ${w.type}. Lihat detail`}
+                >
+                  <span class="face" style={w.tint ? `--tint:${w.tint}` : undefined}>
+                    {w.img && (
+                      <img
+                        class="shot"
+                        src={w.img.src}
+                        width={w.img.w}
+                        height={w.img.h}
+                        alt=""
+                        loading={loading}
+                        fetchpriority={i === 0 ? "high" : undefined}
+                        draggable="false"
+                      />
+                    )}
+                    {w.pics?.map((p) => (
+                      <span
+                        class:list={["pic", { phone: p.phone }]}
+                        style={`left:${p.l};top:${p.t};${
+                          p.phone
+                            ? `height:${p.size};aspect-ratio:${p.w}/${p.h};width:auto`
+                            : `width:${p.size};aspect-ratio:${p.w}/${p.h};height:auto`
+                        };--r:${p.r}`}
+                      >
+                        <img
+                          src={p.src}
+                          width={p.w}
+                          height={p.h}
+                          alt=""
+                          loading={loading}
+                          draggable="false"
+                        />
+                      </span>
+                    ))}
+                    <span class="pill" aria-hidden="true">
+                      {w.title} →
+                    </span>
+                  </span>
+                  <span class="cap" aria-hidden="true">
+                    <b>{w.title}</b>
+                    <span>· {w.type}</span>
+                  </span>
+                </a>
+              );
+            })
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trusted" aria-labelledby="trusted-lab">
+  <div class="w">
+    <p class="lab" id="trusted-lab" data-reveal>Pernah dipercaya</p>
+    <ul class="names">
+      {
+        TRUSTED.map((name, i) => (
+          <li data-reveal style={`--i:${i + 1}`}>{name}</li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .hero {
+    --hero-h: calc(100svh - var(--bar-h));
+    position: relative;
+    min-height: var(--hero-h);
+    display: flex;
+    flex-direction: column;
+    overflow-x: clip;
+  }
+  .inner {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 8px var(--pad) 28px;
+  }
+  .d-grid {
+    display: grid;
+    gap: 36px;
+    width: 100%;
+    align-items: center;
+  }
+  @media (min-width: 960px) {
+    .d-grid {
+      grid-template-columns: 46fr 54fr;
+      gap: 40px;
+    }
+  }
+  @media (min-width: 1100px) {
+    .d-grid {
+      grid-template-columns: 42fr 58fr;
+    }
+  }
+  .copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--gap, 18px);
+    --gap: clamp(14px, 2.3vh, 26px);
+    min-width: 0;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 14px 4px 4px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-pill);
+    background: rgba(255, 255, 255, 0.55);
+    font-size: 0.8125rem;
+    color: var(--ink-2);
+    font-weight: 500;
+  }
+  .eyebrow .av {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--bg);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 0.8125rem;
+  }
+  .eyebrow b {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  h1 {
+    font-size: var(--fs-h1);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+    /* first-paint fallback for the JS-measured height (tallest word state) */
+    min-height: 4.48em;
+  }
+  @media (min-width: 481px) {
+    h1 {
+      min-height: 3.36em;
+    }
+  }
+  @media (min-width: 720px) {
+    h1 {
+      min-height: 2.24em;
+    }
+  }
+  @media (min-width: 960px) {
+    h1 {
+      min-height: 3.36em;
+    }
+  }
+  .rot {
+    display: inline;
+  }
+  .rot .live {
+    white-space: nowrap;
+    color: var(--accent);
+  }
+  .rotwrap {
+    white-space: nowrap;
+  }
+  .rot .w {
+    position: relative;
+    display: inline-block;
+    min-width: 0.3em;
+  }
+  /* typed characters are injected by the script, so they carry no scope attribute */
+  .rot :global(.ch) {
+    display: inline-block;
+    white-space: pre;
+    animation: ch 0.12s ease-out both;
+  }
+  @keyframes ch {
+    from {
+      opacity: 0;
+      transform: translateY(0.15em);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .rot .ul {
+    position: absolute;
+    left: -2px;
+    right: -3px;
+    bottom: -0.2em;
+    width: calc(100% + 5px);
+    height: 0.3em;
+    overflow: visible;
+    stroke: var(--accent);
+  }
+  .sub {
+    font-size: var(--fs-sub);
+    color: var(--ink-2);
+    max-width: 44ch;
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 24px;
+  }
+  .price-line {
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+    margin-top: -8px;
+    white-space: nowrap;
+  }
+  .price-line b {
+    color: var(--ink);
+    font-weight: 700;
+  }
+  @media (max-width: 480px) {
+    .price-line {
+      font-size: 0.875rem;
+    }
+  }
+
+  .process {
+    position: relative;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    margin: 0 0 34px;
+    list-style: none;
+  }
+  .process li.st {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 12px 5px 5px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: var(--r-pill);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .process li.st b {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--bg);
+    display: grid;
+    place-items: center;
+    font-size: 0.6875rem;
+  }
+  /* each step owns a colour so the row reads as a journey; text pairs are >= 4.5:1 */
+  .process li.s-chat {
+    background: var(--wa-soft);
+    border-color: var(--wa-line);
+    color: var(--wa-dark);
+  }
+  .process li.s-chat b {
+    background: var(--wa-dark);
+    color: #fff;
+  }
+  .process li.s-proto {
+    padding: 6px 15px 6px 6px;
+    background: var(--accent-soft);
+    border: 1.5px solid var(--accent);
+    color: var(--accent-dark);
+    font-size: 0.875rem;
+    font-weight: 700;
+    box-shadow: 0 8px 16px -10px rgba(185, 71, 42, 0.6);
+  }
+  .process li.s-proto b {
+    width: 22px;
+    height: 22px;
+    background: var(--accent);
+    color: #fff;
+  }
+  .process li.s-dp {
+    background: var(--amber-soft);
+    border-color: var(--amber-line);
+    color: var(--amber);
+  }
+  .process li.s-dp b {
+    background: var(--amber);
+    color: #fff;
+  }
+  .process li.s-done {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+  }
+  .process li.s-done b {
+    background: var(--bg);
+    color: var(--ink);
+  }
+  .process li.s-done b svg {
+    width: 12px;
+    height: 12px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .process li.arr {
+    display: inline-flex;
+    color: var(--ink-3);
+  }
+  .process li.arr svg {
+    width: 18px;
+    height: 10px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .process .pnote {
+    position: absolute;
+    left: 4px;
+    top: calc(100% + 4px);
+    display: flex;
+    align-items: flex-start;
+    gap: 2px;
+    pointer-events: none;
+  }
+  .process .pnote .note {
+    font-size: 1.25rem;
+    white-space: nowrap;
+    margin-top: 12px;
+  }
+  .process .pnote svg {
+    width: 22px;
+    height: 30px;
+    overflow: visible;
+  }
+
+  .proof {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .stack {
+    display: flex;
+  }
+  .stack img {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: 2px solid var(--bg);
+    box-shadow: 0 1px 3px rgba(23, 21, 15, 0.22);
+    object-fit: cover;
+    background: #fff;
+  }
+  .stack img + img {
+    margin-left: -11px;
+  }
+  .proof .t {
+    font-size: 0.875rem;
+    color: var(--ink-2);
+    line-height: 1.35;
+  }
+  .proof .t b {
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .proof .t small {
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--ink-3);
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+  }
+  .chips li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px 5px 8px;
+    border-radius: var(--r-pill);
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.5);
+    font-size: 0.8125rem;
+    color: var(--ink-2);
+    font-weight: 500;
+  }
+  .chips svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: var(--wa);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* gallery: depth stack */
+  .rcol {
+    position: relative;
+    min-width: 0;
+  }
+  .note-g {
+    position: relative;
+    left: 12px;
+    z-index: 6;
+    margin-bottom: 14px; /* in flow: the arrow tip hangs below the box */
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    pointer-events: none;
+  }
+  .note-g .pen {
+    width: 52px;
+    height: 28px;
+    overflow: visible;
+    transform: rotate(28deg) translateY(10px);
+  }
+  .gal {
+    position: relative;
+    overflow: hidden;
+    margin-right: calc(-1 * var(--pad));
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    height: 340px;
+  }
+  @media (min-width: 720px) {
+    .gal {
+      height: clamp(460px, calc(var(--hero-h) * 0.82), 1100px);
+    }
+  }
+  .gc {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: block;
+    will-change: transform, opacity;
+    text-decoration: none;
+    color: inherit;
+    -webkit-user-drag: none;
+    transition: filter 0.3s;
+  }
+  .gc .face {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--r-card);
+    overflow: hidden;
+    background: var(--tint, #fff);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-md);
+  }
+  .gc img {
+    -webkit-user-drag: none;
+    user-select: none;
+    pointer-events: none;
+    display: block;
+  }
+  .gc .shot {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+  .gc .pic {
+    position: absolute;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 1px solid rgba(23, 21, 15, 0.1);
+    background: #fff;
+    box-shadow: 0 10px 24px -10px rgba(23, 21, 15, 0.4);
+    transform: rotate(var(--r, 0deg));
+  }
+  .gc .pic.phone {
+    border-radius: 14px;
+    border: 3px solid #1b1a17;
+    background: #1b1a17;
+  }
+  .gc .pic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+  .gc .cap {
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    top: calc(100% + 12px);
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    white-space: nowrap;
+    overflow: hidden;
+    font-size: 0.9375rem;
+    opacity: var(--cap, 1);
+  }
+  .gc .cap b {
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .gc .cap span {
+    color: var(--ink-2);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .gc .pill {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    max-width: calc(100% - 24px);
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--ink);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1;
+    padding: 8px 14px;
+    border-radius: var(--r-pill);
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 0.3s,
+      transform 0.3s;
+    box-shadow: 0 2px 8px rgba(23, 21, 15, 0.15);
+  }
+  .gc.is-h .pill,
+  .gc:focus-visible .pill {
+    opacity: 1;
+    transform: none;
+  }
+  .gal:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: -3px;
+    border-radius: var(--r-card);
+  }
+  .gc:focus-visible {
+    outline: none;
+  }
+  .gc:focus-visible .face {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .gal.hov .gc:not(.is-h) {
+    filter: blur(4px) saturate(0.7);
+  }
+
+  /* credential band: names only (no logos), set as wordmarks */
+  .trusted {
+    padding: clamp(26px, 3.2vw, 40px) var(--pad);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-2);
+  }
+  .trusted .w {
+    display: grid;
+    gap: 16px 40px;
+    align-items: center;
+  }
+  @media (min-width: 720px) {
+    .trusted .w {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+  }
+  .trusted .lab {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+  .trusted .lab::before {
+    content: "";
+    width: 28px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent);
+  }
+  .trusted .names {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 28px;
+    padding: 0;
+    list-style: none;
+  }
+  .trusted .names li {
+    display: inline-flex;
+    align-items: center;
+    font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+  /* dot separators only where the names sit on one row (a wrap would strand a dot) */
+  @media (min-width: 1360px) {
+    .trusted .names {
+      column-gap: 0;
+    }
+    .trusted .names li + li::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      margin: 0 16px;
+      border-radius: 50%;
+      background: var(--ink-3);
+    }
+  }
+  @media (max-width: 719px) {
+    .trusted .names {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 20px;
+    }
+    .trusted .names li {
+      padding: 9px 0;
+      border-top: 1px solid var(--line);
+      font-size: 1rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .process li.st .gr {
+      display: none;
+    }
+  }
+  @media (max-width: 719px) {
+    /* mirrors layout(): card width * ratio + 150px caption room */
+    .gal {
+      height: calc(min(100vw - var(--pad) - 8px, 92vw) * 0.625 + 150px);
+    }
+    .note-g {
+      max-width: 230px;
+    }
+    .copy {
+      --gap: 16px;
+    }
+    .process {
+      gap: 3px;
+    }
+    .process li.st {
+      padding: 4px 9px 4px 4px;
+      gap: 5px;
+      font-size: 0.78rem;
+    }
+    .process li.st b {
+      width: 18px;
+      height: 18px;
+    }
+    .process li.arr svg {
+      width: 12px;
+    }
+    .process .pnote .note {
+      font-size: 1.125rem;
+    }
+  }
+</style>
+
+<script>
+  // @ts-nocheck -- ported near-verbatim from the approved mock (mocks/hero.html)
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = (id) => document.getElementById(id);
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const wrap = (v, n) => ((v % n) + n) % n;
+
+  // pen marks (underline, notes) draw once when in view
+  document.querySelectorAll("#hero [data-draw]").forEach((el) => {
+    if (reduced) return el.classList.add("drawn");
+    new IntersectionObserver(
+      (es, io) =>
+        es.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("drawn");
+            io.unobserve(e.target);
+          }
+        }),
+      { threshold: 0.6 },
+    ).observe(el);
+  });
+
+  const h1 = document.querySelector("#hero h1");
+  const WORDS = JSON.parse(h1.dataset.words);
+
+  // H1 min-height: measure the tallest word state so wrapping never shifts the CTA
+  (function h1Height() {
+    const t = $("rotT");
+    let busy = false;
+    const measure = () => {
+      if (busy || !h1.clientWidth) return;
+      busy = true;
+      const keep = t.innerHTML;
+      h1.style.minHeight = "0";
+      let max = 0;
+      WORDS.forEach((w) => {
+        t.textContent = w;
+        max = Math.max(max, h1.getBoundingClientRect().height);
+      });
+      t.innerHTML = keep;
+      h1.style.minHeight = Math.ceil(max) + "px";
+      busy = false;
+    };
+    new ResizeObserver(measure).observe(h1.parentElement);
+    document.fonts && document.fonts.ready.then(measure);
+    measure();
+  })();
+
+  // rotating word (type 75, delete 40, hold 1400, gap 300)
+  (function rotator() {
+    const TYPE = 75, DEL = 40, HOLD = 1400, GAP = 300;
+    const t = $("rotT"), root = $("rot");
+    if (reduced) {
+      root.querySelector(".caret").style.animation = "none";
+      return;
+    }
+    const st = { wi: 0, text: WORDS[0], phase: "hold" };
+    let timer = 0, visible = true;
+    const active = () => visible && !document.hidden;
+    const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    const show = (typing) => {
+      const txt = st.text;
+      t.innerHTML =
+        typing && txt
+          ? esc(txt.slice(0, -1)) + '<span class="ch">' + esc(txt.slice(-1)) + "</span>"
+          : esc(txt);
+    };
+    function advance() {
+      if (st.phase === "hold") st.phase = "del";
+      else if (st.phase === "del") {
+        st.text = st.text.slice(0, -1);
+        show(false);
+        if (!st.text) st.phase = "gap";
+      } else if (st.phase === "gap") {
+        st.wi = (st.wi + 1) % WORDS.length;
+        st.phase = "type";
+      } else {
+        const tgt = WORDS[st.wi];
+        st.text = tgt.slice(0, st.text.length + 1);
+        show(true);
+        if (st.text.length === tgt.length) st.phase = "hold";
+      }
+    }
+    function schedule() {
+      clearTimeout(timer);
+      if (!active()) return;
+      const ms = { hold: HOLD, del: DEL, gap: GAP, type: TYPE }[st.phase];
+      timer = setTimeout(() => {
+        advance();
+        schedule();
+      }, ms);
+    }
+    new IntersectionObserver((es) => {
+      visible = es[0].isIntersecting;
+      schedule();
+    }).observe(root);
+    document.addEventListener("visibilitychange", schedule);
+    schedule();
+  })();
+
+  // gallery: depth stack
+  (function gallery() {
+    const root = $("gal");
+    const els = [...root.querySelectorAll(".gc")];
+    const N = els.length;
+    // constants relative to card width W / height H
+    const D = { STEP_X: 0.42, STEP_Y: -0.15, STEP_Z: -0.52, ROT: -24, PERSP: 7, DRIFT: 0.18, SMOOTH: 7, AHEAD: 4,
+      LIFT: -0.14, HOVER_Z: 0.6, HOVER_SCALE: 0.06, K: 240, C: 26, ORIGIN_X: 0.4, RATIO: 0.625 };
+    const EDGE = 14; // min gap between the hovered front card and the gallery edge
+    const g = { W: 0, H: 0, cw: 0, ch: 0, cx: 0, cy: 0, narrow: false, vis: false, hover: -1, focus: false, s: 0, sT: 0, drag: null, moved: false, cards: [] };
+
+    function setHover(i, pull) {
+      g.hover = i;
+      // bring a card passing in front (t < 0) to the front slot by the shortest wrapped path
+      if (pull && i >= 0 && !g.drag) {
+        g.sT = g.s + (wrap(i - g.s + N / 2, N) - N / 2);
+        if (reduced) g.s = g.sT;
+      }
+      root.classList.toggle("hov", i >= 0);
+      g.cards.forEach((c, k) => c.el.classList.toggle("is-h", k === i));
+      if (reduced) {
+        g.cards.forEach((c, k) => { c.hv = k === i ? 1 : 0; });
+        render();
+      }
+    }
+    els.forEach((a, i) => {
+      g.cards.push({ el: a, hv: 0, hvel: 0 });
+      a.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") setHover(i, true); });
+      a.addEventListener("pointerleave", () => setHover(-1));
+      a.addEventListener("focus", () => setHover(i));
+      a.addEventListener("blur", () => setHover(-1));
+    });
+    // keyboard: arrows step one card; drift pauses while focus is inside
+    root.addEventListener("focusin", () => { g.focus = true; });
+    root.addEventListener("focusout", (e) => { g.focus = root.contains(e.relatedTarget); });
+    root.addEventListener("keydown", (e) => {
+      const dir = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (!dir) return;
+      e.preventDefault();
+      if (document.activeElement !== root) root.focus(); // drops the card-focus hover lift
+      g.sT = Math.round(g.sT) + dir;
+      if (reduced) { g.s = g.sT; render(); }
+    });
+    // a drag never navigates
+    root.addEventListener("click", (e) => {
+      if (g.moved) { e.preventDefault(); e.stopPropagation(); g.moved = false; }
+    }, true);
+    root.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      g.drag = { x: e.clientX, s0: g.sT, id: e.pointerId };
+      g.moved = false;
+      addEventListener("pointermove", onMove);
+      addEventListener("pointerup", onUp);
+      addEventListener("pointercancel", onUp);
+    });
+    function onMove(e) {
+      const d = g.drag;
+      if (!d || e.pointerId !== d.id) return;
+      const dx = e.clientX - d.x;
+      if (Math.abs(dx) > 6) g.moved = true;
+      if (!g.moved) return;
+      g.sT = d.s0 - dx / (D.STEP_X * g.W);
+      if (reduced) { g.s = g.sT; render(); }
+    }
+    function onUp() {
+      removeEventListener("pointermove", onMove);
+      removeEventListener("pointerup", onUp);
+      removeEventListener("pointercancel", onUp);
+      g.drag = null;
+      setTimeout(() => { g.moved = false; }, 0);
+    }
+
+    // everything derives from the container's LIVE size
+    function layout() {
+      const cw = root.clientWidth;
+      if (!cw) return false;
+      g.narrow = innerWidth < 720;
+      g.cw = cw;
+      // hovered front card is wider than W: scale() times the perspective gain of translateZ
+      const hoverK = (1 + D.HOVER_SCALE) * D.PERSP / (D.PERSP - D.HOVER_Z);
+      g.W = g.narrow ? Math.min(cw - 8, innerWidth * 0.92) : Math.min(clamp(innerWidth * 0.44, 480, 820), (cw - 2 * EDGE) / hoverK);
+      g.H = g.W * D.RATIO;
+      if (g.narrow) root.style.height = Math.round(g.H + 150) + "px";
+      else root.style.height = "";
+      g.ch = root.clientHeight;
+      g.cx = g.narrow ? cw / 2 : clamp(cw * D.ORIGIN_X, hoverK * g.W / 2 + EDGE, cw - hoverK * g.W / 2 - EDGE);
+      g.cy = g.ch / 2 + (g.narrow ? -8 : -14); // leaves room for the caption under the card
+      root.style.perspective = Math.round(D.PERSP * g.W) + "px";
+      root.style.perspectiveOrigin = g.cx + "px 50%";
+      g.cards.forEach((c) => { c.el.style.width = g.W + "px"; c.el.style.height = g.H + "px"; });
+      return true;
+    }
+    function render() {
+      if (!g.W) return;
+      const { W, H, cx, cy } = g;
+      g.cards.forEach((c, i) => {
+        const t = wrap(i - g.s + D.AHEAD, N) - D.AHEAD, hv = c.hv;
+        const x = t * D.STEP_X * W, z0 = t * D.STEP_Z * W;
+        const y = t * D.STEP_Y * H + D.LIFT * H * hv, z = z0 + D.HOVER_Z * W * hv, ry = D.ROT * (1 - hv), sc = 1 + D.HOVER_SCALE * hv;
+        let op = clamp(Math.min((t + D.AHEAD) / 0.6, (N - D.AHEAD - t) / 0.6), 0, 1); // fade only at the wrap seams (off frame)
+        if (t < 0) op *= clamp(1 + t * 3, 0, 1); // cards passing in front dissolve fast: front card stays opaque
+        c.el.style.transform = `translate3d(${(cx - W / 2 + x).toFixed(2)}px,${(cy - H / 2 + y).toFixed(2)}px,${z.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
+        op += (1 - op) * hv; // hovered card is always opaque
+        c.el.style.opacity = op.toFixed(3);
+        c.el.style.pointerEvents = op < 0.15 ? "none" : "";
+        c.el.style.visibility = op <= 0 ? "hidden" : "";
+        c.el.style.zIndex = g.hover === i ? 1500 : Math.round(1000 - t * 10);
+        c.el.style.setProperty("--cap", (hv > 0.5 ? 1 : clamp(1 - Math.max(0, t) * 0.55, 0, 1)).toFixed(2)); // captions fade with depth
+      });
+    }
+    function tick(dt) {
+      if (g.hover < 0 && !g.drag && !g.focus) g.sT += D.DRIFT * dt; // 0.18 cards/s
+      g.s += (g.sT - g.s) * (1 - Math.exp(-dt * D.SMOOTH)); // critically damped glide
+      g.cards.forEach((c, i) => {
+        const a = D.K * ((g.hover === i ? 1 : 0) - c.hv) - D.C * c.hvel;
+        c.hvel += a * dt;
+        c.hv += c.hvel * dt;
+      });
+      render();
+    }
+    let raf = 0, last = 0;
+    const loop = (t) => {
+      raf = requestAnimationFrame(loop);
+      const dt = Math.min(0.05, (t - last) / 1000);
+      last = t;
+      tick(dt);
+    };
+    const sync = () => {
+      const want = !reduced && !document.hidden && g.vis && g.W > 0;
+      if (want && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); }
+      else if (!want && raf) { cancelAnimationFrame(raf); raf = 0; }
+    };
+    // animate only once the container has a real size
+    new ResizeObserver(() => { if (layout()) { render(); sync(); } }).observe(root);
+    new IntersectionObserver((es) => { g.vis = es[0].isIntersecting; sync(); }).observe(root);
+    addEventListener("resize", () => { if (layout()) render(); });
+    document.addEventListener("visibilitychange", sync);
+  })();
+</script>

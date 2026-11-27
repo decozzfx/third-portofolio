@@ -1,0 +1,61 @@
+---
+import Base from "../../layouts/Base.astro";
+import { works } from "../../data/works";
+---
+
+<Base title="Karya — decoz">
+  <section class="section">
+    <div class="wrap">
+      <h1>Karya</h1>
+      <ul class="grid">
+        {works.map((w) => (
+          <li>
+            <a href={`/works/${w.slug}`}>
+              {w.images[0] && <img src={w.images[0]} alt="" loading="lazy" />}
+              <h2>{w.title}</h2>
+              <p>
+                {w.platform} · {w.year}
+              </p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .grid {
+    display: grid;
+    gap: 24px;
+    list-style: none;
+    padding: 0;
+    margin-top: 36px;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+  a {
+    display: block;
+    text-decoration: none;
+  }
+  img {
+    aspect-ratio: 16 / 10;
+    width: 100%;
+    object-fit: cover;
+    object-position: top;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    margin-bottom: 12px;
+  }
+  p {
+    color: var(--ink-2);
+  }
+  h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  a:hover h2 {
+    color: var(--accent);
+  }
+</style>

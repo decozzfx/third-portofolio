@@ -1,0 +1,42 @@
+---
+import WaCta from "../WaCta.astro";
+import { EMAIL } from "../../data/contact";
+---
+
+<section class="cta" id="kontak" aria-labelledby="h-cta">
+  <div class="j-wrap cta-grid">
+    <h2 id="h-cta" data-magic>Ceritain usahamu. <span class="j-nb">Prototype-nya</span> <span data-mark="circle">gratis</span>.</h2>
+    <div class="act" data-reveal>
+      <p class="hnote" data-note>
+        nggak perlu paham teknis, cukup cerita
+        <svg class="hpen" width="60" height="50" viewBox="0 0 60 50" aria-hidden="true"><path pathLength="1" d="M8 4C6 24 20 38 46 42"></path><path pathLength="1" d="M34 30l13 12-16 6"></path></svg>
+      </p>
+      <WaCta
+        size="hero"
+        tone="inverse"
+        fullOnMobile
+        location="closing"
+        prefill="Halo kak, saya mau tanya soal bikin aplikasi atau website buat usaha saya."
+      />
+      <p class="sub">Kamu ngobrol langsung sama tim yang ngerjain, tanpa perantara.</p>
+      <p class="mail">Atau lewat email: <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta { --mark: var(--j-note-on-accent); background: var(--accent); color: #fff; padding: clamp(72px, 9vw, 128px) 0; font-size: 17px; line-height: 1.6; }
+  .cta-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .cta h2 { font-weight: 800; font-size: clamp(36px, 5.2vw, 72px); line-height: 1.06; letter-spacing: -0.035em; color: #fff; }
+  .act { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+  .cta .hnote { color: var(--j-note-on-accent); font-size: clamp(26px, 2.6vw, 34px); flex-direction: column; align-items: flex-start; max-width: 17ch; }
+  .cta .hnote svg { margin-left: 24px; }
+  .sub { font-size: 19px; color: #fff4ee; max-width: 34ch; }
+  .mail { font-size: 17px; color: #fff4ee; }
+  .mail a { color: #fff; font-weight: 600; text-underline-offset: 4px; }
+  .cta :focus-visible { outline-color: #fff; }
+
+  @media (max-width: 899px) {
+    .cta-grid { grid-template-columns: 1fr; }
+  }
+</style>
