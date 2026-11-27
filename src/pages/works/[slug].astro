@@ -2,7 +2,7 @@
 import type { GetStaticPaths } from "astro";
 import Base from "../../layouts/Base.astro";
 import { works, getWorkBySlug } from "../../data/works";
-import { readPublicImageSize, smallVariant } from "../../data/image-size";
+import { phoneVariant, readPublicImageSize, smallVariant } from "../../data/image-size";
 import WaCta from "../../components/WaCta.astro";
 
 export const getStaticPaths = (() =>
@@ -17,9 +17,20 @@ const measured = work.images.map((src, index) => {
   const size = readPublicImageSize(src);
   const portrait = !!size && size.height > size.width * 1.2;
   const small = smallVariant(src, size?.width);
-  const srcset = small ? `${small} 800w, ${src} ${size!.width}w` : undefined;
+  const phoneSmall = portrait ? phoneVariant(src) : undefined;
+  const srcset = small
+    ? `${small} 800w, ${src} ${size!.width}w`
+    : phoneSmall
+      ? `${phoneSmall} 480w, ${src} ${size!.width}w`
+      : undefined;
   return { src, size, portrait, index, srcset };
 });
+// Poster reuses the small copy the page's own images already fetch, so it is not downloaded twice.
+const posterSrc = work.images[0]
+  ? (smallVariant(work.images[0], measured[0].size?.width) ??
+    (measured[0].portrait ? phoneVariant(work.images[0]) : undefined) ??
+    work.images[0])
+  : undefined;
 // Display order = wide first, then phones; `index` keeps the original position for canvas deep links.
 const shots = [
   ...measured.filter((s) => !s.portrait),
@@ -33,7 +44,7 @@ const firstSrc = (lead ?? phones[0]).src;
 // Matches .lead (max 1100px) and .wide (two columns inside the 1160px wrap, one under 720px).
 const LEAD_SIZES = "(min-width: 1160px) 1100px, 100vw";
 const WIDE_SIZES = "(min-width: 1160px) 568px, (min-width: 721px) 50vw, 100vw";
-// Only very large portrait shots (full-page captures) have a srcset.
+// Only very large portrait shots (full-page captures) and phones with a -480 copy have a srcset.
 const PHONE_SIZES = "(min-width: 721px) 260px, 50vw";
 const canvasHref = (index: number) => `/prototype/${work.slug}?f=${index}`;
 const prefill = `Halo kak, saya lihat karya ${work.title}, mau bikin yang mirip untuk usaha saya.`;
@@ -72,13 +83,13 @@ const links =
       {work.video && (
         <video
           src={work.video}
-          poster={work.images[0]}
+          poster={posterSrc}
           id="work-video"
           muted
           loop
           playsinline
           controls
-          preload="metadata"
+          preload="none"
         />
       )}
       <div class="gallery" id="work-gallery">
@@ -131,7 +142,17 @@ const links =
     "work-video",
   ) as HTMLVideoElement | null;
   if (video && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    video.play().catch(() => {});
+    // start after load so the film's bytes never compete with the page's own assets
+    // a user who already paused, played or scrubbed keeps control
+    let touched = false;
+    ["play", "pause", "seeking"].forEach((ev) =>
+      video.addEventListener(ev, () => { touched = true; }, { once: true }),
+    );
+    const start = () => {
+      if (!touched) video.play().catch(() => {});
+    };
+    if (document.readyState === "complete") start();
+    else addEventListener("load", start, { once: true });
   }
 </script>
 

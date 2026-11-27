@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 export interface ImageSize {
@@ -68,4 +68,10 @@ export function smallVariant(src: string, width?: number): string | undefined {
   return width && width > 1000 && src.endsWith(".webp")
     ? src.replace(/\.webp$/, "-800.webp")
     : undefined;
+}
+
+// Smaller "-480" sibling made for phone-sized screenshots; undefined when none exists.
+export function phoneVariant(src: string): string | undefined {
+  const small = src.replace(/\.webp$/, "-480.webp");
+  return small !== src && existsSync(join(process.cwd(), "public", small)) ? small : undefined;
 }

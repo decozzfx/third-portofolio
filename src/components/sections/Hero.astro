@@ -8,7 +8,10 @@ import {
 } from "../../data/hero";
 import { works } from "../../data/works";
 
-const EAGER_CARDS = 5;
+const EAGER_CARDS = 1;
+// Cards past EAGER_CARDS get their src from the script (see deferredShots), off the critical path.
+const shotSrcset = (img: { src: string; w: number }) =>
+  `${img.src.replace(".webp", "-800.webp")} 800w, ${img.src} ${img.w}w`;
 ---
 
 <section id="hero" class="hero" aria-label="Pengantar">
@@ -126,6 +129,7 @@ const EAGER_CARDS = 5;
             ><use href="#arr-right"></use></svg
           >
         </div>
+        <noscript><style>#gal .gc:not(:first-child){display:none}</style></noscript>
         <div
           class="gal"
           id="gal"
@@ -136,7 +140,8 @@ const EAGER_CARDS = 5;
         >
           {
             HERO_WORKS.map((w, i) => {
-              const loading = i < EAGER_CARDS ? "eager" : "lazy";
+              const deferred = i >= EAGER_CARDS;
+              const loading = deferred ? "lazy" : "eager";
               return (
                 <a
                   class="gc"
@@ -148,7 +153,11 @@ const EAGER_CARDS = 5;
                     {w.img && (
                       <img
                         class="shot"
-                        src={w.img.src}
+                        src={deferred ? undefined : w.img.src}
+                        srcset={deferred ? undefined : shotSrcset(w.img)}
+                        data-src={deferred ? w.img.src : undefined}
+                        data-srcset={deferred ? shotSrcset(w.img) : undefined}
+                        sizes="(max-width: 719px) 92vw, 640px"
                         width={w.img.w}
                         height={w.img.h}
                         alt=""
@@ -167,7 +176,8 @@ const EAGER_CARDS = 5;
                         };--r:${p.r}`}
                       >
                         <img
-                          src={p.src}
+                          src={deferred ? undefined : p.src}
+                          data-src={deferred ? p.src : undefined}
                           width={p.w}
                           height={p.h}
                           alt=""
@@ -288,7 +298,7 @@ const EAGER_CARDS = 5;
     /* first-paint fallback for the JS-measured height (tallest word state) */
     min-height: 4.48em;
   }
-  @media (min-width: 481px) {
+  @media (min-width: 400px) {
     h1 {
       min-height: 3.36em;
     }
@@ -521,7 +531,7 @@ const EAGER_CARDS = 5;
   .proof .t small {
     display: block;
     font-size: 0.8125rem;
-    color: var(--ink-3);
+    color: var(--ink-2);
   }
 
   .chips {
@@ -964,6 +974,37 @@ const EAGER_CARDS = 5;
     schedule();
   })();
 
+  // shared: swaps data-src for src on the given cards (idempotent)
+  const fill = (list) =>
+    list.forEach((card) =>
+      card.querySelectorAll("img[data-src]").forEach((img) => {
+        img.loading = "eager";
+        if (img.dataset.srcset) {
+          img.fetchPriority = "low";
+          img.srcset = img.dataset.srcset;
+        }
+        img.src = img.dataset.src;
+        img.removeAttribute("data-src");
+      }),
+    );
+  // cards past the first load later: the ones queued right behind the front card as soon as it
+  // is decoded (low priority, so it never competes with it), the rest once the page is done
+  (function deferredShots() {
+    const QUEUED = 4; // cards visible in the depth stack behind the front one
+    const cards = [...document.querySelectorAll("#gal .gc")];
+    const front = cards[0]?.querySelector("img.shot");
+    // after the next paint, so the requests never sit between the first paint and the headline
+    const queued = () => requestAnimationFrame(() => setTimeout(() => fill(cards.slice(1, 1 + QUEUED)), 0));
+    if (!front || (front.complete && front.naturalWidth)) queued();
+    else {
+      front.addEventListener("load", queued, { once: true });
+      front.addEventListener("error", queued, { once: true });
+    }
+    const rest = () => fill(cards.slice(1 + QUEUED));
+    const idle = () => ("requestIdleCallback" in window ? requestIdleCallback(rest) : setTimeout(rest, 200));
+    if (document.readyState === "complete") idle();
+    else addEventListener("load", idle, { once: true });
+  })();
   // gallery: depth stack
   (function gallery() {
     const root = $("gal");
@@ -1056,8 +1097,17 @@ const EAGER_CARDS = 5;
       g.cards.forEach((c) => { c.el.style.width = g.W + "px"; c.el.style.height = g.H + "px"; });
       return true;
     }
+    // the new front card and the next few are fetched as the gallery moves toward them
+    let warmed = -1;
+    function warm() {
+      const f = wrap(Math.round(g.sT), N);
+      if (f === warmed) return;
+      warmed = f;
+      fill([0, 1, 2, 3].map((k) => els[(f + k) % N]));
+    }
     function render() {
       if (!g.W) return;
+      warm();
       const { W, H, cx, cy } = g;
       g.cards.forEach((c, i) => {
         const t = wrap(i - g.s + D.AHEAD, N) - D.AHEAD, hv = c.hv;

@@ -3,6 +3,11 @@ import { hasilWorks, hasilOthers } from "../../data/hasil-kerja";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const total = hasilWorks.length;
+// shots wider than 700px have a -640 copy; the small ones are served as is
+const shotSrcset = (s: { file: string; w: number }) =>
+  s.w > 700
+    ? `/images/landing/works/${s.file}-640.webp 640w, /images/landing/works/${s.file}.webp ${s.w}w`
+    : undefined;
 ---
 
 <section class="hasil" id="karya" aria-labelledby="hasil-title">
@@ -49,7 +54,7 @@ const total = hasilWorks.length;
     <div class="panel-wrap rise" style="--s:3">
       <div class="hk-panel" id="hk-panel">
         {
-          hasilWorks.map((w) => (
+          hasilWorks.map((w, wi) => (
             <div class="scene" style={`--tint:${w.tint}`}>
               <a class="scene-link" href={`/works/${w.slug}`} tabindex="-1" aria-hidden="true" />
               <div class="stage">
@@ -58,7 +63,20 @@ const total = hasilWorks.length;
                     class:list={["shot", { phone: w.prototypeHref || s.phone }]}
                     style={`left:${s.place[0]}%;top:${s.place[1]}%;width:${s.place[2]}%;z-index:${s.n};--n:${s.n - 1}`}
                   >
-                    <img src={`/images/landing/works/${s.file}.webp`} alt={s.alt} width={s.w} height={s.h} loading="lazy" decoding="async" />
+                    {/* sizes cover the widest render (509px at 1440, 243px at 390) */}
+                    {/* later scenes get their src from the script when they come up, so only the first scene costs bytes on load */}
+                    <img
+                      src={wi === 0 ? `/images/landing/works/${s.file}.webp` : undefined}
+                      data-src={wi === 0 ? undefined : `/images/landing/works/${s.file}.webp`}
+                      srcset={wi === 0 ? shotSrcset(s) : undefined}
+                      data-srcset={wi === 0 ? undefined : shotSrcset(s)}
+                      sizes={s.w > 700 ? "(min-width: 900px) 510px, 245px" : undefined}
+                      alt={s.alt}
+                      width={s.w}
+                      height={s.h}
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </figure>
                 ))}
               </div>
@@ -320,6 +338,15 @@ const total = hasilWorks.length;
     }
   }).observe(list);
 
+  function loadScene(k: number) {
+    scenes[k].querySelectorAll<HTMLImageElement>("img[data-src]").forEach((img) => {
+      if (img.dataset.srcset) img.srcset = img.dataset.srcset;
+      img.src = img.dataset.src!;
+      img.removeAttribute("data-src");
+      img.removeAttribute("data-srcset");
+    });
+  }
+
   function setActive(i: number, first = false) {
     if (i === active && !first) return;
     active = i;
@@ -329,6 +356,9 @@ const total = hasilWorks.length;
       else r.removeAttribute("aria-current");
     });
     scenes.forEach((s, k) => s.classList.toggle("is-active", k === i));
+    // current scene plus the next one, so the following slide is ready before it rotates in
+    loadScene(i);
+    loadScene((i + 1) % N);
     roll(countEl, `${pad(i + 1)} / ${pad(N)}`);
     capTitle.textContent = rows[i].dataset.title ?? "";
     if (!first) {
@@ -347,11 +377,39 @@ const total = hasilWorks.length;
 
   // ---- interaction ----
   setActive(0, true);
+  // warm the remaining scenes one at a time, after the page is done or the first interaction
+  {
+    let k = 0;
+    let started = false;
+    const next = () => {
+      while (k < N && !scenes[k].querySelector("img[data-src]")) k++;
+      if (k >= N) return;
+      loadScene(k++);
+      idle(next);
+    };
+    const idle = (cb: () => void) =>
+      "requestIdleCallback" in window ? requestIdleCallback(cb) : setTimeout(cb, 200);
+    const start = () => {
+      if (started) return;
+      started = true;
+      idle(next);
+    };
+    if (document.readyState === "complete") start();
+    else addEventListener("load", start, { once: true });
+    ["pointerdown", "keydown", "scroll"].forEach((ev) =>
+      addEventListener(ev, start, { once: true, passive: true }),
+    );
+  }
   rows.forEach((r, i) => {
     r.addEventListener("pointerenter", (e) => {
-      if (e.pointerType === "mouse") setActive(i);
+      if (e.pointerType !== "mouse") return;
+      loadScene(i);
+      setActive(i);
     });
-    r.addEventListener("focus", () => setActive(i));
+    r.addEventListener("focus", () => {
+      loadScene(i);
+      setActive(i);
+    });
     // pointerdown fires before focus, so it still sees the pre-tap selection
     r.addEventListener("pointerdown", (e) => {
       tappedWasActive = active === i;

@@ -1,5 +1,11 @@
 ---
 import { HOSTING_NOTE, SERVICES } from "../../data/jasa";
+import { smallVariant } from "../../data/image-size";
+
+const srcsetFor = ({ src, width }: { src: string; width: number }) => {
+  const small = smallVariant(src, width);
+  return small ? `${small} 800w, ${src} ${width}w` : undefined;
+};
 ---
 
 <section class="j-sec" id="layanan" aria-labelledby="h-layanan">
@@ -35,7 +41,7 @@ import { HOSTING_NOTE, SERVICES } from "../../data/jasa";
             </ul>
           </div>
           <figure class:list={["media", { phone: s.phone }]}>
-            <img src={s.image.src} width={s.image.width} height={s.image.height} loading="lazy" alt={s.image.alt} />
+            <img src={s.image.src} srcset={srcsetFor(s.image)} sizes="(min-width: 960px) 50vw, 100vw" width={s.image.width} height={s.image.height} loading="lazy" alt={s.image.alt} />
             <a class="example" href={s.example.href}>{s.example.label} <svg class="j-i"><use href="#j-i-up"></use></svg></a>
           </figure>
         </article>
