@@ -47,9 +47,8 @@ const shotSrcset = (img: { src: string; w: number }) =>
         </h1>
 
         <p class="sub">
-          Dari kasir laundry, ERP distributor, sampai toko voucher game — kami
-          bikin sistem yang langsung kepake. Prototype-nya gratis, bayar nanti
-          kalau udah cocok.
+          <strong>Aplikasi yang ngikutin alur usahamu, bukan kamu yang ngikutin aplikasinya.</strong>{" "}
+          Dari kasir laundry sampai ERP distributor, kami bikin sistem yang langsung kepake. <span class="nb">Prototype-nya</span> gratis, bayar nanti kalau udah cocok.
         </p>
 
         <div class="cta-row">
@@ -358,6 +357,11 @@ const shotSrcset = (img: { src: string; w: number }) =>
     font-size: var(--fs-sub);
     color: var(--ink-2);
     max-width: 44ch;
+  }
+  .nb { white-space: nowrap; }
+  .sub strong {
+    color: var(--ink);
+    font-weight: 700;
   }
   .cta-row {
     display: flex;
