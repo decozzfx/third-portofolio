@@ -1,11 +1,11 @@
 ---
-import { WHATSAPP_NUMBER, WHATSAPP_PREFILL } from "../data/contact";
+import { WHATSAPP_PREFILL, whatsappUrl } from "../data/contact";
 ---
 
 <div
   class="wa"
   id="waWidget"
-  data-wa-base={`https://wa.me/${WHATSAPP_NUMBER}?text=`}
+  data-wa-base={whatsappUrl("", "widget")}
   data-default-msg={WHATSAPP_PREFILL}
 >
   <div class="teaser" id="teaser">

@@ -3,7 +3,10 @@ import Base from "../layouts/Base.astro";
 import WaCta from "../components/WaCta.astro";
 import { EMAIL, whatsappUrl } from "../data/contact";
 
-const wa = whatsappUrl("Halo kak, saya mau tanya soal syarat dan ketentuan.");
+const wa = whatsappUrl(
+  "Halo kak, saya mau tanya soal syarat dan ketentuan.",
+  "terms",
+);
 ---
 
 <Base

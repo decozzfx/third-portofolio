@@ -15,14 +15,35 @@ interface Props {
 const {
   title = "Decoz · Solusi digital untuk usaha",
   description = "Decoz, solusi digital untuk usaha: jasa pembuatan website, aplikasi kasir, dan dashboard.",
-  image = "/images/decoz-logo-black.png",
+  image = "/images/og.jpg",
 } = Astro.props;
 
+// build.format "file" serves /route without a trailing slash; the canonical matches.
 const canonical = Astro.site
-  ? new URL(Astro.url.pathname, Astro.site)
+  ? new URL(Astro.url.pathname.replace(/(.)\/$/, "$1"), Astro.site)
   : undefined;
 const ogImage = Astro.site ? new URL(image, Astro.site) : undefined;
-const wa = whatsappUrl();
+const wa = whatsappUrl(undefined, "footer");
+const jsonLd =
+  Astro.url.pathname === "/"
+    ? {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        name: "Decoz",
+        url: "https://decoz.top",
+        description,
+        telephone: "+6282322789429",
+        email: EMAIL,
+        areaServed: "ID",
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Semarang",
+          addressRegion: "Jawa Tengah",
+          addressCountry: "ID",
+        },
+        sameAs: [LINKEDIN_URL],
+      }
+    : undefined;
 ---
 
 <!doctype html>
@@ -57,10 +78,18 @@ const wa = whatsappUrl();
     {ogImage && (
       <>
         <meta property="og:image" content={ogImage} />
+        {image === "/images/og.jpg" && (
+          <>
+            <meta property="og:image:width" content="1200" />
+            <meta property="og:image:height" content="630" />
+          </>
+        )}
         <meta property="og:image:alt" content={title} />
       </>
     )}
+    <meta property="og:site_name" content="Decoz" />
     <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
     <a class="skip" href="#main">

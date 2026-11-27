@@ -4,6 +4,14 @@ export const WHATSAPP_PREFILL =
 export const EMAIL = "decozzfx@gmail.com";
 export const LINKEDIN_URL = "https://linkedin.com/in/decozzfx";
 
-export function whatsappUrl(message: string = WHATSAPP_PREFILL): string {
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+// Production links go through /wa/<location> (Cloudflare Pages Function) so each
+// click is counted per button location; dev has no Functions, so link directly.
+export function whatsappUrl(
+  message: string = WHATSAPP_PREFILL,
+  location: string,
+): string {
+  const text = encodeURIComponent(message);
+  return import.meta.env.DEV
+    ? `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`
+    : `/wa/${location}?text=${text}`;
 }
