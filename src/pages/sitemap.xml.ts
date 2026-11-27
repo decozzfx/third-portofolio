@@ -5,6 +5,7 @@ import { works } from "../data/works";
 const paths = [
   "/",
   "/syarat-ketentuan",
+  "/kebijakan-privasi",
   "/works",
   ...works.map((w) => `/works/${w.slug}`),
   "/cv",

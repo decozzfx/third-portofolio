@@ -12,7 +12,7 @@ Static `dist/` plus a Pages Function (`functions/wa/[loc].ts`) that counts Whats
 
 ## Page views
 
-Pages project -> Metrics -> enable **Web Analytics**. Cloudflare injects the beacon automatically; there is no script tag in the code.
+Pages project -> Metrics -> enable **Web Analytics**. Cloudflare injects the beacon automatically; there is no script tag in the code. The privacy page (`/kebijakan-privasi`) states Cloudflare Web Analytics is active, so the Web Analytics toggle must be ON before going live.
 
 ## WhatsApp click counts
 
