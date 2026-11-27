@@ -106,19 +106,6 @@ const shotSrcset = (img: { src: string; w: number }) =>
             >
           </p>
         </div>
-
-        <ul class="chips">
-          {
-            ["Trusted", "Fast delivery", "Happy clients"].map((label) => (
-              <li>
-                <svg viewBox="0 0 16 16" aria-hidden="true">
-                  <path d="m3 8.5 3.2 3.2L13 4.8" />
-                </svg>
-                {label}
-              </li>
-            ))
-          }
-        </ul>
       </div>
 
       <div class="rcol">
@@ -227,6 +214,29 @@ const shotSrcset = (img: { src: string; w: number }) =>
     display: flex;
     flex-direction: column;
     overflow-x: clip;
+    isolation: isolate;
+  }
+  /* isometric lattice, continuous up under the header */
+  .hero::before,
+  .hero::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(var(--bar-h) * -1);
+    bottom: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .hero::before {
+    background-image:
+      repeating-linear-gradient(30deg, rgba(185, 71, 42, 0.06) 0 1px, transparent 1px 28px),
+      repeating-linear-gradient(150deg, rgba(185, 71, 42, 0.06) 0 1px, transparent 1px 28px);
+    -webkit-mask-image: radial-gradient(ellipse 75% 80% at 50% 45%, #000 30%, transparent 100%);
+    mask-image: radial-gradient(ellipse 75% 80% at 50% 45%, #000 30%, transparent 100%);
+  }
+  .hero::after {
+    background: radial-gradient(ellipse 38% 48% at 72% 48%, color-mix(in srgb, var(--peach-glow) 45%, transparent), transparent 100%);
   }
   .inner {
     flex: 1;
@@ -536,35 +546,6 @@ const shotSrcset = (img: { src: string; w: number }) =>
     display: block;
     font-size: 0.8125rem;
     color: var(--ink-2);
-  }
-
-  .chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    list-style: none;
-    padding: 0;
-  }
-  .chips li {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 12px 5px 8px;
-    border-radius: var(--r-pill);
-    border: 1px solid var(--line);
-    background: rgba(255, 255, 255, 0.5);
-    font-size: 0.8125rem;
-    color: var(--ink-2);
-    font-weight: 500;
-  }
-  .chips svg {
-    width: 14px;
-    height: 14px;
-    fill: none;
-    stroke: var(--wa);
-    stroke-width: 2.4;
-    stroke-linecap: round;
-    stroke-linejoin: round;
   }
 
   /* gallery: depth stack */

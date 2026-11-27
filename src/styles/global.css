@@ -24,6 +24,9 @@
   --amber-line: #d9bd7a;
   --amber-mark: #e8a33d; /* pen marks on dark bands */
   --teal-band: #2e6470; /* full-bleed comparison band */
+  --sand: #f2e4d3; /* calm break band (Layanan) */
+  --peach-glow: #f4c9a8; /* soft radial glows */
+  --footer-bg: #fbf8f2;
   /* type */
   --font:
     "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, sans-serif;
@@ -341,5 +344,35 @@ html.js-reveal [data-magic].m-now .mk path {
     transition: none !important;
     animation: none !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Section textures: full-bleed, painted behind content, static. */
+.paper-grid {
+  position: relative;
+  isolation: isolate;
+}
+.paper-grid::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(23, 21, 15, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 21, 15, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+@media print {
+  .paper-grid::before,
+  .hero::before,
+  .hero::after,
+  .j-stage::before,
+  .cta::before {
+    display: none !important;
   }
 }
