@@ -27,6 +27,7 @@ const third = TESTIMONIALS[2];
           </div>
         </div>
       </div>
+      {!third && <img class="illus desk-only nyambut" src="/images/illus/nyambut.svg" alt="" width="96" height="210" loading="lazy" decoding="async" data-reveal style="--i:2" />}
       {third && <div class="quote"><Testimoni items={[third]} solo /></div>}
     </div>
   </div>
@@ -36,6 +37,9 @@ const third = TESTIMONIALS[2];
   .bantuan { background: var(--bg); padding: clamp(40px, 5vw, 72px) 0 clamp(40px, 5vw, 72px); }
   .bantuan.has-quote { padding-top: clamp(72px, 8vw, 104px); }
   .panel { position: relative; border-radius: 16px; background: var(--hatch), var(--teal-band); color: var(--bg); padding: clamp(32px, 4.6vw, 64px) clamp(24px, 4.2vw, 60px); }
+  /* the character only renders when there is no quote card; with one, its slot is the quote */
+  .nyambut { transform: scaleX(-1); /* artwork faces right, we want it facing the buttons */ height: 210px; width: auto; right: clamp(24px, 10vw, 150px); bottom: clamp(32px, 4.6vw, 64px); }
+  @media (max-width: 1099px) { .nyambut { display: none; } } /* would overlap the text column and buttons */
   .main { max-width: 640px; }
   .bantuan h2 { margin: 0; color: var(--bg); font-size: clamp(32px, 3.6vw, 52px); font-weight: 800; line-height: 1.1; letter-spacing: -0.035em; text-wrap: balance; }
   .alt { display: block; margin-top: 4px; font-size: clamp(26px, 3vw, 44px); font-weight: 400; letter-spacing: -0.03em; }

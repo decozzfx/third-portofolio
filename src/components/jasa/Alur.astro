@@ -11,6 +11,7 @@ const thumbOf = (src: string) =>
 
 <section class="j-sec alur paper-grid" id="alur" aria-labelledby="h-alur">
   <div class="j-wrap">
+    <img class="illus desk-only nunjuk" src="/images/illus/nunjuk.svg" alt="" width="100" height="210" loading="lazy" decoding="async" data-reveal />
     <div class="alur-head">
       <h2 id="h-alur" data-magic>Dari chat pertama sampai garansi, kamu selalu tahu lagi di <span data-mark="circle">tahap mana</span></h2>
       <p class="j-lede" data-reveal style="--i:1"><span class="j-nb">Prototype-nya</span> gratis, kamu lihat dulu. Baru kalau cocok kita deal dan DP.</p>
@@ -140,6 +141,10 @@ const thumbOf = (src: string) =>
   @media (min-width: 900px) {
     .j-stage::before { content: ""; position: absolute; inset: -12% -6%; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, color-mix(in srgb, var(--peach-glow) 45%, transparent), transparent); }
   }
+  .alur .j-wrap { position: relative; }
+  .nunjuk { height: 210px; width: auto; top: 0; right: clamp(24px, 6vw, 88px); }
+  @media (max-width: 1199px) { .nunjuk { height: 170px; } } /* keeps its feet above the sticky stage */
+  @media (max-width: 1099px) { .nunjuk { display: none; } } /* would sit on the h2 */
   .alur-head { max-width: 820px; }
   .j-flow { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 72px); margin-top: clamp(40px, 5vw, 72px); }
   .j-step { position: relative; display: flex; align-items: center; height: clamp(280px, 50vh, 420px); }

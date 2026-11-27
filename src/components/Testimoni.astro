@@ -29,14 +29,17 @@ const list = solo ? items.slice(0, 1) : items;
         </figcaption>
       </figure>
     ))}
+    {!solo && list.length > 1 && <img class="illus desk-only presenter" src="/images/illus/presenter.svg" alt="" width="116" height="250" loading="lazy" decoding="async" data-reveal style="--i:2" />}
   </div>
 )}
 
 <style>
-  .tm { --slant: 36px; --r: 20px; margin-top: clamp(40px, 5vw, 72px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .tm { --slant: 36px; --r: 20px; --overlap: 48px; --tm-gap: clamp(40px, 5vw, 72px); margin-top: var(--tm-gap); position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  /* Abs-pos in grid area cols 1-4 / row 1 (explicit end line: a bare `grid-row: 1` would run to the container edge). Feet land on card 2's top edge (row 1 bottom minus the overlap), hand points at card 1. Sits in the empty slot beside both cards so nothing covers it and no z-index is needed. Height is capped so a short card 1 can't push the head above .tm into the margin. */
+  .presenter { grid-column: 1 / 5; grid-row: 1 / 2; right: 24px; bottom: var(--overlap); height: min(250px, calc(var(--tm-gap) + 168px)); width: auto; }
   .card { margin: 0; display: flex; flex-direction: column; position: relative; color: var(--ink); filter: drop-shadow(0 14px 18px rgb(80 40 10 / 0.1)); }
   .card:nth-child(1) { grid-column: 5 / 13; grid-row: 1; align-items: flex-end; z-index: 1; }
-  .card:nth-child(2) { grid-column: 1 / 8; grid-row: 2; margin-top: -48px; z-index: 2; }
+  .card:nth-child(2) { grid-column: 1 / 8; grid-row: 2; margin-top: calc(var(--overlap) * -1); z-index: 2; }
   .body { position: relative; overflow: hidden; background: var(--blush); padding: 28px 28px 32px 88px; min-height: 160px; align-self: stretch; }
   .tr .body { border-radius: var(--r) var(--r) 0 var(--r); }
   .tl .body { border-radius: var(--r) var(--r) var(--r) 0; }

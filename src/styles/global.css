@@ -244,6 +244,36 @@ p {
   }
 }
 
+/* ---- line illustrations ----
+   Characters are Open Peeps by Pablo Stanley (CC0) plus our own robot mascot (public/images/illus/).
+   Decorative only: each component positions its own <img class="illus">, resting on a card edge.
+   --illus-sink: how far the feet dip past the edge so they read as sitting on it, not floating.
+   No z-index on purpose: images paint in DOM order (behind later cards). Where one must sit in
+   front of or behind something, handle it in that component.
+   Breakpoint tiers (all max-width, so "below X"):
+     900  .desk-only (hidden on mobile): santai, nunjuk, nyambut, mikir, presenter. Only robot and duduk stay.
+     1100 too tight to sit beside text: nunjuk (Alur), nyambut (Bantuan) hide.
+     1200 santai (Layanan) hides (12px from the handwritten note at 1100); shrink to fit: robot (Ribet, also
+          narrows the note card), nunjuk (Alur, clears the sticky stage). */
+.illus {
+  --illus-sink: 3px;
+  position: absolute;
+  display: block;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+}
+@media (max-width: 899px) {
+  .illus.desk-only {
+    display: none;
+  }
+}
+@media print {
+  .illus {
+    display: none !important;
+  }
+}
+
 /* ---- scroll reveal + heading magic ----
    Driven by the script in Base.astro. The hidden start state only exists under
    html.js-reveal (set in <head>, skipped for reduced motion), so no-JS and

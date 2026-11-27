@@ -36,6 +36,8 @@ const WING = "M0 96H6C22 96 28 90 34 78L56 16C60 6 68 0 80 0V96Z"; // slanted sh
     </div>
   </div>
   <div class="j-wrap">
+    <div class="cards-wrap">
+    <img class="illus duduk" src="/images/illus/duduk.svg" alt="" width="100" height="150" loading="lazy" decoding="async" data-reveal style="--i:3" />
     <ul class="cards" role="list">
       {CARDS.map((c, n) => (
         <li class="card" data-reveal style={`--i:${n + 3}`}>
@@ -52,6 +54,7 @@ const WING = "M0 96H6C22 96 28 90 34 78L56 16C60 6 68 0 80 0V96Z"; // slanted sh
         </li>
       ))}
     </ul>
+    </div>
   </div>
 </section>
 
@@ -66,7 +69,9 @@ const WING = "M0 96H6C22 96 28 90 34 78L56 16C60 6 68 0 80 0V96Z"; // slanted sh
   .copy { display: flex; flex-direction: column; align-items: flex-start; padding-left: clamp(0px, 8.5vw, 120px); }
   .nyam h2 { margin: 0; font-size: clamp(32px, 3.6vw, 52px); font-weight: 800; line-height: 1.1; letter-spacing: -0.035em; text-wrap: balance; }
   .sub { margin: 14px 0 28px; max-width: 52ch; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.55; }
-  .cards { list-style: none; margin: calc(var(--lift) * -1) 0 0; padding: 0; display: grid; grid-template-columns: 440fr 480fr 304fr; gap: 20px; position: relative; }
+  .cards-wrap { --c1: 440; --c2: 480; --c3: 304; --gap: 20px; --sum: calc(var(--c1) + var(--c2) + var(--c3)); position: relative; margin: calc(var(--lift) * -1) 0 0; }
+  .duduk { height: clamp(110px, 10vw, 150px); width: auto; left: calc((100% - 2 * var(--gap)) * var(--c1) / var(--sum) - 8px); /* 8px left of card 1's right edge */ bottom: calc(100% - var(--illus-sink)); }
+  .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: calc((100% - 2 * var(--gap)) * var(--c1) / var(--sum)) calc((100% - 2 * var(--gap)) * var(--c2) / var(--sum)) calc((100% - 2 * var(--gap)) * var(--c3) / var(--sum)); gap: var(--gap); position: relative; }
   .card { background: var(--card); border: 1px solid var(--card-line); border-radius: 12px; padding: 24px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 30px -18px rgba(80, 40, 10, 0.18); }
   .card h3 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
   .tag { margin: 2px 0 0; font: italic 400 18px / 1.2 var(--font-note); color: var(--accent); }
@@ -80,5 +85,6 @@ const WING = "M0 96H6C22 96 28 90 34 78L56 16C60 6 68 0 80 0V96Z"; // slanted sh
     .tab { margin-inline: 20px; }
     .copy { padding-left: 0; }
     .cards { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .duduk { height: 110px; left: auto; right: 20px; }
   }
 </style>

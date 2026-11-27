@@ -63,6 +63,7 @@ Primary contact: WhatsApp `6282322789429`. Secondary: email decozzfx@gmail.com. 
 - Experience: 4+ years; hero states it as "4+ tahun sebagai Product Engineer". Client names live in a separate strip below the hero, not in the hero.
 - **Absent — do not fabricate:** testimonials, star ratings or review scores (owner chose a wordless badge "Trusted · Fast delivery · Happy clients" on 2026-11-26 until real reviews with a source exist), conversion/outcome metrics, client logos, a personal photo for the "Kenalan" section.
 
+- Illustrations (stage 1.5): line-drawn characters sit on card edges and lean into the content, decorative only (`alt=""`, `pointer-events: none`, hidden in print, mostly desktop-only). They are Open Peeps by Pablo Stanley (CC0) plus our own robot mascot; files in `public/images/illus/`.
 - Accent palette chosen 2026-11-26: Terracotta #B9472A (hover #9A3B22) on warm cream, handwritten annotations in olive #4E5A2B; blue was rejected.
 
 ## Product Principles

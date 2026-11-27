@@ -7,6 +7,7 @@ import { FAQS } from "../../data/jasa";
     <div>
       <h2 id="h-faq" data-magic>Pertanyaan yang <span data-mark="underline">biasanya</span> muncul</h2>
       <p class="j-lede" data-reveal style="--i:1">Belum ketemu jawabannya? Tanya langsung lewat WhatsApp.</p>
+      <img class="illus desk-only mikir" src="/images/illus/mikir.svg" alt="" width="93" height="260" loading="lazy" decoding="async" data-reveal style="--i:2" />
     </div>
     <div class="faq-list">
       {FAQS.map((f, i) => (
@@ -29,6 +30,8 @@ import { FAQS } from "../../data/jasa";
 
 <style>
   .faq-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+  /* unlike the other characters this one is in flow (the left column has no height of its own to anchor to), so it overrides the .illus absolute */
+  .mikir { position: relative; height: 260px; width: auto; margin-top: 32px; }
   .faq-list { border-top: 1px solid var(--ink); }
   details { border-bottom: 1px solid var(--line); }
   summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 26px 4px; font-size: clamp(19px, 1.9vw, 23px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; transition: color 0.2s; }
