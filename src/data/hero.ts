@@ -29,7 +29,7 @@ export const HERO_THUMBS = [1, 2, 3, 4, 5].map((n) => `${H}/t-${n}.webp`);
 
 export const TRUSTED = [
   "Ismaya Group",
-  "CIMB Junior",
+  "PT Infosis",
   "Proyek Kominfo",
   "Veritask",
   "Solum Clinic",
