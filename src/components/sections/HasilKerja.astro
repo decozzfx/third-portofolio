@@ -1,5 +1,7 @@
 ---
 import { hasilWorks, hasilOthers } from "../../data/hasil-kerja";
+import Testimoni from "../Testimoni.astro";
+import { TESTIMONIALS } from "../../data/testimonials";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const total = hasilWorks.length;
@@ -123,6 +125,7 @@ const shotSrcset = (s: { file: string; w: number }) =>
       ))
     }
   </nav>
+  <Testimoni items={TESTIMONIALS.slice(0, 2)} />
 </section>
 
 <style>

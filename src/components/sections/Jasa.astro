@@ -1,7 +1,10 @@
 ---
 import Layanan from "../jasa/Layanan.astro";
 import Perbandingan from "../jasa/Perbandingan.astro";
+import Ribet from "../jasa/Ribet.astro";
 import Alur from "../jasa/Alur.astro";
+import Nyambung from "../jasa/Nyambung.astro";
+import Bantuan from "../jasa/Bantuan.astro";
 import Faq from "../jasa/Faq.astro";
 import ClosingCta from "../jasa/ClosingCta.astro";
 ---
@@ -19,7 +22,10 @@ import ClosingCta from "../jasa/ClosingCta.astro";
 
 <Layanan />
 <Perbandingan />
+<Ribet />
 <Alur />
+<Nyambung />
+<Bantuan />
 <Faq />
 <ClosingCta />
 
@@ -56,6 +62,26 @@ import ClosingCta from "../jasa/ClosingCta.astro";
     color: var(--ink-2);
     max-width: 56ch;
     margin-top: 20px;
+  }
+  .j-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 22px;
+    background: var(--ink);
+    color: var(--bg);
+    border: 1.5px solid var(--ink);
+    border-radius: 6px;
+    font: 600 16px/1.2 var(--font);
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s var(--ease-out);
+  }
+  .j-btn:hover {
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+  }
+  .j-btn:active {
+    transform: scale(0.98);
   }
   .j-nb {
     white-space: nowrap;

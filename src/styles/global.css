@@ -24,6 +24,11 @@
   --amber-line: #d9bd7a;
   --amber-mark: #e8a33d; /* pen marks on dark bands */
   --teal-band: #2e6470; /* full-bleed comparison band */
+  --hatch: repeating-linear-gradient(45deg, rgb(255 255 255 / 0.08) 0 1px, transparent 1px 4px); /* thin diagonal lines over --teal-band */
+  --salmon-band: #ebb08f; /* Nyambung band + tab */
+  --note-brown: #a8644a; /* Ribet display serif (4.1:1 on cream: large text only, >=24px) */
+  --blush: #edd3c4; /* testimonial quote cards */
+  --blush-mark: #b9a08f; /* big quote marks on --blush (decorative) */
   --sand: #f2e4d3; /* calm break band (Layanan) */
   --card: #fff9f2; /* Layanan bento card surface */
   --card-line: #eadbc8;
