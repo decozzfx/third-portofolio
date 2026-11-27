@@ -6,7 +6,7 @@ export const works: Work[] = [
     title: "Dasboraiku",
     year: "2026",
     description:
-      "An AI-assisted ERP for a distribution business that routes goods through warehouses and partner workshops. Owners and warehouse staff talk to an AI admin by text, voice, or a photo of a supplier receipt; it checks stock across locations, then drafts delivery notes, invoices, and stock movements as proposals that only save after a human confirms. Covers purchase orders with per-PO profit, multi-location stock, receivables, and monthly profit reports exported in the owner's Excel layout. Product name, screens, and illustrations use pseudonymized data.",
+      "ERP berbantuan AI untuk usaha distribusi yang menyalurkan barang lewat gudang dan bengkel mitra. Pemilik dan staf gudang bisa ngobrol dengan admin AI lewat teks, suara, atau foto nota supplier. AI mengecek stok di semua lokasi, lalu menyusun surat jalan, invoice, dan mutasi stok sebagai usulan yang baru tersimpan setelah dikonfirmasi orang. Mencakup PO dengan laba per PO, stok multi-lokasi, piutang, dan laporan laba bulanan dalam format Excel milik pemilik. Nama produk, tampilan, dan ilustrasi memakai data samaran.",
     platform: "Website & Mobile",
     stack: [
       "React Router",
@@ -42,7 +42,7 @@ export const works: Work[] = [
     title: "Pusat Excell",
     year: "2026",
     description:
-      "A marketplace for ready-to-use Excel templates, free to download with no sign-up, plus a custom-Excel request service and a free HPP calculator tool.",
+      "Marketplace template Excel siap pakai yang bisa diunduh gratis tanpa daftar. Ada juga layanan pesan Excel custom dan kalkulator HPP gratis.",
     platform: "Website",
     stack: ["SvelteKit", "Tailwind CSS"],
     website: "https://pusatexcell.id/",
@@ -60,7 +60,7 @@ export const works: Work[] = [
     title: "Laundry POS & Management",
     year: "2026",
     description:
-      "A multi-outlet point-of-sale and management app for laundry businesses. Cashiers take orders by weight or piece, print receipts, and find orders by scanning the QR tag; owners track revenue and deadlines across every outlet from one dashboard, manage prices (including special prices for partner customers), branches, and cashier accounts, and pair a WhatsApp number per outlet for automatic order notifications. Customers check their order status on a public page. Screens show the 2026 UI redesign, which also adds a delivery-trip flow with COD settlement.",
+      "Aplikasi kasir dan manajemen untuk usaha laundry multi-outlet. Kasir mencatat order per kilo atau per potong, mencetak struk, dan mencari order dengan scan QR tag. Pemilik memantau omzet dan tenggat semua outlet dari satu dashboard, mengatur harga (termasuk harga khusus pelanggan mitra), cabang, dan akun kasir, serta menyambungkan satu nomor WhatsApp per outlet untuk notifikasi order otomatis. Pelanggan cek status pesanan lewat halaman publik. Tampilan yang ditunjukkan adalah desain ulang 2026, yang juga menambah alur antar-jemput dengan penyelesaian COD.",
     platform: "Mobile App",
     stack: ["SvelteKit", "TypeScript", "PostgreSQL", "Drizzle ORM", "Docker"],
     images: [
@@ -83,7 +83,7 @@ export const works: Work[] = [
     title: "Kurir Voucher",
     year: "2026",
     description:
-      "Official Garena Shell top-up platform — buy Shell vouchers with codes auto-delivered to email and WhatsApp in seconds, no admin chat needed. Covers Free Fire, COD Mobile, Garena AOV, Undawn, Delta Force and more, with QRIS, e-wallet, bank VA and retail payments. Built the storefront, instant-checkout drawer, and an admin dashboard for managing products, vouchers, orders, services, payment logs, and support tickets.",
+      "Platform top-up Shell Garena resmi: beli voucher Shell, kodenya langsung terkirim ke email dan WhatsApp dalam hitungan detik, tanpa chat admin. Mencakup Free Fire, COD Mobile, Garena AOV, Undawn, Delta Force, dan lainnya, dengan pembayaran QRIS, e-wallet, VA bank, dan gerai retail. Kami bangun tampilan toko, panel checkout instan, dan dashboard admin untuk mengelola produk, voucher, order, layanan, log pembayaran, dan tiket bantuan.",
     platform: "Website",
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     website: "https://kurirvocer.id/",
@@ -100,7 +100,7 @@ export const works: Work[] = [
     title: "Veritask AI",
     year: "2025",
     description:
-      "Legal AI platform for Indonesian compliance-focused enterprises. Combines a regulatory database of 300,000+ regulations, 3,000,000+ clauses, and 1,000,000+ court decisions with AI-powered legal research, document drafting, document review, compliance tracking, and risk scoring in a single workspace.",
+      "Platform AI hukum untuk perusahaan Indonesia yang fokus pada kepatuhan. Menggabungkan database 300.000+ peraturan, 3.000.000+ pasal, dan 1.000.000+ putusan pengadilan dengan riset hukum berbantuan AI, penyusunan dan peninjauan dokumen, pemantauan kepatuhan, dan penilaian risiko dalam satu tempat kerja.",
     platform: "Website",
     stack: [
       "Remix",
@@ -125,7 +125,7 @@ export const works: Work[] = [
     title: "Maha-Job",
     year: "2025",
     description:
-      "Job-matching portal that connects Indonesian talent with employers in Japan. The employer side covers a searchable job listing page with filters by industry and visa category (SSW and others), plus a pricing page with monthly and multi-month plans for hiring companies. Built the frontend as Frontend Engineer at PT MF.",
+      "Portal pencocokan kerja yang mempertemukan tenaga kerja Indonesia dengan perusahaan di Jepang. Sisi perusahaan punya halaman lowongan yang bisa dicari dan difilter menurut industri dan kategori visa (SSW dan lainnya), plus halaman harga dengan paket bulanan dan multi-bulan untuk perusahaan yang merekrut. Kami bangun tampilannya.",
     platform: "Website",
     stack: ["React.js", "Next.js", "TypeScript", "Tailwind CSS"],
     website: "https://maha-job.com/employer",
@@ -143,7 +143,7 @@ export const works: Work[] = [
     title: "Maha-Job App",
     year: "2025",
     description:
-      "Mobile app for job seekers who want to work in Japan. Browse and search job listings, open job details and apply, follow your jobs, and chat with the admin from the inbox, with shortcuts to Maha Gakkou for Japanese study and Maha Event. Built the app frontend as Frontend Engineer at PT MF.",
+      "Aplikasi mobile untuk pencari kerja yang ingin bekerja di Jepang. Cari dan telusuri lowongan, buka detail dan lamar, pantau lamaranmu, dan chat dengan admin dari kotak masuk, dengan pintasan ke Maha Gakkou untuk belajar bahasa Jepang dan Maha Event. Kami bangun tampilan aplikasinya.",
     platform: "Mobile App",
     stack: ["React Native", "TypeScript"],
     images: [
@@ -160,7 +160,7 @@ export const works: Work[] = [
     title: "MahaEvent",
     year: "2025",
     description:
-      "Event ticketing platform from the Maha-Job ecosystem for music, sports, seminars, cultural, and community events. Visitors browse upcoming and completed events, open event details with date, venue and ticket status, and look through a gallery of past events. Built the frontend as Frontend Engineer at PT MF.",
+      "Platform tiket acara dari ekosistem Maha-Job untuk acara musik, olahraga, seminar, budaya, dan komunitas. Pengunjung bisa melihat acara yang akan datang dan yang sudah selesai, membuka detail acara berisi tanggal, lokasi, dan status tiket, serta melihat galeri acara sebelumnya. Kami bangun tampilannya.",
     platform: "Website",
     stack: ["React.js", "Next.js", "TypeScript", "Tailwind CSS"],
     website: "https://events.maha-job.com/",
@@ -179,7 +179,7 @@ export const works: Work[] = [
     title: "Maha Gakkou",
     year: "2025",
     description:
-      "Online Japanese-language school and training platform. Learners browse courses (JFT Basic, conversation, SSW preparation), practice exercises per industry, and study vocabulary with Maha Kotoba flashcards, in Indonesian, English, and Japanese. Built the frontend as Frontend Engineer at PT MF.",
+      "Sekolah bahasa Jepang dan platform pelatihan online. Peserta memilih kursus (JFT Basic, percakapan, persiapan SSW), berlatih soal per industri, dan belajar kosakata dengan flashcard Maha Kotoba, dalam bahasa Indonesia, Inggris, dan Jepang. Kami bangun tampilannya.",
     platform: "Website",
     stack: ["React.js", "Next.js", "TypeScript", "Tailwind CSS"],
     website: "https://gakkou.maha-job.com/id",
@@ -197,7 +197,7 @@ export const works: Work[] = [
     title: "Solidarirun 2025",
     year: "2025",
     description:
-      "A running event website for Ponorogo that functions as a platform for registrars, information, and event management for annual solidarity run. With 500+ registered runners, this community-focused racing event provides seamless registration and participant management.",
+      "Situs lomba lari di Ponorogo untuk pendaftaran, informasi, dan pengelolaan acara lari solidaritas tahunan. Dengan 500+ pelari terdaftar, acara komunitas ini berjalan lancar dari pendaftaran sampai pengelolaan peserta.",
     platform: "Website",
     stack: [
       "Next.js",
@@ -223,7 +223,7 @@ export const works: Work[] = [
     title: "PendekaRun 2025",
     year: "2025",
     description:
-      "A national running event website for Madiun City combining solidarity and fitness. The platform provides registration, event information, and management for 10K and 5K categories organized by HIPMI (Association of Young Indonesian Entrepreneurs).",
+      "Situs lomba lari nasional di Kota Madiun yang memadukan solidaritas dan kebugaran. Mencakup pendaftaran, informasi acara, dan pengelolaan untuk kategori 10K dan 5K yang diselenggarakan HIPMI (Himpunan Pengusaha Muda Indonesia).",
     platform: "Website",
     stack: [
       "Next.js",
@@ -247,7 +247,7 @@ export const works: Work[] = [
     title: "USHOP ID",
     year: "2024",
     description:
-      "Ushopid is a top up gaming website for all online games in Indonesia.",
+      "USHOP ID adalah situs top-up game untuk semua game online di Indonesia.",
     platform: "Website",
     stack: ["Next.js 15", "NextUI", "Express", "MongoDB", "Midtrans"],
     website: "https://ushop.id/",
@@ -267,7 +267,7 @@ export const works: Work[] = [
     title: "Supree",
     year: "2024",
     description:
-      "Supree is an attendance management app for workers in Sukolilo village government. The app is used to record the attendance of the workers. Built using React Native and Supabase.",
+      "Supree adalah aplikasi absensi untuk perangkat desa di pemerintah Desa Sukolilo, dipakai untuk mencatat kehadiran para perangkat.",
     platform: "Android",
     stack: ["React Native", "Supabase"],
     images: [
@@ -285,7 +285,7 @@ export const works: Work[] = [
     title: "IConvert Web",
     year: "2024",
     description:
-      "Convert and Transfer Pulsa for all operators in Indonesia - Web version.",
+      "Layanan konversi dan transfer pulsa untuk semua operator di Indonesia, versi web.",
     platform: "Website",
     stack: ["React.js"],
     images: [
@@ -303,7 +303,7 @@ export const works: Work[] = [
     title: "IConvert Mobile",
     year: "2024",
     description:
-      "Convert and Transfer Pulsa for all operators in Indonesia - Mobile app.",
+      "Layanan konversi dan transfer pulsa untuk semua operator di Indonesia, versi aplikasi mobile.",
     platform: "Android",
     stack: ["React Native", "Supabase"],
     images: [
@@ -323,7 +323,7 @@ export const works: Work[] = [
     title: "Kurir Pulsa",
     year: "2025",
     description:
-      "Pulsa-convert and digital payments platform by PT Kurir Pulsa Digitech — a trusted service to convert and cash out pulsa to money or e-wallet quickly and safely, available on web and Android. Built the marketing site and transaction flows.",
+      "Platform konversi pulsa dan pembayaran digital dari PT Kurir Pulsa Digitech: layanan tepercaya untuk menukar dan mencairkan pulsa jadi uang atau e-wallet dengan cepat dan aman, tersedia di web dan Android. Kami bangun situs dan alur transaksinya.",
     platform: "Website & Mobile",
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     website: "https://www.kurirpulsa.com/",
@@ -341,7 +341,7 @@ export const works: Work[] = [
     title: "Grip OS",
     year: "2023",
     description:
-      "Operations and supply chain reporting system for Ismaya Group, supporting inventory management, stock transfers, demand forecasting, anomaly detection, and task monitoring. Contributed as Frontend Engineer building dashboard interfaces and data visualization for restaurant operations.",
+      "Sistem pelaporan operasional dan rantai pasok untuk Ismaya Group, mendukung pengelolaan inventori, transfer stok, perkiraan permintaan, deteksi anomali, dan pemantauan tugas. Kami bangun tampilan dashboard dan visualisasi data untuk operasional restoran.",
     platform: "Website",
     stack: [
       "Next.js",
@@ -359,7 +359,7 @@ export const works: Work[] = [
     title: "Grip Force",
     year: "2023",
     description:
-      "Mobile app for operational checklists and real-time inventory tracking at Ismaya Group, ensuring SOP compliance and seamless integration with Grip OS. Contributed as Frontend Engineer to inventory features including goods receipt, production tracking, and location-based pick recommendations.",
+      "Aplikasi mobile untuk checklist operasional dan pelacakan inventori real-time di Ismaya Group, memastikan SOP dijalankan dan terhubung mulus dengan Grip OS. Kami bangun fitur inventorinya, termasuk penerimaan barang, pelacakan produksi, dan rekomendasi pengambilan barang berdasarkan lokasi.",
     platform: "Mobile App",
     stack: [
       "React Native",
