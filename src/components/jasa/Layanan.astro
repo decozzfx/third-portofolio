@@ -23,10 +23,13 @@ const srcsetFor = ({ src, width }: { src: string; width: number }) => {
     </div>
 
     <div class="svc-list">
-      {SERVICES.map((s) => (
-        <article class="svc" data-reveal>
+      {SERVICES.map((s, n) => (
+        <article class="svc" data-reveal style={`--i:${n % 2}`}>
           <div class="svc-body">
-            <h3>{s.title}</h3>
+            <div class="svc-top">
+              <h3>{s.title}</h3>
+              <span class="tag">{s.tag}</span>
+            </div>
             <div class="price">
               <p class="amount"><small>mulai</small><b>{s.price.from.replace(/^mulai\s+/, "")}</b></p>
               {s.price.detail && <p class="detail">{s.price.detail}</p>}
@@ -36,16 +39,44 @@ const srcsetFor = ({ src, width }: { src: string; width: number }) => {
             <p class="inc-head">Yang kamu dapat</p>
             <ul class="inc">
               {s.items.map((t) => (
-                <li><svg class="j-i"><use href="#j-i-check"></use></svg>{t}</li>
+                <li><svg class="j-i" aria-hidden="true"><use href="#j-i-check"></use></svg>{t}</li>
               ))}
             </ul>
           </div>
           <figure class:list={["media", { phone: s.phone }]}>
-            <img src={s.image.src} srcset={srcsetFor(s.image)} sizes="(min-width: 960px) 50vw, 100vw" width={s.image.width} height={s.image.height} loading="lazy" alt={s.image.alt} />
-            <a class="example" href={s.example.href}>{s.example.label} <svg class="j-i"><use href="#j-i-up"></use></svg></a>
+            <img src={s.image.src} srcset={srcsetFor(s.image)} sizes="(min-width: 900px) 46vw, 100vw" width={s.image.width} height={s.image.height} loading="lazy" alt={s.image.alt} />
+            <a class="example" href={s.example.href}>{s.example.label} <svg class="j-i" aria-hidden="true"><use href="#j-i-up"></use></svg></a>
           </figure>
         </article>
       ))}
+      {/* card 4 is a bonus included in the services above, not an item in SERVICES, so it is hardcoded */}
+      <article class="svc" data-reveal style="--i:1">
+        <div class="svc-body">
+          <p class="chip">Sudah termasuk di website usaha dan aplikasi kasir</p>
+          <div class="svc-top">
+            <h3>Kabar otomatis lewat WhatsApp</h3>
+            <span class="tag">si pengingat</span>
+          </div>
+          <p class="who">Pesanan baru langsung masuk ke WhatsApp kamu, dan pelanggan dikabari otomatis.</p>
+          <ul class="inc">
+            <li><svg class="j-i" aria-hidden="true"><use href="#j-i-check"></use></svg>Pesanan masuk otomatis ke email dan WhatsApp kamu</li>
+            <li><svg class="j-i" aria-hidden="true"><use href="#j-i-check"></use></svg>Pelanggan dikabari otomatis lewat WhatsApp</li>
+          </ul>
+        </div>
+        <div class="media wa">
+          <p class="sr">Contoh notifikasi WhatsApp otomatis: satu pesan ke pemilik usaha untuk pesanan toko online, satu pesan ke pelanggan untuk cucian yang sudah siap.</p>
+          <div class="notif" aria-hidden="true">
+            <div class="nf-head">
+              <span class="av"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"></path><path d="M10 21h4"></path></svg></span>
+              <span><b>Notifikasi otomatis</b><small>dari aplikasimu</small></span>
+            </div>
+            <div class="nf-body">
+              <div class="wb" style="--b:0"><small class="cap">ke kamu · toko online</small><b class="lbl">Pesanan baru masuk</b>2 produk, sudah dibayar lewat QRIS. Cek di halaman admin.</div>
+              <div class="wb" style="--b:1"><small class="cap">ke pelanggan · aplikasi kasir</small>Halo Bu Sari, cucian A-118 sudah selesai dan siap diambil ya. Totalnya Rp42.000.<small class="sent">terkirim otomatis ✓✓</small></div>
+            </div>
+          </div>
+        </div>
+      </article>
     </div>
     <p class="hosting-note" data-reveal><svg class="j-i" aria-hidden="true"><use href="#j-i-check"></use></svg><span>{HOSTING_NOTE.map((p) => (p.bold ? <b>{p.text}</b> : p.text))}</span></p>
     <p class="terms-link"><a class="link" href="/syarat-ketentuan">Lihat syarat &amp; ketentuan →</a></p>
@@ -58,44 +89,68 @@ const srcsetFor = ({ src, width }: { src: string; width: number }) => {
   .price-pill + :global(.j-lede) { margin-top: 16px; }
   .lay-head { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end; }
   .lay-head .hnote { margin-bottom: 6px; flex-direction: column; align-items: flex-end; text-align: right; max-width: 15ch; }
-  .svc-list { display: grid; gap: 28px; margin-top: clamp(40px, 5vw, 64px); }
-  .svc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); background: var(--surface); border: 1px solid var(--line); border-radius: 28px; overflow: hidden; box-shadow: var(--j-shadow); }
-  .svc:nth-child(even) .media { order: -1; }
-  .svc-body { padding: clamp(28px, 3.6vw, 52px); display: flex; flex-direction: column; gap: 22px; }
-  .svc h3 { font-size: clamp(26px, 2.7vw, 36px); line-height: 1.1; font-weight: 800; letter-spacing: -0.03em; }
-  .who { color: var(--ink-2); font-size: 18px; max-width: 44ch; }
-  .inc-head { font-size: 14px; font-weight: 600; color: var(--ink-2); margin-bottom: -10px; }
-  .inc { display: grid; gap: 14px; }
-  .inc li { display: grid; grid-template-columns: 26px 1fr; gap: 12px; font-size: 17.5px; line-height: 1.45; }
+  .svc-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: clamp(40px, 5vw, 64px); }
+  .svc { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--card-line); border-radius: 12px; overflow: hidden; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 30px -18px rgba(80, 40, 10, 0.18); transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out); }
+  @media (hover: hover) {
+    .svc:hover { transform: translateY(-3px); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 18px 36px -16px rgba(80, 40, 10, 0.3); }
+  }
+  .svc-body { padding: 28px 28px 26px; display: flex; flex-direction: column; gap: 18px; }
+  .svc-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; }
+  .svc h3 { font-size: clamp(20px, 1.7vw, 24px); line-height: 1.15; font-weight: 800; letter-spacing: -0.03em; }
+  .tag { font-family: var(--font-note); font-style: italic; font-size: 22px; line-height: 1.1; color: var(--accent); white-space: nowrap; }
+  .who { color: var(--ink-2); font-size: 17px; line-height: 1.5; max-width: 44ch; }
+  .inc-head { font-size: 14px; font-weight: 600; color: var(--ink-2); margin-bottom: -8px; }
+  .inc { display: grid; gap: 12px; }
+  .inc li { display: grid; grid-template-columns: 26px 1fr; gap: 12px; font-size: 16.5px; line-height: 1.45; }
   .inc svg { width: 26px; height: 26px; padding: 4px; border-radius: 50%; background: rgba(185, 71, 42, 0.1); color: var(--accent); stroke-width: 2.4; margin-top: -1px; }
-  .price { display: grid; gap: 4px; margin-top: -10px; }
+  .price { display: grid; gap: 4px; margin-top: -4px; }
   .price p { margin: 0; }
   .amount { display: flex; align-items: baseline; gap: 8px; }
   .amount small { font-size: 15px; color: var(--ink-2); font-weight: 500; }
   .amount b { font-size: clamp(30px, 3vw, 40px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; font-variant-numeric: tabular-nums; }
   .detail { font-size: 15px; line-height: 1.4; color: var(--ink-2); }
-  .hosting-note { margin: 28px 0 0; max-width: none; display: grid; grid-template-columns: 26px 1fr; gap: 12px; align-items: start; font-size: 17.5px; line-height: 1.45; color: var(--ink-2); }
-  .hosting-note svg { width: 26px; height: 26px; padding: 4px; border-radius: 50%; background: rgba(185, 71, 42, 0.1); color: var(--accent); stroke-width: 2.4; margin-top: -1px; }
-  .terms-link { margin: 4px 0 0 38px; }
-  .hosting-note b { color: var(--ink); font-weight: 700; }
-  .media { margin: 0; position: relative; background: var(--bg-2); min-height: 440px; overflow: hidden; display: grid; place-items: center; padding: 36px 32px 92px; }
-  .media img { width: 100%; height: auto; border-radius: 14px; box-shadow: 0 0 0 1px rgba(23, 21, 15, 0.1), 0 24px 48px -20px rgba(23, 21, 15, 0.4); }
-  .media.phone { display: block; padding: 0; }
-  .media.phone img { position: absolute; left: 50%; top: 36px; width: min(340px, calc(100% - 72px)); height: calc(100% - 36px); object-fit: cover; object-position: top; transform: translateX(-50%); border-radius: 30px 30px 0 0; }
+  .hosting-note { margin: 28px 0 0; max-width: none; width: fit-content; display: flex; align-items: center; gap: 10px; padding: 10px 16px; background: var(--callout); border-radius: 10px; font-size: 16px; line-height: 1.45; color: var(--ink); }
+  .hosting-note svg { flex: none; width: 22px; height: 22px; padding: 3px; border-radius: 50%; background: rgba(255, 255, 255, 0.55); color: var(--ink); stroke-width: 2.6; }
+  .terms-link { margin: 14px 0 0; }
+  .hosting-note b { font-weight: 700; }
+  .media { margin: 0; flex: 1; position: relative; background: var(--media-bg); overflow: hidden; display: flex; flex-direction: column; padding: 24px 32px 0; min-height: 300px; }
+  .media img { flex: 1 0 auto; width: 100%; min-height: 0; height: auto; object-fit: cover; object-position: top; border-radius: 10px 10px 0 0; box-shadow: 0 0 0 1px rgba(23, 21, 15, 0.1), 0 24px 48px -20px rgba(23, 21, 15, 0.4); }
+  .media.phone img { flex: 0 0 auto; width: min(300px, 100%); align-self: center; border-radius: 26px 26px 0 0; }
   .example { position: absolute; left: 20px; bottom: 20px; z-index: 2; display: inline-flex; align-items: center; gap: 8px; background: var(--ink); color: var(--bg); padding: 11px 18px 11px 16px; border-radius: 999px; font: 600 15px/1.2 var(--font); text-decoration: none; box-shadow: 0 10px 24px -8px rgba(23, 21, 15, 0.55); transition: transform 0.25s var(--ease-out), background 0.2s; }
-  /* stretched hit area: the whole card media area is clickable */
-  .example::after { content: ""; position: absolute; inset: -440px -600px -440px -600px; border-radius: 0; }
+  /* stretched hit area: clipped by .media, so the whole panel is clickable */
+  .example::after { content: ""; position: absolute; inset: -440px -600px -440px -600px; }
   .media:has(.example:hover) .example, .example:hover { background: var(--accent); transform: translateY(-2px); }
   .example:focus-visible { outline-color: var(--accent); outline-offset: 3px; }
   .example svg { width: 16px; height: 16px; }
 
+  /* card 4: WhatsApp chat mock (bubble look follows WaWidget) */
+  .notif { width: 420px; max-width: 100%; margin: 0 auto; flex: 1; display: flex; flex-direction: column; background: #efe7dd; border-radius: 14px 14px 0 0; overflow: hidden; box-shadow: 0 0 0 1px rgba(23, 21, 15, 0.08), 0 24px 48px -20px rgba(23, 21, 15, 0.3); }
+  .nf-head { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: #1e7a52; color: #fff; }
+  .nf-head span:last-child { display: grid; line-height: 1.3; }
+  .nf-head b { font-weight: 700; font-size: 16px; }
+  .nf-head small { color: #e8f8ef; font-size: 13px; font-weight: 600; }
+  .av { flex: none; width: 36px; height: 36px; border-radius: 50%; background: #f7f3ea; color: #1e7a52; display: grid; place-items: center; }
+  .chip { align-self: flex-start; margin: 0 0 -4px; padding: 4px 10px; border-radius: 999px; background: var(--callout); color: var(--ink); font-size: 13px; font-weight: 600; line-height: 1.4; }
+  .nf-body { display: flex; flex-direction: column; gap: 12px; padding: 16px 16px 24px; }
+  .wb { max-width: 85%; padding: 8px 12px 9px; border-radius: 4px 12px 12px 12px; background: #fff; box-shadow: 0 1px 1px rgba(23, 21, 15, 0.1); font-size: 15px; line-height: 1.45; color: var(--ink); align-self: flex-start; transition: opacity 0.45s var(--ease-blur), translate 0.45s var(--ease-blur), filter 0.45s var(--ease-blur); transition-delay: calc(0.3s + var(--b) * 0.35s); }
+  .wb .lbl { display: block; color: #1e7a52; font-weight: 700; font-size: 14px; }
+  .wb small { display: block; font-size: 12px; color: #5a5647; }
+  .wb .cap { margin-bottom: 2px; }
+  .wb .sent { margin-top: 2px; }
+  /* bubbles cascade in after the card reveals; only the hidden state is gated, so no JS / failsafe / reduced motion = visible */
+  :global(html.js-reveal) .svc[data-reveal]:not(.r-in) .wb { opacity: 0; translate: 0 10px; filter: blur(4px); }
+
   @media (max-width: 899px) {
     .lay-head { grid-template-columns: 1fr; }
     .lay-head .hnote { align-items: flex-start; text-align: left; max-width: none; flex-direction: row; }
-    .svc { grid-template-columns: 1fr; }
-    .svc .media, .svc:nth-child(even) .media { order: -1; min-height: 300px; }
-    .media { padding: 20px 20px 80px; min-height: 0; }
-    .media.phone { min-height: 420px; padding: 0; }
-    .media.phone img { top: 20px; height: calc(100% - 20px); width: min(280px, calc(100% - 40px)); }
+    .svc-list { grid-template-columns: 1fr; }
+    .svc-body { padding: 24px 22px 22px; }
+    .media { padding: 20px 20px 0; min-height: 0; }
+    .media img { flex: none; }
+    .media.phone { max-height: 340px; }
+    .media.phone img { width: min(260px, 100%); }
+    .media.wa { padding: 20px 0 0; }
+    .notif { width: 100%; border-radius: 0; flex: none; }
+    .hosting-note { width: auto; }
   }
 </style>

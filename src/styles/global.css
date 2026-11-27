@@ -25,6 +25,10 @@
   --amber-mark: #e8a33d; /* pen marks on dark bands */
   --teal-band: #2e6470; /* full-bleed comparison band */
   --sand: #f2e4d3; /* calm break band (Layanan) */
+  --card: #fff9f2; /* Layanan bento card surface */
+  --card-line: #eadbc8;
+  --media-bg: #f3e9db; /* tinted media panel inside a bento card */
+  --callout: #f6d9a8; /* amber callout / chip fill */
   --peach-glow: #f4c9a8; /* soft radial glows */
   --footer-bg: #fbf8f2;
   /* type */
@@ -326,7 +330,8 @@ html.js-reveal [data-magic].m-now .mk path {
 @media print {
   html.js-reveal [data-reveal],
   html.js-reveal [data-magic],
-  html.js-reveal [data-magic] .mw {
+  html.js-reveal [data-magic] .mw,
+  html.js-reveal .wb {
     opacity: 1 !important;
     translate: none !important;
     filter: none !important;

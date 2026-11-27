@@ -1,5 +1,6 @@
 export interface Service {
   title: string;
+  tag: string;
   who: string;
   items: string[];
   image: { src: string; width: number; height: number; alt: string };
@@ -11,6 +12,7 @@ export interface Service {
 export const SERVICES: Service[] = [
   {
     title: "Website usaha & toko online",
+    tag: "si etalase",
     who: "Buat warung, toko, atau usaha jasa yang mau tampil rapi dan bisa dipesan online.",
     items: [
       "Etalase produk dengan pembayaran QRIS, e‑wallet, dan transfer bank",
@@ -28,6 +30,7 @@ export const SERVICES: Service[] = [
   },
   {
     title: "Aplikasi kasir & sistem internal",
+    tag: "si tukang catat",
     who: "Buat laundry, toko, atau distributor yang masih nyatat di buku atau Excel.",
     items: [
       "Kasir di HP: catat order per kilo atau per satuan, cetak struk",
@@ -46,6 +49,7 @@ export const SERVICES: Service[] = [
   },
   {
     title: "Dashboard & otomatisasi AI",
+    tag: "si asisten",
     who: "Buat usaha yang notanya banyak dan stoknya capek dirangkum tiap hari.",
     items: [
       "Tanya atau kasih perintah ke asisten AI lewat teks, suara, atau foto nota",
