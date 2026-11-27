@@ -51,13 +51,13 @@ Primary contact: WhatsApp `6282322789429`. Secondary: email decozzfx@gmail.com. 
 
 - Names: brand "Decoz" with tagline "Solusi digital untuk usaha" (future legal entity name, if any: "Decoz Solusi Digital"), WhatsApp persona "Tim Decoz"; founder "Moch Fathurrozi" / "Ozi" (never "Fathur") appears only on /cv; wordmark "decoz".
 - The owner rejected photo-heavy, attraction-heavy portfolio styles (tobiadonadon.com, 2026-11-26): "kurang menonjolkan hasil, orang Indonesia gak suka". He likes fibery.com's calm warm ground, handwritten annotations, and motion that explains rather than decorates.
-- Motion is allowed only when it explains something (e.g. the chat-to-prototype flow). No shaders, 3D, custom cursors, marquees, or decorative loops. Owner-pinned exception (2026-11-26): the hero's app screenshots are an auto-advancing gallery of big cards (floating zero-gravity field was tried and dropped); each card links to its work detail. Owner request (2026-11-27): sections reveal on scroll and section titles get an in-view word rise + hand-drawn pen mark.
+- Motion is allowed only when it explains something (e.g. the chat-to-prototype flow). No shaders, 3D, custom cursors, marquees, or decorative loops — except the owner-requested partner strip (2026-11-27): a slow continuous loop of partner names under the hero, paused on hover, static under reduced motion. Owner-pinned exception (2026-11-26): the hero's app screenshots are an auto-advancing gallery of big cards (floating zero-gravity field was tried and dropped); each card links to its work detail. Owner request (2026-11-27): sections reveal on scroll and section titles get an in-view word rise + hand-drawn pen mark.
 
 ## Evidence on Hand
 
 - Work data with real feature descriptions: `src/data/works.ts` (English descriptions; landing result lines are Indonesian sentences derived only from these).
 - Real product screenshots: `public/images/works/<slug>/` (Laundry POS, Dasboraiku, Kurir Voucher, Pusat Excell are the lead four).
-- Client/employer names usable as a trust line: Ismaya Group, CIMB Junior (via PT Infosis), Kominfo projects (via PT Javan), Veritask, Solum Clinic, Maha-Job, Kurir Pulsa.
+- Client/employer names usable as a trust line (shown as "Partner & klien"): Ismaya Group, PT Infosis (owner replaced "CIMB Junior" with "PT Infosis" on 2026-11-27), Kominfo projects (via PT Javan), Veritask, Solum Clinic, Maha-Job, Kurir Pulsa.
 - Experience: 4+ years; hero states it as "4+ tahun sebagai Product Engineer". Client names live in a separate strip below the hero, not in the hero.
 - **Absent — do not fabricate:** testimonials, star ratings or review scores (owner chose a wordless badge "Trusted · Fast delivery · Happy clients" on 2026-11-26 until real reviews with a source exist), conversion/outcome metrics, client logos, a personal photo for the "Kenalan" section.
 
