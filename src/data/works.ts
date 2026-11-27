@@ -1,6 +1,6 @@
 import type { Work } from "./types";
 
-export const works: Work[] = [
+export const allWorks: Work[] = [
   {
     slug: "dasboraiku",
     title: "Dasboraiku",
@@ -97,6 +97,7 @@ export const works: Work[] = [
   },
   {
     slug: "veritask-ai",
+    hidden: true,
     title: "Veritask AI",
     year: "2025",
     description:
@@ -373,8 +374,15 @@ export const works: Work[] = [
   },
 ];
 
+// hidden works stay in allWorks so they can be restored by removing the flag
+export const works = allWorks.filter((w) => !w.hidden);
+
 export function getWorkBySlug(slug: string): Work | undefined {
   return works.find((work) => work.slug === slug);
+}
+
+export function getAnyWorkBySlug(slug: string): Work | undefined {
+  return allWorks.find((work) => work.slug === slug);
 }
 
 export function getFeaturedWorks(): Work[] {

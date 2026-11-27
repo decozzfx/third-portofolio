@@ -86,19 +86,6 @@ export const hasilWorks: HasilWork[] = [
     ],
   },
   {
-    slug: "veritask-ai",
-    title: "Veritask AI",
-    type: "Platform riset hukum AI",
-    tint: "#D8EAEE",
-    result:
-      "Riset hukum, penyusunan dan review dokumen, sampai pelacakan kepatuhan dalam satu workspace, di atas 300.000+ peraturan.",
-    shots: [
-      { file: "veritask-ai-a", place: B[0], alt: "Beranda Veritask AI: AI legal yang terverifikasi untuk hukum Indonesia", n: 1, w: 1040, h: 650 },
-      { file: "veritask-ai-b", place: B[1], alt: "Fitur riset dan penyusunan dokumen hukum di Veritask AI", n: 2, w: 920, h: 575 },
-      { file: "veritask-ai-c", place: B[2], alt: "Halaman keamanan data di Veritask AI", n: 3, w: 580, h: 363 },
-    ],
-  },
-  {
     slug: "maha-job",
     title: "Maha-Job",
     type: "Portal kerja Indonesia–Jepang",

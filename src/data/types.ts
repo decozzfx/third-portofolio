@@ -10,4 +10,5 @@ export interface Work {
   video?: string;
   category: "freelance" | "learning";
   featured: boolean;
+  hidden?: boolean;
 }

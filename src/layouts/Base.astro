@@ -11,12 +11,14 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  noindex?: boolean;
 }
 
 const {
   title = "Decoz · Solusi digital untuk usaha",
   description = "Decoz, solusi digital untuk usaha: jasa pembuatan website, aplikasi kasir, dan dashboard.",
   image = "/images/og.jpg",
+  noindex = false,
 } = Astro.props;
 
 // build.format "file" serves /route without a trailing slash; the canonical matches.
@@ -70,6 +72,7 @@ const jsonLd =
     <link rel="preload" href={sansUrl} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     {canonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.ico" />
     <meta property="og:type" content="website" />

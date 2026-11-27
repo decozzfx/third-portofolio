@@ -1,14 +1,14 @@
 ---
 import type { GetStaticPaths } from "astro";
 import Base from "../../layouts/Base.astro";
-import { works, getWorkBySlug } from "../../data/works";
+import { allWorks, getAnyWorkBySlug } from "../../data/works";
 import { phoneVariant, readPublicImageSize, smallVariant } from "../../data/image-size";
 import WaCta from "../../components/WaCta.astro";
 
 export const getStaticPaths = (() =>
-  works.map((w) => ({ params: { slug: w.slug } }))) satisfies GetStaticPaths;
+  allWorks.map((w) => ({ params: { slug: w.slug } }))) satisfies GetStaticPaths;
 
-const work = getWorkBySlug(Astro.params.slug!)!;
+const work = getAnyWorkBySlug(Astro.params.slug!)!;
 const description =
   work.description.length <= 160
     ? work.description
@@ -58,6 +58,7 @@ const links =
   title={`${work.title} — decoz`}
   description={description}
   image={work.images[0]}
+  noindex={work.hidden}
 >
   <article class="section">
     <div class="wrap">
