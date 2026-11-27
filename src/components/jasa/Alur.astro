@@ -4,6 +4,9 @@ import { prototypes } from "../../data/prototypes";
 
 const canvasProto = prototypes.find((p) => p.slug === "laundry-pos")!;
 const canvasGroups = canvasProto.groups.slice(0, 2);
+// 320px copies of the Laundry POS screens (frames render ~130-160px wide here)
+const thumbOf = (src: string) =>
+  src.replace("/images/works/laundry-pos/", "/images/landing/alur/laundry-");
 ---
 
 <section class="j-sec alur" id="alur" aria-labelledby="h-alur">
@@ -29,9 +32,9 @@ const canvasGroups = canvasProto.groups.slice(0, 2);
           <div class="j-bar"><span class="j-avatar">D</span>Tim Decoz<small>WhatsApp</small></div>
           <div class="j-body j-chat" style="padding:20px 20px 0">
             <div class="j-msgs">
-              <p class="j-msg me m1" data-t="Halo kak, mau bikin aplikasi kasir buat laundryku">Halo kak, mau bikin aplikasi kasir buat laundryku</p>
+              <p class="j-msg me m1" data-t="Halo kak, laundryku 2 cabang, ada antar-jemput juga. Mau bikin sistem kasirnya">Halo kak, laundryku 2 cabang, ada antar-jemput juga. Mau bikin sistem kasirnya</p>
               <span class="j-dots" hidden><i></i><i></i><i></i></span>
-              <p class="j-msg team m2" data-t="Halo! Boleh cerita dulu soal usahanya?">Halo! Boleh cerita dulu soal usahanya?</p>
+              <p class="j-msg team m2" data-t="Siap kak! Boleh cerita alurnya, dari terima cucian sampai diantar?">Siap kak! Boleh cerita alurnya, dari terima cucian sampai diantar?</p>
             </div>
             <div class="j-composer" style="margin:12px 0 16px"><span class="j-typed"></span><span class="j-caret"></span><span class="j-send"><svg class="j-i"><use href="#j-i-send"></use></svg></span></div>
           </div>
@@ -40,13 +43,18 @@ const canvasGroups = canvasProto.groups.slice(0, 2);
         <div class="j-scene" data-i="1">
           <div class="j-bar"><span class="j-dot"></span>Catatan kebutuhan</div>
           <div class="j-body">
-            <p class="j-lead">Yang perlu ada di aplikasimu</p>
+            <p class="j-lead">Laundry <i aria-hidden="true">·</i> 2 cabang <i aria-hidden="true">·</i> antar-jemput</p>
             <ul class="j-need">
-              <li style="--d:.5s"><span class="j-box" style="--d:.5s"><svg class="chk" viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><div><b>Kasir</b><span>Catat order dan cetak struk</span></div></li>
-              <li style="--d:1.2s"><span class="j-box" style="--d:1.2s"><svg class="chk" viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><div><b>Stok</b><span>Stok barang dan bahan selalu kepantau</span></div></li>
-              <li style="--d:1.9s"><span class="j-box" style="--d:1.9s"><svg class="chk" viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><div><b>Laporan</b><span>Omzet harian tanpa hitung manual</span></div></li>
-              <li style="--d:2.6s"><span class="j-box" style="--d:2.6s"><svg class="chk" viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><div><b>Notif WA</b><span>Pelanggan dikabari otomatis</span></div></li>
+              <li style="--d:0.4s"><span class="j-box" style="--d:0.4s"><svg class="chk" viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><div><p class="j-row1"><b>Harga campur</b><i class="j-pill">Harga</i></p><span>Per kilo, per potong, plus harga khusus pelanggan mitra</span></div></li>
+              <li style="--d:0.85s"><span class="j-box" style="--d:0.85s"><svg class="chk" viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><div><p class="j-row1"><b>2 cabang, 1 dashboard</b><i class="j-pill">Cabang</i></p><span>Kamu pantau omzet dan tenggat semua outlet</span></div></li>
+              <li style="--d:1.3s"><span class="j-box" style="--d:1.3s"><svg class="chk" viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><div><p class="j-row1"><b>WA tiap cabang</b><i class="j-pill">Cabang</i></p><span>Setiap outlet kirim notif dari nomornya sendiri</span></div></li>
+              <li style="--d:1.75s"><span class="j-box" style="--d:1.75s"><svg class="chk" viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><div><p class="j-row1"><b>Antar-jemput + COD</b><i class="j-pill">Kurir</i></p><span>Bayar di tempat, langsung tercatat di sistem</span></div></li>
+              <li style="--d:2.2s"><span class="j-box" style="--d:2.2s"><svg class="chk" viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><div><p class="j-row1"><b>Lacak pakai QR</b><i class="j-pill">Cucian</i></p><span>Scan tag, order dan statusnya langsung ketemu</span></div></li>
             </ul>
+            <p class="hnote note-fade" style="--nf:2.7s;--nd:2.9s">
+              yang ribet kami catat semua
+              <svg class="hpen" viewBox="0 0 110 64" aria-hidden="true"><path pathLength="1" d="M6 56C40 60 78 46 100 14"></path><path pathLength="1" d="M82 16l18-4 2 18"></path></svg>
+            </p>
           </div>
         </div>
 
@@ -62,7 +70,7 @@ const canvasGroups = canvasProto.groups.slice(0, 2);
                       {g.frames.map((f) => (
                         <figure class="j-frame">
                           <figcaption>{f.label}</figcaption>
-                          <img src={f.src} width={f.width} height={f.height} alt="" loading="lazy" draggable="false" />
+                          <img src={f.src} srcset={`${thumbOf(f.src)} 320w, ${f.src} ${f.width}w`} sizes="160px" width={f.width} height={f.height} alt="" loading="lazy" draggable="false" />
                         </figure>
                       ))}
                     </div>
@@ -166,7 +174,6 @@ const canvasGroups = canvasProto.groups.slice(0, 2);
   @keyframes j-grow { from { transform: scaleX(0); } to { transform: scaleX(0.72); } }
   @keyframes j-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
   @keyframes j-stamp { 0% { opacity: 0; transform: rotate(-8deg) scale(1.5); } 60% { opacity: 1; transform: rotate(-8deg) scale(0.95); } 100% { opacity: 1; transform: rotate(-8deg) scale(1); } }
-  @keyframes j-ch { from { opacity: 0; transform: translateY(0.15em); } to { opacity: 1; transform: none; } }
   @keyframes j-bounce { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-4px); } }
   @keyframes j-boxon { from { background: var(--bg); border-color: var(--line); } to { background: var(--accent); border-color: var(--accent); } }
 
@@ -182,9 +189,9 @@ const canvasGroups = canvasProto.groups.slice(0, 2);
   :global(html:not(.static)) .j-scene.on .j-world { animation: j-drift 8s 1s ease-in-out infinite alternate; }
   :global(html:not(.static)) .j-scene.on .j-stamp { animation: j-stamp 0.5s 1.4s var(--ease-out) both; }
   :global(html:not(.static)) .j-scene:not(.on) .j-stamp { opacity: 0; }
-  :global(html:not(.static)) .j-scene.on .hnote path { animation: j-draw 0.8s 1.3s cubic-bezier(0.65, 0, 0.35, 1) both; }
+  :global(html:not(.static)) .j-scene.on .hnote path { animation: j-draw 0.8s var(--nd, 1.3s) cubic-bezier(0.65, 0, 0.35, 1) both; }
   :global(html:not(.static)) .j-scene:not(.on) .hnote path { stroke-dashoffset: 1; }
-  :global(html:not(.static)) .j-scene.on .note-fade { animation: j-fadein 0.5s 1s var(--ease-out) both; }
+  :global(html:not(.static)) .j-scene.on .note-fade { animation: j-fadein 0.5s var(--nf, 1s) var(--ease-out) both; }
   :global(html:not(.static)) .j-scene:not(.on) .note-fade { opacity: 0; }
   .chk, .j-shield { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
   .chk path, .j-shield path { stroke-dasharray: 1; stroke-dashoffset: 0; }
@@ -195,13 +202,14 @@ const canvasGroups = canvasProto.groups.slice(0, 2);
   .j-msg:not([hidden]) { animation: j-rise 0.4s var(--ease-out) both; }
   .j-msg.me { align-self: flex-end; background: var(--bubble-me); border-bottom-right-radius: 6px; }
   .j-msg.team { align-self: flex-start; background: #fff; border: 1px solid var(--line); border-bottom-left-radius: 6px; }
-  .j-msg :global(.c), .j-typed :global(.c) { display: inline-block; white-space: pre; animation: j-ch 0.12s ease-out both; }
+  /* chars stay inline so lines wrap at word boundaries */
+  .j-msg :global(.c), .j-typed :global(.c) { animation: j-fadein 0.12s ease-out both; }
   .j-dots { align-self: flex-start; display: flex; gap: 5px; background: #fff; border: 1px solid var(--line); padding: 14px 16px; border-radius: 18px; border-bottom-left-radius: 6px; }
   .j-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-3); animation: j-bounce 1s infinite; }
   .j-dots i:nth-child(2) { animation-delay: 0.15s; }
   .j-dots i:nth-child(3) { animation-delay: 0.3s; }
-  .j-composer { flex: none; margin: 0 16px 16px; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 6px 6px 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); font-size: 17px; }
-  .j-typed { min-width: 0; display: block; overflow: hidden; white-space: nowrap; }
+  .j-composer { flex: none; margin: 0 16px 16px; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 6px 6px 18px; border: 1px solid var(--line); border-radius: 26px; background: var(--bg); font-size: 17px; }
+  .j-typed { min-width: 0; flex: 1; display: block; white-space: pre-wrap; line-height: 1.4; }
   .j-typed:empty + .j-caret { display: none; }
   .j-typed:empty::before { content: "Ketik pesan"; color: var(--ink-3); }
   .j-composer .j-caret { display: inline-block; width: 0.08em; min-width: 2px; height: 1.05em; border-radius: 2px; background: var(--ink); animation: blink 1s steps(1) infinite; margin-left: -6px; vertical-align: baseline; }
@@ -210,17 +218,22 @@ const canvasGroups = canvasProto.groups.slice(0, 2);
 
   /* 2 checklist */
   .j-need { display: grid; gap: 0; }
-  .j-need li { display: grid; grid-template-columns: 48px 1fr; gap: 20px; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .j-need li { display: grid; grid-template-columns: 36px 1fr; gap: 16px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--line); }
   .j-need li:last-child { border: 0; }
-  .j-need .j-box { width: 48px; height: 48px; border-radius: 12px; border: 2px solid var(--line); display: grid; place-items: center; color: #fff; background: var(--bg); }
-  .j-need .j-box svg { width: 28px; height: 28px; opacity: 1; }
+  .j-need .j-box { width: 36px; height: 36px; border-radius: 10px; border: 2px solid var(--line); display: grid; place-items: center; color: #fff; background: var(--bg); }
+  .j-need .j-box svg { width: 22px; height: 22px; opacity: 1; }
   :global(.static) .j-need .j-box { background: var(--accent); border-color: var(--accent); }
   :global(html:not(.static)) .j-scene:not(.on) .j-need .j-box svg { opacity: 0; }
   :global(html:not(.static)) .j-scene.on .j-need .j-box { animation: j-boxon 0.01s var(--d) both; }
   :global(html:not(.static)) .j-scene.on .j-need .j-box svg { animation: j-pop 0.01s var(--d) both; }
-  .j-need b { display: block; font-size: clamp(22px, 2.2vw, 28px); letter-spacing: -0.02em; line-height: 1.2; }
-  .j-need span { display: block; font-size: 16px; color: var(--ink-3); }
-  .j-lead { font-size: 14px; font-weight: 600; color: var(--ink-3); margin-bottom: 4px; }
+  .j-need .j-row1 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .j-need b { font-size: clamp(18px, 1.7vw, 21px); letter-spacing: -0.02em; line-height: 1.25; }
+  .j-need .j-pill { font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2); background: var(--bg-2); border-radius: var(--r-pill); padding: 2px 9px; }
+  .j-need span:not(.j-box) { display: block; font-size: 15px; line-height: 1.4; color: var(--ink-3); margin-top: 1px; }
+  .j-lead { font-size: 14px; font-weight: 600; color: var(--ink-3); margin-bottom: 6px; }
+  .j-lead i { font-style: normal; margin: 0 4px; }
+  .j-need + .hnote { align-self: flex-end; margin-top: auto; flex-direction: row; align-items: center; font-size: 26px; padding-right: 4px; }
+  .j-need + .hnote svg { width: 44px; height: 26px; }
 
   /* 3 prototype */
   .j-body.j-proto { padding: 0; overflow: hidden; }
@@ -288,6 +301,8 @@ const canvasGroups = canvasProto.groups.slice(0, 2);
     .j-step .j-t { color: var(--ink); }
     .j-step .j-d { color: var(--ink-2); }
     .j-step .j-scene { position: relative; inset: auto; height: 420px; margin-top: 20px; opacity: 1; transform: none; filter: none; pointer-events: auto; transition: none; }
+    .j-step[data-i="0"] .j-scene { height: auto; min-height: 440px; }
+    .j-step[data-i="1"] .j-scene { height: auto; min-height: 556px; }
     .j-step.active .j-num { transform: none; }
   }
   @media (max-width: 520px) {
@@ -304,6 +319,9 @@ const canvasGroups = canvasProto.groups.slice(0, 2);
     .j-left { flex-wrap: wrap; gap: 4px 10px; }
     .j-deal .j-foot { flex-direction: column-reverse; align-items: flex-start; }
     .j-body { padding: 16px; }
+    .j-need li { gap: 12px; padding: 9px 0; }
+    .j-need span:not(.j-box) { font-size: 14px; }
+    .j-need + .hnote { font-size: 22px; }
   }
 </style>
 

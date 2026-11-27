@@ -75,31 +75,35 @@ import { WHATSAPP_PREFILL, whatsappUrl } from "../data/contact";
         <a class="bub album" id="m3" href="/prototype/laundry-pos">
           <span class="grid">
             <img
-              src="/images/works/laundry-pos/1.webp"
-              width="728"
-              height="1575"
+              src="/images/landing/widget/laundry-1.webp"
+              width="280"
+              height="606"
+              loading="lazy"
               alt="Laundry POS: beranda kasir"
               style="object-position:top"
             />
             <img
-              src="/images/works/laundry-pos/2.webp"
-              width="728"
-              height="1575"
+              src="/images/landing/widget/laundry-2.webp"
+              width="280"
+              height="606"
+              loading="lazy"
               alt="Laundry POS: input berat cucian"
               style="object-position:0 42%"
             />
             <img
-              src="/images/works/laundry-pos/4.webp"
-              width="728"
-              height="1575"
+              src="/images/landing/widget/laundry-4.webp"
+              width="280"
+              height="606"
+              loading="lazy"
               alt="Laundry POS: detail order"
               style="object-position:top"
             />
             <span class="more">
               <img
-                src="/images/works/laundry-pos/9.webp"
-                width="728"
-                height="1575"
+                src="/images/landing/widget/laundry-9.webp"
+                width="280"
+                height="606"
+                loading="lazy"
                 alt="Laundry POS: ringkasan pemilik"
                 style="object-position:top"
               />
@@ -684,7 +688,6 @@ import { WHATSAPP_PREFILL, whatsappUrl } from "../data/contact";
     const TYPE_MS = 60,
       CLIENT_MS = 35,
       DOTS_MS = 1000,
-      AUTO_MS = 3000,
       TEASER_HIDE_MS = 8000;
     const wa = $("waWidget"),
       DEFAULT_MSG = wa.dataset.defaultMsg ?? "",
@@ -846,7 +849,10 @@ import { WHATSAPP_PREFILL, whatsappUrl } from "../data/contact";
       teaser.classList.remove("show");
       clearTimeout(teaserTimer);
     }
-    $("teaserX").addEventListener("click", hideTeaser);
+    $("teaserX").addEventListener("click", () => {
+      markDone();
+      hideTeaser();
+    });
     $("teaserGo").addEventListener("click", () =>
       setOpen(true, { byUser: true }),
     );
@@ -868,24 +874,31 @@ import { WHATSAPP_PREFILL, whatsappUrl } from "../data/contact";
       else location.href = url;
     });
 
-    // auto behaviour: once per session; panel on desktop, teaser on mobile
+    // auto behaviour: when the services heading is reached, once per page load;
+    // only an explicit dismissal (close / teaser X) silences it for the session
     function auto() {
       if (autoDone() || isOpen) return;
-      markDone();
       if (desktop()) setOpen(true);
       else showTeaser();
     }
-    if (!autoDone()) {
-      setTimeout(auto, AUTO_MS);
-      let seen = false;
-      const heroCta = document.querySelector("[data-wa-hero]");
-      if (heroCta)
-        new IntersectionObserver((es) =>
-          es.forEach((e) => {
-            if (e.isIntersecting) seen = true;
-            else if (seen) auto();
-          }),
-        ).observe(heroCta);
+    const trigger =
+      document.getElementById("h-layanan") ||
+      document.getElementById("layanan");
+    if (trigger && !autoDone()) {
+      // Require a short dwell so a fast anchor jump past the heading doesn't trigger it.
+      let dwell;
+      const io = new IntersectionObserver(
+        (es) => {
+          clearTimeout(dwell);
+          if (!es.some((e) => e.isIntersecting)) return;
+          dwell = setTimeout(() => {
+            io.disconnect();
+            auto();
+          }, 300);
+        },
+        { threshold: 0.5 },
+      );
+      io.observe(trigger);
     }
   })();
 </script>
