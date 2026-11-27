@@ -23,6 +23,8 @@ Service site for **Decoz** (tagline "Solusi digital untuk usaha", chosen 2026-11
 
 A small team that builds the whole thing end to end in-house and works directly with the owner, no middlemen (owner switched from solo "aku" to team "kami" on 2026-11-27). The client sees a working prototype before committing any money: the prototype is FREE (confirmed by owner 2026-11-26) and comes before the deal and the DP.
 
+**Live angle (owner idea, approved and on the site 2026-11-27):** "aplikasi yang sesuai kebutuhan dan alur bisnismu". Ready-made apps force the business into their flow and don't fit complicated or unusual operations; we build around the client's own process. It appears in the hero sub-lead, the services lede, and a "Aplikasi jadi vs dibikinin sesuai alurmu" comparison that is its own section (`src/components/jasa/Perbandingan.astro`, between Layanan and Alur, on a full-bleed teal band), comparing subscription plan tiers against "tanpa paket". Honesty rules still apply: no competitor prices or numbers, no brand names, and the cost row says only "aplikasinya bayar sekali" plus the real hosting terms (server free for 6 months, then a monthly server fee announced beforehand).
+
 ## Operating Context
 
 Real working process (confirmed by the owner):

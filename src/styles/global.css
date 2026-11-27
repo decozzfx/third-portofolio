@@ -22,6 +22,8 @@
   --amber: #7d5200;
   --amber-soft: #f8eed2;
   --amber-line: #d9bd7a;
+  --amber-mark: #e8a33d; /* pen marks on dark bands */
+  --teal-band: #2e6470; /* full-bleed comparison band */
   /* type */
   --font:
     "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, sans-serif;
