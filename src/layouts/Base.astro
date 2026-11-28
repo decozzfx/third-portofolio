@@ -21,14 +21,13 @@ const {
   noindex = false,
 } = Astro.props;
 
-// build.format "file" serves /route without a trailing slash; the canonical matches.
-const canonical = Astro.site
-  ? new URL(Astro.url.pathname.replace(/(.)\/$/, "$1"), Astro.site)
-  : undefined;
+// build.format "file": pathname is /index.html or /route.html in build, /route in dev
+const path = Astro.url.pathname.replace(/(\/index)?\.html$/, "").replace(/(.)\/$/, "$1") || "/";
+const canonical = Astro.site && path !== "/404" ? new URL(path, Astro.site) : undefined;
 const ogImage = Astro.site ? new URL(image, Astro.site) : undefined;
 const wa = whatsappUrl(undefined, "footer");
 const jsonLd =
-  Astro.url.pathname === "/"
+  path === "/"
     ? {
         "@context": "https://schema.org",
         "@type": "ProfessionalService",

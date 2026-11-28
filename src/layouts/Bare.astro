@@ -16,9 +16,9 @@ const {
   image = "/images/og.jpg",
 } = Astro.props;
 
-const canonical = Astro.site
-  ? new URL(Astro.url.pathname.replace(/(.)\/$/, "$1"), Astro.site)
-  : undefined;
+// build.format "file": pathname is /index.html or /route.html in build, /route in dev
+const path = Astro.url.pathname.replace(/(\/index)?\.html$/, "").replace(/(.)\/$/, "$1") || "/";
+const canonical = Astro.site ? new URL(path, Astro.site) : undefined;
 const ogImage = Astro.site ? new URL(image, Astro.site) : undefined;
 ---
 
