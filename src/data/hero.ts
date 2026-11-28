@@ -34,6 +34,7 @@ export const TRUSTED = [
   "Solum Clinic",
   "Maha-Job",
   "Kurir Pulsa",
+  "Cendana Plastindo",
 ];
 
 const phones = (
