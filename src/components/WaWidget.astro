@@ -75,7 +75,7 @@ import { WHATSAPP_PREFILL, whatsappUrl } from "../data/contact";
         <a class="bub album" id="m3" href="/prototype/laundry-pos">
           <span class="grid">
             <img
-              src="/images/landing/widget/laundry-1.webp"
+              data-src="/images/landing/widget/laundry-1.webp"
               width="280"
               height="606"
               loading="lazy"
@@ -83,7 +83,7 @@ import { WHATSAPP_PREFILL, whatsappUrl } from "../data/contact";
               style="object-position:top"
             />
             <img
-              src="/images/landing/widget/laundry-2.webp"
+              data-src="/images/landing/widget/laundry-2.webp"
               width="280"
               height="606"
               loading="lazy"
@@ -91,7 +91,7 @@ import { WHATSAPP_PREFILL, whatsappUrl } from "../data/contact";
               style="object-position:0 42%"
             />
             <img
-              src="/images/landing/widget/laundry-4.webp"
+              data-src="/images/landing/widget/laundry-4.webp"
               width="280"
               height="606"
               loading="lazy"
@@ -100,7 +100,7 @@ import { WHATSAPP_PREFILL, whatsappUrl } from "../data/contact";
             />
             <span class="more">
               <img
-                src="/images/landing/widget/laundry-9.webp"
+                data-src="/images/landing/widget/laundry-9.webp"
                 width="280"
                 height="606"
                 loading="lazy"
@@ -768,6 +768,11 @@ import { WHATSAPP_PREFILL, whatsappUrl } from "../data/contact";
         v ? "Tutup chat WhatsApp" : "Buka chat WhatsApp",
       );
       if (v) {
+        // the album shots are only fetched once the chat is opened
+        panel.querySelectorAll("img[data-src]").forEach((img) => {
+          img.src = img.dataset.src;
+          img.removeAttribute("data-src");
+        });
         hideTeaser();
         if (byUser)
           setTimeout(() => {

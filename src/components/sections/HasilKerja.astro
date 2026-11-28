@@ -5,11 +5,19 @@ import { TESTIMONIALS } from "../../data/testimonials";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const total = hasilWorks.length;
-// shots wider than 700px have a -640 copy; the small ones are served as is
-const shotSrcset = (s: { file: string; w: number }) =>
-  s.w > 700
-    ? `/images/landing/works/${s.file}-640.webp 640w, /images/landing/works/${s.file}.webp ${s.w}w`
-    : undefined;
+// every shot has smaller copies: wide ones -480/-640, phones -240, the small landscape ones -320
+const shotSrcset = (s: { file: string; w: number; h: number }) => {
+  const at = (px: number) => `/images/landing/works/${s.file}-${px}.webp ${px}w`;
+  const full = `/images/landing/works/${s.file}.webp ${s.w}w`;
+  if (s.w > 700) return `${at(480)}, ${at(640)}, ${full}`;
+  return `${at(s.h > s.w ? 240 : 320)}, ${full}`;
+};
+// rendered width is the shot's share of the stage: ~727px stage at desktop, ~460px in the two-column
+// range (821-899px), ~0.91vw in the single column (<=820px), ~370px at 412px
+const shotSizes = (s: { place: number[] }) => {
+  const p = s.place[2];
+  return `(min-width: 900px) ${Math.round(p * 7.3)}px, (min-width: 821px) ${Math.round(p * 4.8)}px, (min-width: 440px) ${(p * 0.91).toFixed(1)}vw, ${Math.round(p * 3.75)}px`;
+};
 ---
 
 <section class="hasil paper-grid" id="karya" aria-labelledby="hasil-title">
@@ -65,14 +73,14 @@ const shotSrcset = (s: { file: string; w: number }) =>
                     class:list={["shot", { phone: w.prototypeHref || s.phone }]}
                     style={`left:${s.place[0]}%;top:${s.place[1]}%;width:${s.place[2]}%;z-index:${s.n};--n:${s.n - 1}`}
                   >
-                    {/* sizes cover the widest render (509px at 1440, 243px at 390) */}
+                    {/* sizes follow place[2], the shot's % of the stage */}
                     {/* later scenes get their src from the script when they come up, so only the first scene costs bytes on load */}
                     <img
                       src={wi === 0 ? `/images/landing/works/${s.file}.webp` : undefined}
                       data-src={wi === 0 ? undefined : `/images/landing/works/${s.file}.webp`}
                       srcset={wi === 0 ? shotSrcset(s) : undefined}
                       data-srcset={wi === 0 ? undefined : shotSrcset(s)}
-                      sizes={s.w > 700 ? "(min-width: 900px) 510px, 245px" : undefined}
+                      sizes={shotSizes(s)}
                       alt={s.alt}
                       width={s.w}
                       height={s.h}

@@ -12,6 +12,16 @@ const EAGER_CARDS = 1;
 // Cards past EAGER_CARDS get their src from the script (see deferredShots), off the critical path.
 const shotSrcset = (img: { src: string; w: number }) =>
   `${img.src.replace(".webp", "-800.webp")} 800w, ${img.src} ${img.w}w`;
+// collage pictures have a small copy: phones -160, the wide web shot -480
+const picSrcset = (p: { src: string; w: number; phone?: boolean }) => {
+  const small = p.phone ? 160 : 480;
+  return `${p.src.replace(".webp", `-${small}.webp`)} ${small}w, ${p.src} ${p.w}w`;
+};
+// rendered: phones ~90px mobile / ~155px desktop / ~225px at 1920, web shot ~250px / ~415px / ~627px
+const picSizes = (p: { phone?: boolean }) =>
+  p.phone
+    ? "(min-width: 1280px) 200px, (min-width: 720px) 160px, 90px"
+    : "(min-width: 1280px) 560px, (min-width: 720px) 420px, 250px";
 ---
 
 <section id="hero" class="hero" aria-label="Pengantar">
@@ -164,6 +174,9 @@ const shotSrcset = (img: { src: string; w: number }) =>
                         <img
                           src={deferred ? undefined : p.src}
                           data-src={deferred ? p.src : undefined}
+                          srcset={deferred ? undefined : picSrcset(p)}
+                          data-srcset={deferred ? picSrcset(p) : undefined}
+                          sizes={picSizes(p)}
                           width={p.w}
                           height={p.h}
                           alt=""

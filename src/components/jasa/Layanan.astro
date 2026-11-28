@@ -4,7 +4,7 @@ import { smallVariant } from "../../data/image-size";
 
 const srcsetFor = ({ src, width }: { src: string; width: number }) => {
   const small = smallVariant(src, width);
-  return small ? `${small} 800w, ${src} ${width}w` : undefined;
+  return small ? `${small.replace(/-800\.webp$/, "-640.webp")} 640w, ${small} 800w, ${src} ${width}w` : undefined;
 };
 ---
 
@@ -45,7 +45,7 @@ const srcsetFor = ({ src, width }: { src: string; width: number }) => {
             </ul>
           </div>
           <figure class:list={["media", { phone: s.phone }]}>
-            <img src={s.image.src} srcset={srcsetFor(s.image)} sizes="(min-width: 900px) 46vw, 100vw" width={s.image.width} height={s.image.height} loading="lazy" alt={s.image.alt} />
+            <img src={s.image.src} srcset={srcsetFor(s.image)} sizes={srcsetFor(s.image) && "(min-width: 900px) min(46vw, 502px), calc(100vw - 82px)"} width={s.image.width} height={s.image.height} loading="lazy" alt={s.image.alt} />
             <a class="example" href={s.example.href}>{s.example.label} <svg class="j-i" aria-hidden="true"><use href="#j-i-up"></use></svg></a>
           </figure>
         </article>
