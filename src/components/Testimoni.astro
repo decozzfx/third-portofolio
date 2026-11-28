@@ -1,0 +1,80 @@
+---
+// Fibery-style blush quote cards. Renders nothing when there are no items.
+// Shape: the body is a rounded box, the author tab is a separate auto-height box under it clipped
+// with a plain CSS polygon (fixed-px slant). No fixed-height SVG path, so long quotes can never
+// overflow it and the slant stays the same angle at any width.
+// solo: one card, author row inside, no tab (the Bantuan panel overlap card).
+import type { Testimonial } from "../data/testimonials";
+
+interface Props {
+  items: Testimonial[];
+  solo?: boolean;
+}
+const { items, solo = false } = Astro.props;
+const list = solo ? items.slice(0, 1) : items;
+---
+
+{list.length > 0 && (
+  <div class:list={["tm", { solo }]}>
+    {list.map((t, n) => (
+      <figure class:list={["card", n % 2 === 0 ? "tr" : "tl"]} data-reveal style={`--i:${n}`}>
+        <div class="body">
+          <span class="qm open" aria-hidden="true">“</span>
+          <blockquote><p>{t.quote}</p></blockquote>
+          <span class="qm close" aria-hidden="true">”</span>
+        </div>
+        <figcaption class="by">
+          {t.avatar ? <img class="av" src={t.avatar} alt="" width="48" height="48" loading="lazy" /> : <span class="av" aria-hidden="true">{[...t.name][0]}</span>}
+          <span class="who"><b>{t.name}</b><em>{t.role}</em></span>
+        </figcaption>
+      </figure>
+    ))}
+    {!solo && list.length > 1 && <img class="illus desk-only presenter" src="/images/illus/presenter.svg" alt="" width="116" height="250" loading="lazy" decoding="async" data-reveal style="--i:2" />}
+  </div>
+)}
+
+<style>
+  .tm { --slant: 36px; --r: 20px; --overlap: 48px; --tm-gap: clamp(40px, 5vw, 72px); margin-top: var(--tm-gap); position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  /* Abs-pos in grid area cols 1-4 / row 1 (explicit end line: a bare `grid-row: 1` would run to the container edge). Feet land on card 2's top edge (row 1 bottom minus the overlap), hand points at card 1. Sits in the empty slot beside both cards so nothing covers it and no z-index is needed. Height is capped so a short card 1 can't push the head above .tm into the margin. */
+  .presenter { grid-column: 1 / 5; grid-row: 1 / 2; right: 24px; bottom: var(--overlap); height: min(250px, calc(var(--tm-gap) + 168px)); width: auto; }
+  .card { margin: 0; display: flex; flex-direction: column; position: relative; color: var(--ink); filter: drop-shadow(0 14px 18px rgb(80 40 10 / 0.1)); }
+  .card:nth-child(1) { grid-column: 5 / 13; grid-row: 1; align-items: flex-end; z-index: 1; }
+  .card:nth-child(2) { grid-column: 1 / 8; grid-row: 2; margin-top: calc(var(--overlap) * -1); z-index: 2; }
+  .body { position: relative; overflow: hidden; background: var(--blush); padding: 28px 28px 32px 88px; min-height: 160px; align-self: stretch; }
+  .tr .body { border-radius: var(--r) var(--r) 0 var(--r); }
+  .tl .body { border-radius: var(--r) var(--r) var(--r) 0; }
+  blockquote { margin: 0; }
+  blockquote p { margin: 0; max-width: 46ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; color: var(--ink); }
+  .qm { position: absolute; font: 400 120px / 1 var(--font-note); color: var(--blush-mark); pointer-events: none; }
+  .open { left: 24px; top: 30px; }
+  .close { right: 24px; bottom: -44px; }
+  .by { display: flex; align-items: center; gap: 14px; background: var(--blush); padding: 18px 28px 20px 32px; width: min(100%, 420px); min-width: 300px; }
+  .tr .by { width: max(280px, calc(62.5% - 24px)); border-radius: 0 0 var(--r) 0; clip-path: polygon(0 0, 100% 0, 100% 100%, var(--slant) 100%); padding-left: calc(32px + var(--slant) / 2); }
+  .tl .by { border-radius: 0 0 0 var(--r); clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%); padding-right: calc(28px + var(--slant)); }
+  .av { flex: none; width: 48px; height: 48px; border-radius: 50%; background: var(--blush-mark); color: #fff; display: grid; place-items: center; font-size: 20px; font-weight: 700; object-fit: cover; }
+  .who { display: grid; line-height: 1.3; }
+  .who b { font-size: 17px; font-weight: 800; }
+  .who em { font: italic 400 18px / 1.3 var(--font-note); color: var(--accent-dark); }
+
+  /* solo: Bantuan overlap card */
+  .solo { display: block; margin: 0; }
+  .solo .card { align-items: stretch; filter: drop-shadow(0 18px 24px rgb(23 21 15 / 0.22)); }
+  .solo .body { border-radius: var(--r) var(--r) 0 0; padding-bottom: 28px; }
+  .solo .by { width: auto; min-width: 0; border-radius: 0 0 var(--r) var(--r); clip-path: none; padding: 0 28px 24px 32px; }
+  .solo .close { bottom: -30px; }
+  .solo .body { padding-right: 76px; }
+
+  @media (max-width: 899px) {
+    .tm { display: flex; flex-direction: column; gap: 24px; --slant: 28px; }
+    .card:nth-child(2) { margin-top: 0; }
+    .card { width: 100%; }
+    .body { padding: 24px 22px 40px 72px; }
+    .qm { font-size: 96px; }
+    .open { left: 16px; top: 24px; }
+    .close { right: 16px; bottom: -36px; }
+    .by, .tr .by { width: min(84%, 360px); min-width: 0; }
+    .solo .by { width: auto; }
+    .solo .body { padding: 24px 20px 20px 64px; }
+    .solo .close { right: 14px; bottom: -26px; }
+  }
+</style>

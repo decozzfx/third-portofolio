@@ -1,0 +1,90 @@
+---
+// Chip letter icons are decorative (aria-hidden); the label carries the meaning. No brand logos.
+type Chip = { l: string; label: string; bg: string; fg?: string };
+const PAY: Chip[] = [
+  { l: "Q", label: "QRIS", bg: "var(--accent)" },
+  { l: "E", label: "E-wallet", bg: "var(--teal-band)" },
+  { l: "T", label: "Transfer bank", bg: "var(--amber-mark)", fg: "var(--ink)" },
+];
+const REPORT: Chip[] = [
+  { l: "W", label: "WhatsApp", bg: "#1e7a52" },
+  { l: "@", label: "Email", bg: "var(--accent)" },
+  { l: "X", label: "Excel", bg: "#2f7a45" },
+  { l: "P", label: "PDF", bg: "var(--ink)" },
+];
+const CARDS: { title: string; tag: string; chips?: Chip[]; text?: string }[] = [
+  { title: "Pembayaran", tag: "tersambung", chips: PAY },
+  { title: "Kabar & laporan", tag: "jalan sendiri", chips: REPORT },
+  { title: "Sistem lain", tag: "bisa dibahas", text: "Udah pakai sistem lain dan mau disambung? Ceritain dulu, kami cek bisanya gimana." },
+];
+const WING = "M0 96H6C22 96 28 90 34 78L56 16C60 6 68 0 80 0V96Z"; // slanted shoulder; fixed shape so corners never stretch
+---
+
+<section class="nyam" id="nyambung" aria-labelledby="h-nyam">
+  <div class="tab" aria-hidden="true">
+    <svg viewBox="0 0 80 96"><path d={WING}></path></svg>
+    <i></i>
+    <svg class="r" viewBox="0 0 80 96"><path d={WING}></path></svg>
+  </div>
+  <div class="band">
+    <div class="j-wrap">
+      <div class="copy">
+        <h2 id="h-nyam" data-magic>Nyambung ke yang udah kamu pakai</h2>
+        <p class="sub" data-reveal style="--i:1">Pembayaran, kabar ke pelanggan, sampai laporan. Aplikasimu nyambung ke alat yang udah biasa kamu pakai.</p>
+        <a class="j-btn" href="#layanan" data-reveal style="--i:2">Lihat layanan →</a>
+      </div>
+    </div>
+  </div>
+  <div class="j-wrap">
+    <div class="cards-wrap">
+    <img class="illus duduk" src="/images/illus/duduk.svg" alt="" width="100" height="150" loading="lazy" decoding="async" data-reveal style="--i:3" />
+    <ul class="cards" role="list">
+      {CARDS.map((c, n) => (
+        <li class="card" data-reveal style={`--i:${n + 3}`}>
+          <h3>{c.title}</h3>
+          <p class="tag">{c.tag}</p>
+          {c.chips && (
+            <ul class="pills" role="list">
+              {c.chips.map((p) => (
+                <li class="pill"><span class="lt" aria-hidden="true" style={`background:${p.bg};color:${p.fg ?? "#fff"}`}>{p.l}</span>{p.label}</li>
+              ))}
+            </ul>
+          )}
+          {c.text && <p class="txt">{c.text}</p>}
+        </li>
+      ))}
+    </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .nyam { --tab-h: 96px; --lift: 72px; background: var(--bg); padding: clamp(24px, 3vw, 40px) 0 clamp(64px, 8vw, 104px); }
+  .tab { display: flex; height: var(--tab-h); margin: 0 clamp(20px, 11vw, 160px) -1px; color: var(--salmon-band); }
+  .tab svg { flex: none; height: var(--tab-h); width: auto; aspect-ratio: 80 / 96; fill: currentColor; }
+  .tab svg.r { transform: scaleX(-1) }
+  .tab i { flex: 1; background: currentColor; margin: 0 -1px; }
+  .band { background: var(--salmon-band); color: var(--ink); padding: clamp(16px, 2vw, 28px) 0 calc(var(--lift) + 40px); }
+  .band :focus-visible { outline-color: var(--ink); } /* accent ring is 2.8:1 on salmon */
+  .copy { display: flex; flex-direction: column; align-items: flex-start; padding-left: clamp(0px, 8.5vw, 120px); }
+  .nyam h2 { margin: 0; font-size: clamp(32px, 3.6vw, 52px); font-weight: 800; line-height: 1.1; letter-spacing: -0.035em; text-wrap: balance; }
+  .sub { margin: 14px 0 28px; max-width: 52ch; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.55; }
+  .cards-wrap { --c1: 440; --c2: 480; --c3: 304; --gap: 20px; --sum: calc(var(--c1) + var(--c2) + var(--c3)); position: relative; margin: calc(var(--lift) * -1) 0 0; }
+  .duduk { height: clamp(110px, 10vw, 150px); width: auto; left: calc((100% - 2 * var(--gap)) * var(--c1) / var(--sum) - 8px); /* 8px left of card 1's right edge */ bottom: calc(100% - var(--illus-sink)); }
+  .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: calc((100% - 2 * var(--gap)) * var(--c1) / var(--sum)) calc((100% - 2 * var(--gap)) * var(--c2) / var(--sum)) calc((100% - 2 * var(--gap)) * var(--c3) / var(--sum)); gap: var(--gap); position: relative; }
+  .card { background: var(--card); border: 1px solid var(--card-line); border-radius: 12px; padding: 24px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 30px -18px rgba(80, 40, 10, 0.18); }
+  .card h3 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+  .tag { margin: 2px 0 0; font: italic 400 18px / 1.2 var(--font-note); color: var(--accent); }
+  .pills { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px 0 9px; background: #fff; border: 1px solid var(--card-line); border-radius: var(--r-pill); font-size: 16px; font-weight: 500; line-height: 1; }
+  .lt { flex: none; width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; font-size: 12px; font-weight: 800; line-height: 1; }
+  .txt { margin: 14px 0 0; font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+
+  @media (max-width: 899px) {
+    .nyam { --tab-h: 48px; --lift: 56px; }
+    .tab { margin-inline: 20px; }
+    .copy { padding-left: 0; }
+    .cards { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .duduk { height: 110px; left: auto; right: 20px; }
+  }
+</style>

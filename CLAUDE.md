@@ -5,108 +5,39 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```bash
-npm run dev      # Start development server with Turbopack at localhost:3000
-npm run build    # Production build
-npm run start    # Start production server
-npm run lint     # Run ESLint
+npm run dev      # Astro dev server at localhost:4321
+npm run build    # Static build to dist/
+npm run preview  # Serve the built site
+npm run check    # astro check (types + .astro diagnostics)
 npm run prettier # Format code with Prettier
 ```
 
 ## Architecture
 
-This is a **Next.js 15** portfolio with **App Router**, **TypeScript**, and **Chakra UI v3**. Uses a dark editorial-premium design aesthetic.
-
-### Tech Stack
-
-- Next.js 15 (App Router)
-- TypeScript
-- Chakra UI v3 with custom theme system
-- Framer Motion for animations
-- GSAP + Lenis (smooth scroll + scroll animations)
-- three.js (hero shader)
-- next-themes for color mode
-
-### Directory Structure
+Static **Astro 7** site, TypeScript strict, plain CSS with custom-property tokens. No UI framework, near-zero client JS. Visual direction: cream/white ground, near-black ink, accent blue `#1D4ED8`, Plus Jakarta Sans body + Instrument Serif italic for hand-written annotations. Site copy is Indonesian; code is English.
 
 ```
-app/
-├── layout.tsx              # Root layout with providers
-├── not-found.tsx           # 404 page
-├── globals.css             # Global styles + fonts
-├── (main)/                 # Route group - main layout
-│   ├── layout.tsx          # Navbar + footer
-│   ├── page.tsx            # Home page
-│   ├── works/
-│   │   ├── page.tsx        # Works list
-│   │   └── [slug]/page.tsx # Dynamic work detail
-│   └── posts/page.tsx
-└── (cv)/                   # Route group - CV layout (wider)
-    ├── layout.tsx
-    └── cv/page.tsx
-
-components/
-├── ui/                     # Chakra v3 providers
-│   └── provider.tsx        # ChakraProvider + ThemeProvider
-├── layout/                 # Layout components
-│   ├── navbar.tsx
-│   └── footer.tsx
-├── motion/                 # Animation / interaction primitives
-│   ├── smooth-scroll.tsx   # Lenis wrapper
-│   ├── text-roll.tsx       # Hover text-roll effect
-│   ├── reveal-words.tsx    # Scroll-triggered word reveal
-│   ├── shiny-cta.tsx       # Shiny button
-│   ├── custom-cursor.tsx   # Custom cursor
-│   └── magnetic.tsx        # Magnetic hover
-├── sections/               # Page sections
-│   ├── hero.tsx
-│   ├── works-list.tsx
-│   ├── how-i-work.tsx
-│   ├── contact-cta.tsx
-│   └── shader-bg.tsx       # three.js hero shader background
-└── common/
-    ├── section.tsx         # Animated section wrapper
-    ├── section-eyebrow.tsx # Numbered eyebrow labels [01]…
-    ├── display-heading.tsx # Serif display headings
-    └── grain.tsx           # CSS grain overlay
-
-lib/
-├── theme.ts                # Chakra UI v3 theme
-├── works.ts                # Works data array + helpers
-└── motion/
-    └── use-scroll-reveal.ts # GSAP scroll reveal hook
-
-types/
-└── index.ts                # TypeScript interfaces
+src/
+├── layouts/Base.astro      # html shell, SEO/OG props, header, footer
+├── pages/
+│   ├── index.astro         # landing (section stubs: hero, karya, layanan, alur, kenalan, faq, kontak)
+│   ├── works/index.astro   # works list
+│   ├── works/[slug].astro  # work detail (getStaticPaths from works data)
+│   ├── cv.astro            # embedded CV PDF
+│   └── 404.astro
+├── components/
+│   ├── WaCta.astro         # WhatsApp CTA button (size hero|compact, hand-drawn outline)
+│   └── WaWidget.astro      # floating WhatsApp chat widget (included once in Base)
+├── data/
+│   ├── works.ts            # works array (newest first), getWorkBySlug/getFeaturedWorks/getWorksByCategory
+│   ├── types.ts            # Work type
+│   └── contact.ts          # WhatsApp number + prefill, email, LinkedIn (single source)
+└── styles/global.css       # tokens (:root, from the approved mocks), reset, shared bits, reduced-motion
+public/                     # favicon, CV PDF, images/works/<slug>/*
 ```
 
-### Key Patterns
+### Conventions
 
-**Route Groups**: `(main)` and `(cv)` provide different layouts without affecting URL structure.
-
-**Theme System** (`lib/theme.ts`):
-
-- Uses `createSystem` API from Chakra UI v3
-- Semantic color tokens: `bg`, `surface`, `border`, `text`, `textMuted`, `accent`
-- Fonts: Instrument Serif (display/emphasis), Inter as Switzer-fallback (body), JetBrains Mono (labels)
-- Dark-only (theme forced dark; toggle removed)
-
-**Works Data** (`lib/works.ts`):
-
-- Centralized work/project data
-- Helper functions: `getWorkBySlug()`, `getFeaturedWorks()`
-
-### Design System (Dark Editorial-Premium)
-
-- Dark near-black background (#0A0A0B) with #FF3D00 accent
-- Numbered section eyebrows [01], [02]… as structural markers
-- Serif-italic emphasis words with hand-drawn underline
-- Text-roll hover effect on interactive text
-- Works displayed as a list with cursor-preview on hover
-- Smooth scroll (Lenis) + scroll-triggered reveals (GSAP)
-- Grain overlay for tactile texture
-- Fullscreen burger menu
-- Custom cursor
-
-### Task Master AI
-
-Configuration in `.taskmasterconfig`. Requires `PERPLEXITY_API_KEY` in `.env` file.
+- New works go at the **top** of the `works` array.
+- Every WhatsApp link carries `data-track="wa-click"` and `data-track-location="<place>"`; build URLs with `whatsappUrl()` from `src/data/contact.ts`.
+- Use tokens from `global.css` instead of literal colors/spacing.

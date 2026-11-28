@@ -1,0 +1,558 @@
+---
+import { hasilWorks, hasilOthers } from "../../data/hasil-kerja";
+import Testimoni from "../Testimoni.astro";
+import { TESTIMONIALS } from "../../data/testimonials";
+
+const pad = (n: number) => String(n).padStart(2, "0");
+const total = hasilWorks.length;
+// every shot has smaller copies: wide ones -480/-640, phones -240, the small landscape ones -320
+const shotSrcset = (s: { file: string; w: number; h: number }) => {
+  const at = (px: number) => `/images/landing/works/${s.file}-${px}.webp ${px}w`;
+  const full = `/images/landing/works/${s.file}.webp ${s.w}w`;
+  if (s.w > 700) return `${at(480)}, ${at(640)}, ${full}`;
+  return `${at(s.h > s.w ? 240 : 320)}, ${full}`;
+};
+// rendered width is the shot's share of the stage: ~727px stage at desktop, ~460px in the two-column
+// range (821-899px), ~0.91vw in the single column (<=820px), ~370px at 412px
+const shotSizes = (s: { place: number[] }) => {
+  const p = s.place[2];
+  return `(min-width: 900px) ${Math.round(p * 7.3)}px, (min-width: 821px) ${Math.round(p * 4.8)}px, (min-width: 440px) ${(p * 0.91).toFixed(1)}vw, ${Math.round(p * 3.75)}px`;
+};
+---
+
+<section class="hasil paper-grid" id="karya" aria-labelledby="hasil-title">
+  <header class="hasil-head">
+    <div>
+      <h2 id="hasil-title" data-magic><span data-mark="underline">Hasil kerja</span></h2>
+      <p class="hasil-sub rise" style="--s:1">
+        Aplikasi yang udah jalan dan dipakai beneran, bukan cuma desain.
+      </p>
+    </div>
+    <div class="annot rise" style="--s:6" aria-hidden="true">
+      <span>klik buat lihat detailnya</span>
+      <svg viewBox="0 0 74 54"
+        ><path pathLength="1" d="M8 4 C 34 2, 62 14, 62 46"></path><path
+          pathLength="1"
+          d="M52 37 L62 48 L68 33"></path></svg
+      >
+    </div>
+  </header>
+
+  <div class="index" id="hk-index">
+    <div class="list-wrap rise" style="--s:2">
+      <div class="glide" id="hk-glide" aria-hidden="true"></div>
+      <ol class="list" id="hk-list" aria-label="Daftar project">
+        {
+          hasilWorks.map((w, i) => (
+            <li>
+              <a class="row" href={`/works/${w.slug}`} data-i={i} data-title={w.title}>
+                <span class="num">{pad(i + 1)}</span>
+                <span class="main">
+                  <span class="title">{w.title}</span>
+                  <span class="type">{w.type}</span>
+                </span>
+                <svg class="arrow" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17L17 5M7.5 5H17v9.5" /></svg>
+                <span class="result"><span class="result-text">{w.result}</span></span>
+                <i class="bar" />
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <div class="panel-wrap rise" style="--s:3">
+      <div class="hk-panel" id="hk-panel">
+        {
+          hasilWorks.map((w, wi) => (
+            <div class="scene" style={`--tint:${w.tint}`}>
+              <a class="scene-link" href={`/works/${w.slug}`} tabindex="-1" aria-hidden="true" />
+              <div class="stage">
+                {w.shots.map((s) => (
+                  <figure
+                    class:list={["shot", { phone: w.prototypeHref || s.phone }]}
+                    style={`left:${s.place[0]}%;top:${s.place[1]}%;width:${s.place[2]}%;z-index:${s.n};--n:${s.n - 1}`}
+                  >
+                    {/* sizes follow place[2], the shot's % of the stage */}
+                    {/* later scenes get their src from the script when they come up, so only the first scene costs bytes on load */}
+                    <img
+                      src={wi === 0 ? `/images/landing/works/${s.file}.webp` : undefined}
+                      data-src={wi === 0 ? undefined : `/images/landing/works/${s.file}.webp`}
+                      srcset={wi === 0 ? shotSrcset(s) : undefined}
+                      data-srcset={wi === 0 ? undefined : shotSrcset(s)}
+                      sizes={shotSizes(s)}
+                      alt={s.alt}
+                      width={s.w}
+                      height={s.h}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </figure>
+                ))}
+              </div>
+              <div class="ctas">
+                {w.prototypeHref ? (
+                  <>
+                    <a class="hk-btn hk-primary" href={w.prototypeHref}>
+                      Lihat semua layar
+                      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+                    </a>
+                    <a class="hk-btn hk-ghost secondary" href={`/works/${w.slug}`}>Detail project</a>
+                  </>
+                ) : (
+                  <a class="hk-btn hk-primary" href={`/works/${w.slug}`}>
+                    Detail project
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+                  </a>
+                )}
+              </div>
+            </div>
+          ))
+        }
+        <button type="button" class="hk-pause" id="hk-pause" aria-pressed="false">
+          <svg class="ic-pause" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3 2h2v8H3zM7 2h2v8H7z" /></svg>
+          <svg class="ic-play" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3 2l7 4-7 4z" /></svg>
+          <span id="hk-pause-label">Jeda</span>
+        </button>
+        <div class="caption" aria-hidden="true">
+          <span class="count" id="hk-count"><span>{pad(1)} / {pad(total)}</span></span>
+          <span class="cap-title" id="hk-cap-title">{hasilWorks[0].title}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="more rise" style="--s:4" aria-label="Project lainnya">
+    <span class="more-label">Dan lainnya</span>
+    {
+      hasilOthers.map((o) => (
+        <a class="chip" href={`/works/${o.slug}`}>
+          {o.title}
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" /></svg>
+        </a>
+      ))
+    }
+  </nav>
+  <Testimoni items={TESTIMONIALS.slice(0, 2)} />
+</section>
+
+<style>
+/* ===== Section ===== */
+.hasil{--ink-quiet:#6B675E;--r-panel:22px;max-width:1360px;margin:0 auto;padding:clamp(56px,8vw,112px) clamp(20px,4vw,48px) clamp(56px,7vw,96px)}
+.hasil-head{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:clamp(28px,3.4vw,48px)}
+.hasil h2{font-size:clamp(40px,5.4vw,76px);line-height:1;letter-spacing:-.035em;font-weight:800;text-wrap:balance}
+.hasil-sub{margin:14px 0 0;max-width:34ch;font-size:clamp(16px,1.35vw,19px);color:var(--ink-2);text-wrap:balance}
+.annot{position:absolute;right:3%;bottom:-34px;display:flex;flex-direction:column;align-items:flex-end;color:var(--note);pointer-events:none}
+.annot span{font-family:var(--font-note);font-style:italic;font-size:clamp(24px,2.2vw,32px);line-height:1;transform:rotate(-3deg);margin-right:36px}
+.annot svg{width:74px;height:54px;margin-top:2px;overflow:visible}
+.annot path{stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-dasharray:1;stroke-dashoffset:1}
+.annot.is-in path{stroke-dashoffset:0;transition:stroke-dashoffset .7s cubic-bezier(.65,0,.35,1) .5s}
+
+/* ===== Index: list + panel ===== */
+.index{display:grid;grid-template-columns:2fr 3fr;gap:clamp(28px,3.6vw,56px);align-items:start}
+.list-wrap{position:relative}
+.list{list-style:none;margin:0;padding:0}
+.glide{position:absolute;left:-14px;right:-14px;top:0;height:0;border-radius:16px;background:rgba(22,20,15,.05);pointer-events:none;will-change:transform,height}
+.list li{position:relative;border-bottom:1px solid var(--line)}
+.list li:last-child{border-bottom:0}
+.row{position:relative;display:grid;grid-template-columns:2.6em 1fr 28px;align-items:start;column-gap:6px;padding:clamp(13px,1.15vw,17px) 0;text-decoration:none;min-height:44px}
+.num{font-size:13px;font-weight:600;color:var(--ink-quiet);font-variant-numeric:tabular-nums;padding-top:.5em;transition:color .3s}
+.main{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px;row-gap:0}
+.title{font-size:clamp(19px,1.55vw,22px);font-weight:500;letter-spacing:-.015em;color:var(--ink-quiet);transition:color .3s}
+.type{font-size:13px;color:var(--ink-quiet)}
+.arrow{width:22px;height:22px;margin-top:.45em;justify-self:end;opacity:0;transform:scale(.4) rotate(-45deg);color:var(--accent)}
+.row.is-active .num,.row.is-active .title{color:var(--ink)}
+.row.is-active .title{font-weight:700}
+.row.is-active .arrow{opacity:1;transform:none;transition:transform .45s cubic-bezier(.34,1.56,.64,1),opacity .2s}
+.result{grid-column:2 / 3;display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease-out)}
+.result>.result-text{display:block;overflow:hidden;margin:0;min-height:0;font-size:clamp(15px,1.15vw,16.5px);line-height:1.5;color:var(--ink-2);max-width:46ch;opacity:0;transform:translateY(6px);filter:blur(3px);transition:opacity .3s,transform .4s var(--ease-out),filter .3s;text-wrap:pretty}
+.row.is-active .result{grid-template-rows:1fr}
+.row.is-active .result>.result-text{opacity:1;transform:none;filter:none;padding-top:8px;transition-delay:.1s}
+.bar{position:absolute;left:2.6em;right:0;bottom:-1px;height:2px;background:var(--accent);transform-origin:left;transform:scaleX(0);opacity:0;pointer-events:none}
+.row.is-active .bar{opacity:1;animation:hk-prog 5s linear forwards;animation-play-state:var(--play,running)}
+.list.is-paused .row.is-active .bar{animation-play-state:paused}
+@keyframes hk-prog{to{transform:scaleX(1)}}
+
+.panel-wrap{position:relative}
+.hk-panel{position:relative;aspect-ratio:5/4;border-radius:var(--r-panel);overflow:hidden;container-type:size;background:#e9e4d8;isolation:isolate;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 18px 40px -22px rgba(22,20,15,.35),0 2px 6px rgba(22,20,15,.06)}
+.scene{position:absolute;inset:0;background:var(--tint);opacity:0;visibility:hidden;transform:scale(1.04);transition:opacity .55s var(--ease-out),transform .6s var(--ease-out),visibility 0s .55s}
+.scene::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 78% 8%,rgba(255,255,255,.55),transparent 60%)}
+.scene.is-active{opacity:1;visibility:visible;transform:none;transition:opacity .55s var(--ease-out),transform .6s var(--ease-out),visibility 0s}
+.scene-link{position:absolute;inset:0;z-index:1}
+.stage{position:absolute;left:50%;top:50%;width:min(100cqw,125cqh);aspect-ratio:5/4;container-type:size;transform:translate(-50%,-50%);translate:calc(var(--lx,0)*1%) calc(var(--ly,0)*1%);pointer-events:none}
+.shot{position:absolute;margin:0;border-radius:1cqw;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(22,20,15,.08),0 .3cqw .6cqw rgba(22,20,15,.1),0 2cqw 4.2cqw -1cqw rgba(22,20,15,.32);opacity:0;transform:translateY(3cqw) scale(.985)}
+.shot.phone{border-radius:3.2cqw}
+.shot img{display:block;width:100%;height:auto}
+.scene.is-active .shot{opacity:1;transform:none;transition:opacity .5s var(--ease-out),transform .7s var(--ease-out);transition-delay:calc(.12s + var(--n)*.075s)}
+.ctas{position:absolute;right:14px;bottom:14px;z-index:3;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.hk-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;transition:transform .25s var(--ease-out),background .2s,box-shadow .2s}
+.hk-btn svg{width:16px;height:16px;transition:transform .25s var(--ease-out)}
+.hk-primary{background:var(--accent);color:#fff;box-shadow:0 8px 18px -8px rgba(185,71,42,.7)}
+.hk-primary:hover{background:var(--accent-dark)}
+.hk-ghost{background:rgba(255,255,255,.92);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 6px 14px -8px rgba(22,20,15,.4)}
+.hk-ghost:hover{background:#fff}
+.hk-btn:hover svg{transform:translateX(3px)}
+.hk-btn:active{transform:scale(.97)}
+.hk-btn:focus-visible{outline-color:var(--ink)}
+.hk-pause{position:absolute;left:14px;top:14px;z-index:3;display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border:0;border-radius:999px;background:rgba(255,255,255,.9);color:var(--ink);font:600 13px/1 var(--font);cursor:pointer;box-shadow:0 0 0 1px var(--line),0 6px 14px -8px rgba(22,20,15,.4);transition:background .2s}
+.hk-pause:hover{background:#fff}
+.hk-pause:focus-visible{outline-color:var(--ink)}
+.hk-pause svg{width:11px;height:11px}
+.hk-pause .ic-play,.hk-pause[aria-pressed="true"] .ic-pause{display:none}
+.hk-pause[aria-pressed="true"] .ic-play{display:block}
+.list.is-off .bar{display:none}
+.caption{position:absolute;left:14px;bottom:14px;z-index:3;display:flex;align-items:center;gap:10px;height:40px;padding:0 16px 0 14px;border-radius:999px;background:rgba(255,255,255,.9);box-shadow:0 0 0 1px var(--line),0 6px 14px -8px rgba(22,20,15,.4);font-size:14px;font-weight:600;pointer-events:none;max-width:calc(100% - 28px)}
+.count{display:inline-block;position:relative;height:1.3em;line-height:1.3em;overflow:hidden;font-variant-numeric:tabular-nums;color:var(--ink-2);font-weight:600}
+.count :global(span){display:block;white-space:nowrap}
+.count :global(span+span){position:absolute;left:0;top:0}
+.cap-title{display:inline-block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+@container (max-width:640px){.hk-ghost.secondary{display:none}}
+
+/* ===== Dan lainnya ===== */
+.more{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:clamp(28px,3vw,44px);padding-top:clamp(20px,2vw,28px);border-top:1px solid var(--line)}
+.more-label{font-size:14px;font-weight:600;color:var(--ink-2);margin-right:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:500;text-decoration:none;color:var(--ink);transition:background .2s,border-color .2s,transform .25s var(--ease-out)}
+.chip svg{width:12px;height:12px;opacity:.5;transition:transform .25s var(--ease-out),opacity .2s}
+.chip:hover{background:rgba(22,20,15,.05);border-color:rgba(22,20,15,.28)}
+.chip:hover svg{opacity:1;transform:translate(2px,-2px)}
+
+/* ===== Entrance ===== */
+.rise{opacity:0;transform:translateY(10px);filter:blur(4px);transition:opacity .5s var(--ease-out),transform .5s var(--ease-out),filter .5s var(--ease-out);transition-delay:calc(var(--s,0)*50ms)}
+.rise.is-in{opacity:1;transform:none;filter:none}
+
+/* ===== Narrow ===== */
+@media (max-width:820px){
+  .hasil-head{display:block}
+  .annot{display:none}
+  .index{grid-template-columns:1fr;gap:20px}
+  .panel-wrap{order:-1}
+  .hk-panel{aspect-ratio:4/3;border-radius:16px}
+  .stage{width:min(100cqw,132cqh)}
+  .ctas{right:10px;bottom:10px}
+  .hk-btn{min-height:40px;padding:0 14px;font-size:13px}
+  .hk-ghost.secondary{display:none}
+  .hk-pause{left:10px;top:10px}
+  .caption{left:10px;bottom:10px;height:36px;font-size:13px}
+  .glide{left:-10px;right:-10px}
+  .row{grid-template-columns:2.2em 1fr 24px}
+  .bar{left:2.2em}
+}
+@media (max-width:420px){ .caption .cap-title{display:none} }
+
+/* ===== Reduced motion ===== */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important}
+  .rise{transform:none;filter:none;transition:opacity .15s linear!important}
+  .scene{transform:none!important;transition:opacity .15s linear,visibility 0s .15s!important}
+  .scene.is-active{transition:opacity .15s linear,visibility 0s!important}
+  .shot,.scene.is-active .shot{transform:none!important;transition:opacity .15s linear!important;transition-delay:0s!important}
+  .result,.result>.result-text,.arrow,.title,.num{transition:opacity .15s linear,color .15s!important}
+  .result>.result-text{transform:none;filter:none}
+  .bar{display:none}
+  .annot path{stroke-dashoffset:0;transition:none}
+  .hk-btn,.hk-btn svg,.chip,.chip svg{transition:background .15s,opacity .15s!important}
+}
+.hasil :focus-visible{border-radius:10px}
+</style>
+
+<script>
+  const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const root = document.getElementById("karya")!;
+  const list = document.getElementById("hk-list")!;
+  const glide = document.getElementById("hk-glide")!;
+  const panel = document.getElementById("hk-panel")!;
+  const countEl = document.getElementById("hk-count")!;
+  const capTitle = document.getElementById("hk-cap-title")!;
+  const index = document.getElementById("hk-index")!;
+  const rows = [...list.querySelectorAll<HTMLAnchorElement>(".row")];
+  const scenes = [...panel.querySelectorAll<HTMLElement>(".scene")];
+  const N = rows.length;
+  const pad = (n: number) => String(n).padStart(2, "0");
+
+  let active = 0;
+  let hoverLock = false;
+  let focusLock = false;
+  let visible = true;
+  let userPaused = false;
+  let autoplayOff = REDUCED;
+  let tappedWasActive: boolean | null = null;
+  const pauseBtn = document.getElementById("hk-pause") as HTMLButtonElement;
+  const pauseLabel = document.getElementById("hk-pause-label")!;
+  if (REDUCED) pauseBtn.hidden = true;
+  const touchLike = () => matchMedia("(hover: none)").matches || innerWidth <= 820;
+
+  function roll(el: HTMLElement, text: string) {
+    while (el.children.length > 1) el.firstElementChild!.remove();
+    const old = el.lastElementChild as HTMLElement | null;
+    if (REDUCED || !old) {
+      el.innerHTML = `<span>${text}</span>`;
+      return;
+    }
+    const nu = document.createElement("span");
+    nu.textContent = text;
+    el.appendChild(nu);
+    const o: KeyframeAnimationOptions = { duration: 350, easing: "cubic-bezier(.22,1,.36,1)", fill: "both" };
+    nu.animate([{ transform: "translateY(100%)" }, { transform: "none" }], o);
+    old.animate([{ transform: "none" }, { transform: "translateY(-100%)" }], o).onfinish = () => {
+      old.remove();
+      if (nu === el.lastElementChild) nu.style.position = "static";
+    };
+  }
+
+  // ---- gliding highlight (follows the live row geometry while rows expand) ----
+  let gy = 0, gh = 0, gUntil = 0, raf = 0, last = 0, ready = false;
+  function target(): [number, number] | null {
+    const li = rows[active]?.parentElement;
+    return li ? [li.offsetTop, li.offsetHeight] : null;
+  }
+  function paint() {
+    glide.style.height = gh + "px";
+    glide.style.transform = `translateY(${gy}px)`;
+  }
+  function step(now: number) {
+    raf = 0;
+    const t = target();
+    if (!t) return;
+    const k = 1 - Math.exp(-Math.min(0.05, (now - last) / 1000) * 14);
+    last = now;
+    gy += (t[0] - gy) * k;
+    gh += (t[1] - gh) * k;
+    paint();
+    if (now < gUntil || Math.abs(t[0] - gy) > 0.4 || Math.abs(t[1] - gh) > 0.4) raf = requestAnimationFrame(step);
+    else {
+      [gy, gh] = t;
+      paint();
+    }
+  }
+  function glideTo(snap: boolean) {
+    const t = target();
+    if (!t || !list.offsetHeight) return;
+    if (snap || !ready) {
+      [gy, gh] = t;
+      ready = true;
+      paint();
+      return;
+    }
+    gUntil = performance.now() + 650;
+    if (!raf) {
+      last = performance.now();
+      raf = requestAnimationFrame(step);
+    }
+  }
+  new ResizeObserver(() => {
+    if (raf || performance.now() <= gUntil) return;
+    const t = target();
+    if (t && (Math.abs(t[0] - gy) > 0.5 || Math.abs(t[1] - gh) > 0.5)) {
+      [gy, gh] = t;
+      paint();
+    }
+  }).observe(list);
+
+  function loadScene(k: number) {
+    scenes[k].querySelectorAll<HTMLImageElement>("img[data-src]").forEach((img) => {
+      if (img.dataset.srcset) img.srcset = img.dataset.srcset;
+      img.src = img.dataset.src!;
+      img.removeAttribute("data-src");
+      img.removeAttribute("data-srcset");
+    });
+  }
+
+  function setActive(i: number, first = false) {
+    if (i === active && !first) return;
+    active = i;
+    rows.forEach((r, k) => {
+      r.classList.toggle("is-active", k === i);
+      if (k === i) r.setAttribute("aria-current", "true");
+      else r.removeAttribute("aria-current");
+    });
+    scenes.forEach((s, k) => s.classList.toggle("is-active", k === i));
+    // current scene plus the next one, so the following slide is ready before it rotates in
+    loadScene(i);
+    loadScene((i + 1) % N);
+    roll(countEl, `${pad(i + 1)} / ${pad(N)}`);
+    capTitle.textContent = rows[i].dataset.title ?? "";
+    if (!first) {
+      if (REDUCED) capTitle.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150 });
+      else
+        capTitle.animate(
+          [
+            { opacity: 0, transform: "translateY(60%)", filter: "blur(6px)" },
+            { opacity: 1, transform: "none", filter: "blur(0)" },
+          ],
+          { duration: 500, easing: "cubic-bezier(.22,1,.36,1)" },
+        );
+    }
+    glideTo(first || REDUCED);
+  }
+
+  // ---- interaction ----
+  setActive(0, true);
+  // warm the remaining scenes one at a time, after the page is done or the first interaction
+  {
+    let k = 0;
+    let started = false;
+    const next = () => {
+      while (k < N && !scenes[k].querySelector("img[data-src]")) k++;
+      if (k >= N) return;
+      loadScene(k++);
+      idle(next);
+    };
+    const idle = (cb: () => void) =>
+      "requestIdleCallback" in window ? requestIdleCallback(cb) : setTimeout(cb, 200);
+    const start = () => {
+      if (started) return;
+      started = true;
+      idle(next);
+    };
+    if (document.readyState === "complete") start();
+    else addEventListener("load", start, { once: true });
+    ["pointerdown", "keydown", "scroll"].forEach((ev) =>
+      addEventListener(ev, start, { once: true, passive: true }),
+    );
+  }
+  rows.forEach((r, i) => {
+    r.addEventListener("pointerenter", (e) => {
+      if (e.pointerType !== "mouse") return;
+      loadScene(i);
+      setActive(i);
+    });
+    r.addEventListener("focus", () => {
+      loadScene(i);
+      setActive(i);
+    });
+    // pointerdown fires before focus, so it still sees the pre-tap selection
+    r.addEventListener("pointerdown", (e) => {
+      tappedWasActive = active === i;
+      if (e.pointerType !== "mouse") stopAutoplay();
+    });
+    r.addEventListener("click", (e) => {
+      const wasActive = tappedWasActive ?? true;
+      tappedWasActive = null;
+      if (touchLike() && !wasActive) {
+        e.preventDefault();
+        setActive(i);
+      }
+    });
+    r.addEventListener("keydown", (e) => {
+      const d = ({ ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 } as Record<string, number>)[e.key];
+      const j = d ? (i + d + N) % N : e.key === "Home" ? 0 : e.key === "End" ? N - 1 : -1;
+      if (j < 0) return;
+      e.preventDefault();
+      rows[j].focus();
+    });
+  });
+  const paused = () =>
+    list.classList.toggle("is-paused", hoverLock || focusLock || userPaused || !visible);
+  function stopAutoplay() {
+    if (autoplayOff) return;
+    autoplayOff = true;
+    list.classList.add("is-off");
+    pauseBtn.hidden = true;
+  }
+  pauseBtn.addEventListener("click", () => {
+    userPaused = !userPaused;
+    pauseBtn.setAttribute("aria-pressed", String(userPaused));
+    pauseLabel.textContent = userPaused ? "Putar" : "Jeda";
+    paused();
+  });
+  panel.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "mouse") stopAutoplay();
+  });
+  index.addEventListener("pointerenter", (e) => {
+    if (e.pointerType === "mouse") {
+      hoverLock = true;
+      paused();
+    }
+  });
+  index.addEventListener("pointerleave", () => {
+    hoverLock = false;
+    paused();
+  });
+  index.addEventListener("focusin", () => {
+    focusLock = true;
+    paused();
+  });
+  index.addEventListener("focusout", (e) => {
+    if (!index.contains(e.relatedTarget as Node | null)) {
+      focusLock = false;
+      paused();
+    }
+  });
+  new IntersectionObserver(
+    ([e]) => {
+      visible = e.isIntersecting;
+      paused();
+    },
+    { threshold: 0.25 },
+  ).observe(index);
+  // autoplay: each active row's progress bar runs 5s, its end advances the selection
+  if (!REDUCED)
+    list.addEventListener("animationend", (e) => {
+      if (!autoplayOff && e.animationName.includes("hk-prog")) setActive((active + 1) % N);
+    });
+
+  // ---- pointer lean (±2.5%, k = 1 - e^(-dt*5)) ----
+  if (!REDUCED && matchMedia("(hover: hover)").matches) {
+    let tx = 0, ty = 0, cx = 0, cy = 0, lt = 0, lr = 0;
+    const tick = (t: number) => {
+      const k = 1 - Math.exp(-Math.min(0.05, (t - lt) / 1000) * 5);
+      lt = t;
+      cx += (tx - cx) * k;
+      cy += (ty - cy) * k;
+      panel.style.setProperty("--lx", cx.toFixed(3));
+      panel.style.setProperty("--ly", cy.toFixed(3));
+      lr = Math.abs(tx - cx) > 0.005 || Math.abs(ty - cy) > 0.005 ? requestAnimationFrame(tick) : 0;
+    };
+    const go = () => {
+      if (!lr) {
+        lt = performance.now();
+        lr = requestAnimationFrame(tick);
+      }
+    };
+    panel.addEventListener("pointermove", (e) => {
+      const b = panel.getBoundingClientRect();
+      tx = ((e.clientX - b.left) / b.width - 0.5) * -5;
+      ty = ((e.clientY - b.top) / b.height - 0.5) * -5;
+      go();
+    });
+    panel.addEventListener("pointerleave", () => {
+      tx = ty = 0;
+      go();
+    });
+  }
+
+  // ---- entrance + annotation ----
+  const annot = root.querySelector<HTMLElement>(".annot")!;
+  const io = new IntersectionObserver(
+    (es) =>
+      es.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("is-in");
+          io.unobserve(e.target);
+        }
+      }),
+    { threshold: 0.12 },
+  );
+  root.querySelectorAll(".rise").forEach((el) => io.observe(el));
+  new IntersectionObserver(
+    (es, o) => {
+      if (es[0].isIntersecting) {
+        annot.classList.add("is-in");
+        o.disconnect();
+      }
+    },
+    { threshold: 0.8 },
+  ).observe(annot);
+
+  // glide needs the final layout once fonts/images settle
+  const resnap = () => {
+    const t = target();
+    if (t) {
+      [gy, gh] = t;
+      paint();
+    }
+  };
+  addEventListener("load", resnap);
+  document.fonts?.ready.then(resnap);
+</script>

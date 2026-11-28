@@ -1,0 +1,155 @@
+---
+import Layanan from "../jasa/Layanan.astro";
+import Perbandingan from "../jasa/Perbandingan.astro";
+import Ribet from "../jasa/Ribet.astro";
+import Alur from "../jasa/Alur.astro";
+import Nyambung from "../jasa/Nyambung.astro";
+import Bantuan from "../jasa/Bantuan.astro";
+import Faq from "../jasa/Faq.astro";
+import ClosingCta from "../jasa/ClosingCta.astro";
+---
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="j-i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></symbol>
+  <symbol id="j-i-up" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"></path></symbol>
+  <symbol id="j-i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></symbol>
+  <symbol id="j-i-send" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-7z"></path></symbol>
+  <symbol id="j-i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></symbol>
+  <symbol id="j-i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"></circle><path d="M11 12l8-8M16 7l3 3"></path></symbol>
+  <symbol id="j-i-book" viewBox="0 0 24 24"><path d="M4 5.5C7 4 10 4 12 6c2-2 5-2 8-.5V19c-3-1.5-6-1.5-8 .5-2-2-5-2-8-.5z"></path><path d="M12 6v13.5"></path></symbol>
+  <symbol id="j-i-update" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0114-5.3L20 9M20 4v5h-5M20 12a8 8 0 01-14 5.3L4 15M4 20v-5h5"></path></symbol>
+</svg>
+
+<Layanan />
+<Perbandingan />
+<Ribet />
+<Alur />
+<Nyambung />
+<Bantuan />
+<Faq />
+<ClosingCta />
+
+<style is:global>
+  :root {
+    --j-note-on-accent: #fce3bc;
+    --j-chip-bg: #fde68a;
+    --j-chip-ink: #5a4300;
+    --j-wrap: 1240px;
+    --j-gutter: clamp(20px, 4vw, 40px);
+    --j-shadow: 0 1px 0 rgba(23, 21, 15, 0.04), 0 24px 48px -28px rgba(23, 21, 15, 0.3);
+  }
+  #layanan {
+    background: var(--sand);
+  }
+  .j-wrap {
+    max-width: var(--j-wrap);
+    margin: 0 auto;
+    padding: 0 var(--j-gutter);
+  }
+  .j-sec {
+    font-size: 17px;
+    line-height: 1.6;
+    padding: clamp(72px, 9vw, 136px) 0 clamp(56px, 7vw, 104px);
+  }
+  .j-sec h2 {
+    font-weight: 800;
+    font-size: clamp(32px, 4.4vw, 60px);
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+  }
+  .j-lede {
+    font-size: clamp(17px, 1.5vw, 20px);
+    color: var(--ink-2);
+    max-width: 56ch;
+    margin-top: 20px;
+  }
+  .j-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 22px;
+    background: var(--ink);
+    color: var(--bg);
+    border: 1.5px solid var(--ink);
+    border-radius: 6px;
+    font: 600 16px/1.2 var(--font);
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s var(--ease-out);
+  }
+  .j-btn:hover {
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+  }
+  .j-btn:active {
+    transform: scale(0.98);
+  }
+  .j-nb {
+    white-space: nowrap;
+  }
+  .j-chip {
+    display: inline-block;
+    background: var(--j-chip-bg);
+    color: var(--j-chip-ink);
+    border: 1px dashed #b58b00;
+    border-radius: 8px;
+    padding: 2px 9px;
+    font: 600 0.8em/1.5 var(--font);
+    letter-spacing: 0;
+    white-space: nowrap;
+    vertical-align: baseline;
+  }
+  svg.j-i {
+    width: 1em;
+    height: 1em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex: none;
+  }
+  .hnote {
+    font: italic 400 clamp(24px, 2.4vw, 32px) / 1.1 var(--font-note);
+    color: var(--note);
+    display: inline-flex;
+    gap: 8px;
+    align-items: flex-start;
+    transform: rotate(-2deg);
+  }
+  .hnote svg.hpen {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    overflow: visible;
+  }
+  .hnote svg.hpen path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 0.7s var(--pen) 0.35s;
+  }
+  .hnote.in svg.hpen path,
+  .static .hnote svg.hpen path {
+    stroke-dashoffset: 0;
+  }
+</style>
+
+<script>
+  // Reduced motion: every mini screen and note renders in its final state.
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.documentElement.classList.add("static");
+  }
+
+  // Hand-drawn notes draw once when they scroll into view.
+  const noteIO = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("in");
+        noteIO.unobserve(e.target);
+      }),
+    { threshold: 0.8 },
+  );
+  document.querySelectorAll("[data-note]").forEach((n) => noteIO.observe(n));
+</script>

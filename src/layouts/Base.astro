@@ -1,0 +1,339 @@
+---
+import "@fontsource-variable/plus-jakarta-sans";
+import "@fontsource/instrument-serif/400-italic.css";
+import "../styles/global.css";
+import sansUrl from "@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url";
+import { EMAIL, LINKEDIN_URL, whatsappUrl } from "../data/contact";
+import WaCta from "../components/WaCta.astro";
+import WaWidget from "../components/WaWidget.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+}
+
+const {
+  title = "Decoz · Solusi digital untuk usaha",
+  description = "Decoz, solusi digital untuk usaha: jasa pembuatan website, aplikasi kasir, dan dashboard.",
+  image = "/images/og.jpg",
+  noindex = false,
+} = Astro.props;
+
+// build.format "file" serves /route without a trailing slash; the canonical matches.
+const canonical = Astro.site
+  ? new URL(Astro.url.pathname.replace(/(.)\/$/, "$1"), Astro.site)
+  : undefined;
+const ogImage = Astro.site ? new URL(image, Astro.site) : undefined;
+const wa = whatsappUrl(undefined, "footer");
+const jsonLd =
+  Astro.url.pathname === "/"
+    ? {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        name: "Decoz",
+        url: "https://decoz.top",
+        description,
+        telephone: "+6282322789429",
+        email: EMAIL,
+        areaServed: "ID",
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Semarang",
+          addressRegion: "Jawa Tengah",
+          addressCountry: "ID",
+        },
+        sameAs: [LINKEDIN_URL],
+      }
+    : undefined;
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      // gate for the scroll-reveal hidden states; absent = everything visible
+      if (
+        !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+        "IntersectionObserver" in window &&
+        "ResizeObserver" in window
+      ) {
+        document.documentElement.classList.add("js-reveal");
+        // failsafe: if the module never wired the observer, drop the gate so nothing stays hidden
+        setTimeout(() => {
+          if (!window.__rv)
+            document.documentElement.classList.remove("js-reveal");
+        }, 3000);
+      }
+    </script>
+    <link rel="preload" href={sansUrl} as="font" type="font/woff2" crossorigin />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.ico" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {ogImage && (
+      <>
+        <meta property="og:image" content={ogImage} />
+        {image === "/images/og.jpg" && (
+          <>
+            <meta property="og:image:width" content="1200" />
+            <meta property="og:image:height" content="630" />
+          </>
+        )}
+        <meta property="og:image:alt" content={title} />
+      </>
+    )}
+    <meta property="og:site_name" content="Decoz" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      Lewati ke konten
+    </a>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="arr-right" viewBox="0 0 80 40">
+        <path pathLength="1" d="M4 8 C30 4 58 12 72 30"></path>
+        <path pathLength="1" d="M60 30 L73 32 L70 18"></path>
+      </symbol>
+      <symbol id="arr-up" viewBox="0 0 40 70">
+        <path pathLength="1" d="M10 68 C12 44 24 24 34 6"></path>
+        <path pathLength="1" d="M24 12 L35 4 L40 17"></path>
+      </symbol>
+      <symbol id="arr-up-s" viewBox="0 0 22 30">
+        <path pathLength="1" d="M14 29 C8 22 8 12 10 3"></path>
+        <path pathLength="1" d="M4 9 L10 2 L16 9"></path>
+      </symbol>
+    </svg>
+
+    <header class="bar">
+      <a class="brand" href="/">
+        decoz
+      </a>
+      <WaCta size="compact" location="header" />
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <span>© {new Date().getFullYear()} decoz</span>
+      <nav aria-label="Kontak">
+        <a
+          href={wa}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-track="wa-click"
+          data-track-location="footer"
+        >
+          WhatsApp
+        </a>
+        <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+        <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+          LinkedIn
+        </a>
+        <a href="/cv">CV</a>
+        <a href="/syarat-ketentuan">Syarat &amp; Ketentuan</a>
+        <a href="/kebijakan-privasi">Kebijakan Privasi</a>
+      </nav>
+    </footer>
+
+    <WaWidget />
+  </body>
+</html>
+
+<script>
+  // Shared scroll reveal: [data-reveal] blocks fade-rise once; [data-magic]
+  // headings split into words that rise out of blur, then [data-mark] phrases
+  // get a pen mark (underline | circle) drawn after the words land.
+  const NS = "http://www.w3.org/2000/svg";
+  const motion = document.documentElement.classList.contains("js-reveal");
+  const STEP_MS = 70;
+
+  function splitWords(node: Node, counter: { n: number }) {
+    for (const child of Array.from(node.childNodes)) {
+      if (child instanceof HTMLElement) {
+        splitWords(child, counter);
+        continue;
+      }
+      if (child.nodeType !== Node.TEXT_NODE) continue;
+      const frag = document.createDocumentFragment();
+      const prev = child.previousSibling;
+      let first = true;
+      for (const part of (child.textContent ?? "").split(/([ \t\n\r]+)/)) {
+        if (!part) continue;
+        if (/^[ \t\n\r]+$/.test(part)) {
+          frag.append(" ");
+        } else {
+          const w = document.createElement("span");
+          w.className = "mw";
+          w.style.setProperty("--w", String(counter.n++));
+          w.textContent = part;
+          // punctuation glued to the previous element must not wrap away from it
+          if (first && prev instanceof HTMLElement) {
+            const glue = document.createElement("span");
+            glue.className = "mw-g";
+            prev.replaceWith(glue);
+            glue.append(prev, w);
+          } else frag.append(w);
+        }
+        first = false;
+      }
+      child.replaceWith(frag);
+    }
+  }
+
+  function pathFor(type: string, w: number, h: number) {
+    if (type === "circle") {
+      // ~1.1 turns so the ends overlap like a pen loop
+      const rx = w / 2 + 7, ry = h / 2 + 3, a0 = -2.5, n = 56;
+      const pts: string[] = [];
+      for (let i = 0; i <= n; i++) {
+        const t = i / n, a = a0 + t * Math.PI * 2 * 1.1, k = 1 + 0.05 * t;
+        pts.push((w / 2 + Math.cos(a) * rx * k).toFixed(1) + " " + (h / 2 + Math.sin(a) * ry * k).toFixed(1));
+      }
+      return "M" + pts.join("L");
+    }
+    const y = h + 1;
+    return `M-2 ${y}C${(w * 0.3).toFixed(1)} ${y - 4} ${(w * 0.62).toFixed(1)} ${y + 4} ${w + 3} ${y - 1}`;
+  }
+
+  function addMark(el: HTMLElement) {
+    const type = el.dataset.mark ?? "underline";
+    el.classList.add("mk");
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS(NS, "path");
+    path.setAttribute("pathLength", "1");
+    svg.append(path);
+    el.append(svg);
+    new ResizeObserver(() => {
+      const w = el.offsetWidth, h = el.offsetHeight;
+      svg.setAttribute("width", String(w));
+      svg.setAttribute("height", String(h));
+      path.setAttribute("d", pathFor(type, w, h));
+    }).observe(el);
+  }
+
+  // wire the block reveal first so a heading failure can never leave blocks hidden
+  const io = motion
+    ? new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (!e.isIntersecting) return;
+            const el = e.target as HTMLElement;
+            io!.unobserve(el);
+            if (el.hasAttribute("data-magic")) return void el.classList.add("m-in");
+            el.classList.add("r-in");
+            // drop the hidden-state rule afterwards so the element's own transitions return
+            el.addEventListener("transitionend", (ev) => {
+              if (ev.target === el && ev.propertyName === "opacity") {
+                el.removeAttribute("data-reveal");
+                el.classList.remove("r-in");
+              }
+            });
+          }),
+        { rootMargin: "0px 0px -5% 0px" },
+      )
+    : null;
+  if (io) {
+    document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
+    (window as unknown as { __rv?: number }).__rv = 1;
+  }
+
+  // the CSS failsafe may already have shown headings; replaying would flash
+  const late = performance.now() > 2000;
+
+  document.querySelectorAll<HTMLElement>("[data-magic]").forEach((h) => {
+    try {
+      const flat = h.cloneNode(true) as HTMLElement;
+      flat.querySelectorAll("br").forEach((br) => br.replaceWith(" "));
+      const text = (flat.textContent ?? "").replace(/[ \t\n\r]+/g, " ").trim();
+      if (motion) {
+        const counter = { n: 0 };
+        splitWords(h, counter);
+        h.style.setProperty("--md", (counter.n - 1) * STEP_MS + 450 + "ms");
+      }
+      h.querySelectorAll<HTMLElement>("[data-mark]").forEach(addMark);
+      if (motion) {
+        // screen readers get the plain sentence once; the animated copy is hidden
+        const vis = document.createElement("span");
+        vis.setAttribute("aria-hidden", "true");
+        vis.setAttribute("translate", "no");
+        vis.append(...Array.from(h.childNodes));
+        const sr = document.createElement("span");
+        sr.className = "sr";
+        sr.textContent = text;
+        h.append(sr, vis);
+      }
+      if (late) h.classList.add("m-now", "m-in");
+    } catch (err) {
+      // a broken heading must end up plainly visible, never hidden
+      console.error(err);
+      h.classList.add("m-now", "m-in");
+    }
+    h.classList.add("m-ready");
+    io?.observe(h);
+  });
+</script>
+
+<style>
+  .bar {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--bar-h);
+    padding: 0 var(--pad);
+  }
+  .brand {
+    font-weight: 800;
+    font-size: 1.375rem;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+  }
+  .skip {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    z-index: 100;
+    padding: 8px 16px;
+    background: var(--surface);
+    border-radius: 6px;
+    transform: translateY(-200%);
+  }
+  .skip:focus {
+    transform: none;
+  }
+  .site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding: 28px var(--pad);
+    font-size: var(--fs-small);
+    color: var(--ink-2);
+    background: var(--footer-bg);
+    border-top: 1px solid rgba(23, 21, 15, 0.08);
+  }
+  .site-footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+  }
+  .site-footer a {
+    text-underline-offset: 3px;
+  }
+</style>

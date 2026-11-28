@@ -1,0 +1,404 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { whatsappUrl } from "../data/contact";
+
+interface Props extends Omit<HTMLAttributes<"a">, "href" | "class:list"> {
+  size?: "hero" | "compact";
+  fullOnMobile?: boolean;
+  tone?: "default" | "inverse";
+  location: string;
+  label?: string;
+  shortLabel?: string;
+  sublabel?: string;
+  prefill?: string;
+}
+
+const {
+  size = "hero",
+  fullOnMobile = false,
+  tone = "default",
+  location,
+  label = "Chat WhatsApp",
+  shortLabel,
+  sublabel = "Tanya dulu, gratis",
+  prefill,
+  ...rest
+} = Astro.props;
+
+const compact = size === "compact";
+const inverse = tone === "inverse";
+const WA_GLYPH =
+  "M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 4.54 0 8.23 3.69 8.23 8.23s-3.69 8.24-8.23 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.16-.48-.29Z";
+const ARROW = "M5 12h14M13 6l6 6-6 6";
+---
+
+<a
+  class:list={[
+    "wa-cta",
+    {
+      "wa-cta--sm": compact,
+      "wa-cta--mfull": fullOnMobile,
+      "wa-cta--inverse": inverse,
+    },
+  ]}
+  href={whatsappUrl(prefill, location)}
+  target="_blank"
+  rel="noopener noreferrer nofollow"
+  data-track="wa-click"
+  data-track-location={location}
+  {...rest}
+>
+  <span class="wa-cta__body">
+    <span class="wa-cta__main">
+      <svg class="wa-cta__g" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d={WA_GLYPH}></path>
+      </svg>
+      <span class="wa-cta__t">
+        <b>
+          {shortLabel ? (
+            <>
+              <span class="wa-cta__long">{label}</span>
+              <span class="wa-cta__short" aria-hidden="true">
+                {shortLabel}
+              </span>
+            </>
+          ) : (
+            label
+          )}
+        </b>
+        {!compact && <small>{sublabel}</small>}
+      </span>
+    </span>
+    <span class="wa-cta__blk" aria-hidden="true">
+      <svg class="a1" viewBox="0 0 24 24">
+        <path d={ARROW}></path>
+      </svg>
+      <svg class="a2" viewBox="0 0 24 24">
+        <path d={ARROW}></path>
+      </svg>
+    </span>
+  </span>
+  <svg
+    class="wa-cta__ink"
+    aria-hidden="true"
+    preserveAspectRatio={inverse ? "none" : undefined}
+  >
+    <path></path>
+  </svg>
+</a>
+
+<style is:global>
+  .wa-cta__short {
+    display: none;
+  }
+  @media (max-width: 600px) {
+    .wa-cta__long {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+    .wa-cta__short {
+      display: inline;
+    }
+  }
+  .wa-cta {
+    --c-bg: var(--accent);
+    --c-bg-h: #ab4126;
+    --c-blk: #9a3b22;
+    --c-blk-h: #7e2f1b;
+    --c-ink: #1a1814;
+    --c-text: #fbf7ee;
+    --c-h: 62px;
+    --c-r: 12px;
+    --c-blk-w: 60px;
+    --c-off: 3px;
+    --c-sw: 2.2px;
+    position: relative;
+    display: inline-flex;
+    vertical-align: middle;
+    text-decoration: none;
+    color: var(--c-text);
+    font-family: inherit;
+    transition: transform 0.15s;
+  }
+  .wa-cta:active {
+    transform: scale(0.98);
+  }
+  .wa-cta:focus-visible {
+    outline: 3px solid var(--c-ink);
+    outline-offset: 6px;
+    border-radius: 14px;
+  }
+  .wa-cta__body {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    min-height: var(--c-h);
+    border-radius: var(--c-r);
+    background: var(--c-bg);
+    overflow: hidden;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      0 10px 20px -10px rgba(23, 21, 15, 0.45);
+    transition: background 0.15s;
+  }
+  .wa-cta__main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 20px 0 18px;
+  }
+  .wa-cta__g {
+    width: 26px;
+    height: 26px;
+    flex: none;
+    color: #fff;
+    transition: transform 0.2s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+  }
+  .wa-cta__t {
+    display: grid;
+    line-height: 1.2;
+    text-align: left;
+    white-space: nowrap;
+  }
+  .wa-cta__t b {
+    font-weight: 600;
+    font-size: 1.0625rem;
+    letter-spacing: 0.005em;
+  }
+  .wa-cta__t small {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    margin-top: 2px;
+  }
+  .wa-cta__blk {
+    position: relative;
+    flex: none;
+    width: var(--c-blk-w);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: var(--c-blk);
+    transition: background 0.15s;
+  }
+  .wa-cta__blk svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: var(--c-text);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.3s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+  }
+  .wa-cta__blk .a2 {
+    position: absolute;
+    transform: translateX(-44px);
+  }
+  .wa-cta__ink {
+    position: absolute;
+    left: -2px;
+    top: -2px;
+    width: calc(100% + 4px);
+    height: calc(100% + 4px);
+    overflow: visible;
+    pointer-events: none;
+    transform: translate(var(--c-off), var(--c-off));
+    transition: transform 0.2s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+  }
+  .wa-cta__ink path {
+    fill: none;
+    stroke: var(--c-ink);
+    stroke-width: var(--c-sw);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .wa-cta:hover .wa-cta__body {
+    background: var(--c-bg-h);
+  }
+  .wa-cta:hover .wa-cta__blk {
+    background: var(--c-blk-h);
+  }
+  .wa-cta:hover .wa-cta__blk .a1 {
+    transform: translateX(44px);
+  }
+  .wa-cta:hover .wa-cta__blk .a2 {
+    transform: translateX(0);
+  }
+  .wa-cta:hover .wa-cta__g {
+    transform: rotate(-8deg) scale(1.06);
+  }
+  .wa-cta:hover .wa-cta__ink {
+    transform: translate(calc(var(--c-off) - 1px), calc(var(--c-off) - 1px));
+  }
+  .wa-cta:active .wa-cta__ink {
+    transform: translate(0, 0);
+  }
+  .wa-cta__g {
+    width: 36px;
+    height: 36px;
+    padding: 7px;
+    border-radius: 50%;
+    background: #25d366;
+    box-sizing: border-box;
+  }
+  /* compact single line: header + canvas top bar */
+  .wa-cta--sm {
+    --c-h: 44px;
+    --c-r: 10px;
+    --c-blk-w: 40px;
+    --c-off: 2px;
+    --c-sw: 1.6px;
+  }
+  .wa-cta--sm .wa-cta__main {
+    gap: 9px;
+    padding: 0 14px 0 8px;
+  }
+  .wa-cta--sm .wa-cta__g {
+    width: 30px;
+    height: 30px;
+    padding: 6px;
+  }
+  .wa-cta--sm.wa-cta--badge .wa-cta__g {
+    width: 28px;
+    height: 28px;
+    padding: 5px;
+  }
+  .wa-cta--sm .wa-cta__t small {
+    display: none;
+  }
+  .wa-cta--sm .wa-cta__t b {
+    font-size: 0.9375rem;
+  }
+  .wa-cta--sm .wa-cta__blk svg {
+    width: 18px;
+    height: 18px;
+  }
+  .wa-cta--sm .wa-cta__blk .a2 {
+    transform: translateX(-34px);
+  }
+  .wa-cta--sm:hover .wa-cta__blk .a1 {
+    transform: translateX(34px);
+  }
+  /* inverse: for terracotta bands. Cream body, ink arrow block, cream outline.
+     The outline floats 5px outside the body (no offset), so it stays visible on
+     the band and never crosses the ink block; the SVG is stretched to that ring. */
+  .wa-cta--inverse {
+    --c-bg: #f7f3ea;
+    --c-bg-h: #fff;
+    --c-blk: #17150f;
+    --c-blk-h: #000;
+    --c-ink: #fbf7ee;
+    --c-text: #17150f;
+    --c-off: 0px;
+    --c-sw: 2.4px;
+  }
+  .wa-cta--inverse:focus-visible {
+    outline-offset: 10px;
+  }
+  .wa-cta--inverse .wa-cta__blk svg {
+    stroke: #fbf7ee;
+  }
+  .wa-cta--inverse .wa-cta__ink {
+    left: -5px;
+    top: -5px;
+    width: calc(100% + 10px);
+    height: calc(100% + 10px);
+  }
+  /* full width on phones */
+  @media (max-width: 480px) {
+    .wa-cta--mfull {
+      display: flex;
+      width: 100%;
+    }
+    .wa-cta--mfull .wa-cta__main {
+      justify-content: flex-start;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wa-cta,
+    .wa-cta * {
+      transition: none !important;
+    }
+    .wa-cta:hover .wa-cta__blk .a1 {
+      transform: none;
+    }
+    .wa-cta:hover .wa-cta__blk .a2 {
+      transform: translateX(-44px);
+    }
+    .wa-cta:hover .wa-cta__g {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  function waOutline(a: HTMLElement, seed: number) {
+    const path = a.querySelector(".wa-cta__ink path")!,
+      body = a.querySelector<HTMLElement>(".wa-cta__body")!;
+    const draw = () => {
+      const bw = body.offsetWidth,
+        bh = body.offsetHeight;
+      if (!bw) return;
+      const w = bw + 4,
+        h = bh + 4,
+        r = parseFloat(getComputedStyle(body).borderTopLeftRadius) + 2,
+        J = bh > 50 ? 1.3 : 0.9;
+      path.parentElement!.setAttribute("viewBox", `0 0 ${w} ${h}`);
+      let s = seed;
+      const rnd = (): number => {
+        s = (s * 16807) % 2147483647;
+        return (s / 2147483647 - 0.5) * 2 * J;
+      };
+      const P: number[][] = [],
+        edge = (x0: number, y0: number, x1: number, y1: number) => {
+          const n = Math.max(1, Math.round(Math.hypot(x1 - x0, y1 - y0) / 38));
+          for (let i = 0; i < n; i++)
+            P.push([
+              x0 + ((x1 - x0) * i) / n + rnd(),
+              y0 + ((y1 - y0) * i) / n + rnd(),
+            ]);
+        };
+      const arc = (cx: number, cy: number, a0: number) => {
+        for (let k = 0; k <= 2; k++) {
+          const a = a0 + (k * Math.PI) / 4;
+          P.push([
+            cx + Math.cos(a) * r + rnd() * 0.6,
+            cy + Math.sin(a) * r + rnd() * 0.6,
+          ]);
+        }
+      };
+      arc(2 + r, 2 + r, Math.PI);
+      edge(2 + r, 2, w - 2 - r, 2);
+      arc(w - 2 - r, 2 + r, -Math.PI / 2);
+      edge(w - 2, 2 + r, w - 2, h - 2 - r);
+      arc(w - 2 - r, h - 2 - r, 0);
+      edge(w - 2 - r, h - 2, 2 + r, h - 2);
+      arc(2 + r, h - 2 - r, Math.PI / 2);
+      edge(2, h - 2 - r, 2, 2 + r);
+      const n = P.length,
+        g = (i: number) => P[(i + n) % n];
+      let d = `M${g(0)[0].toFixed(1)} ${g(0)[1].toFixed(1)}`;
+      for (let i = 0; i < n; i++) {
+        const p0 = g(i - 1),
+          p1 = g(i),
+          p2 = g(i + 1),
+          p3 = g(i + 2);
+        d += `C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)} ${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)} ${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+      }
+      path.setAttribute("d", d + "Z");
+    };
+    new ResizeObserver(draw).observe(body);
+    draw();
+  }
+
+  // Re-measured by ResizeObserver, so the outline follows the live size.
+  document
+    .querySelectorAll<HTMLElement>(".wa-cta")
+    .forEach((a, i) => waOutline(a, 7 + i * 13));
+</script>

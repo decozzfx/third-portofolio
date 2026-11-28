@@ -1,0 +1,168 @@
+---
+import Base from "../layouts/Base.astro";
+import WaCta from "../components/WaCta.astro";
+import { EMAIL, whatsappUrl } from "../data/contact";
+
+const wa = whatsappUrl(
+  "Halo kak, saya mau tanya soal syarat dan ketentuan.",
+  "terms",
+);
+---
+
+<Base
+  title="Syarat & Ketentuan — decoz"
+  description="Syarat & ketentuan pengerjaan website dan aplikasi di Decoz: prototype gratis, harga, pembayaran, revisi, server, dan serah terima."
+>
+  <article class="terms">
+    <header>
+      <h1>Syarat &amp; Ketentuan</h1>
+      <p class="updated">Terakhir diperbarui: 26 November 2026</p>
+    </header>
+
+    <section aria-labelledby="t1">
+      <h2 id="t1"><span class="n">1</span>Prototype gratis</h2>
+      <p>Sebelum deal dan DP, kami bikinin prototype dulu supaya kamu bisa lihat dan coba tampilannya. Gratis, dan kamu nggak wajib lanjut.</p>
+    </section>
+
+    <section aria-labelledby="t2">
+      <h2 id="t2"><span class="n">2</span>Harga</h2>
+      <p>Harga di website adalah harga mulai:</p>
+      <ul>
+        <li>Website mulai Rp190rb</li>
+        <li>Toko online + bayar QRIS mulai Rp1,5jt</li>
+        <li>Aplikasi kasir mulai Rp1,5jt</li>
+        <li>Dashboard &amp; otomatisasi AI mulai Rp2,9jt</li>
+      </ul>
+      <p>Angka final tergantung kebutuhan dan disepakati setelah kamu lihat prototype.</p>
+    </section>
+
+    <section aria-labelledby="t3">
+      <h2 id="t3"><span class="n">3</span>Pembayaran</h2>
+      <p>Pembayaran dibagi 3 tahap:</p>
+      <ul>
+        <li>DP 30% waktu deal</li>
+        <li>40% di tengah pengerjaan</li>
+        <li>30% waktu serah terima</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="t4">
+      <h2 id="t4"><span class="n">4</span>Pengerjaan</h2>
+      <p>Kami kabarin perkembangannya tiap 3–7 hari kerja.</p>
+    </section>
+
+    <section aria-labelledby="t5">
+      <h2 id="t5"><span class="n">5</span>Revisi</h2>
+      <p>Kamu dapat 3x revisi di tiap tahap pengerjaan.</p>
+    </section>
+
+    <section aria-labelledby="t6">
+      <h2 id="t6"><span class="n">6</span>Server &amp; domain</h2>
+      <ul>
+        <li>Gratis biaya server 6 bulan pertama.</li>
+        <li>Setelah itu ada dua pilihan: lanjut pakai server dari kami dengan biaya bulanan (kami kabarin dulu sebelum masa gratis habis), atau pindah ke server kamu sendiri (kami bantu pindahin).</li>
+        <li>Domain gratis selamanya berupa subdomain dari kami, contoh: <span class="nb">namausahamu.decoz.top</span>. Di paket gratis, nama domain sendiri (misal .com) nggak bisa request.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="t7">
+      <h2 id="t7"><span class="n">7</span>Serah terima &amp; source code</h2>
+      <p>Kamu dapat aplikasi yang udah jalan, akun admin, dan panduan pakai. Source code nggak termasuk harga; kalau butuh, bisa dibeli terpisah.</p>
+    </section>
+
+    <section aria-labelledby="t8">
+      <h2 id="t8"><span class="n">8</span>Garansi</h2>
+      <p>Ada masa garansi setelah serah terima. Lamanya tergantung besaran project dan disepakati sebelum pengerjaan dimulai.</p>
+    </section>
+
+    <section aria-labelledby="t9">
+      <h2 id="t9"><span class="n">9</span>Pembatalan &amp; pengembalian dana</h2>
+      <p>Kalau mau batal, kabari kami lewat WhatsApp. Aturan pengembalian dana untuk tiap project dibahas dan disepakati sebelum DP.</p>
+    </section>
+
+    <section aria-labelledby="t10">
+      <h2 id="t10"><span class="n">10</span>Kontak</h2>
+      <p>Pertanyaan soal syarat ini? Chat lewat <a href={wa} target="_blank" rel="noopener noreferrer">WhatsApp</a> atau email ke <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+    </section>
+
+    <div class="cta">
+      <WaCta size="hero" location="terms" />
+    </div>
+  </article>
+</Base>
+
+<style>
+  .terms {
+    max-width: calc(68ch + 2 * var(--pad));
+    margin: 0 auto;
+    padding: clamp(40px, 6vw, 88px) var(--pad) clamp(56px, 8vw, 112px);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+  header {
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--ink);
+  }
+  .updated {
+    margin-top: 12px;
+    font-size: var(--fs-small);
+    color: var(--ink-3);
+  }
+  section {
+    padding: 28px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    font-size: 1.375rem;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+  }
+  .n {
+    flex: none;
+    min-width: 1.6em;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  p,
+  ul {
+    color: var(--ink-2);
+  }
+  p + p,
+  p + ul,
+  ul + p {
+    margin-top: 10px;
+  }
+  ul {
+    padding-left: 1.25rem;
+    display: grid;
+    gap: 6px;
+    max-width: 65ch;
+  }
+  li::marker {
+    color: var(--accent);
+  }
+  a {
+    color: var(--ink);
+    font-weight: 600;
+    text-underline-offset: 3px;
+  }
+  a:hover {
+    color: var(--accent);
+  }
+  .nb {
+    white-space: nowrap;
+  }
+  .cta {
+    margin-top: 40px;
+  }
+
+  @media (max-width: 480px) {
+    h2 {
+      font-size: 1.25rem;
+      gap: 10px;
+    }
+  }
+</style>

@@ -1,0 +1,606 @@
+---
+import type { GetStaticPaths } from "astro";
+import Bare from "../../layouts/Bare.astro";
+import WaCta from "../../components/WaCta.astro";
+import { canvasFor } from "../../data/prototypes";
+import { works } from "../../data/works";
+
+export const getStaticPaths = (() =>
+  works.map((w) => ({
+    params: { slug: w.slug },
+    props: { prototype: canvasFor(w.slug) },
+  }))) satisfies GetStaticPaths;
+
+const { prototype } = Astro.props;
+const shortTitle = prototype.title.replace("Prototype · ", "");
+
+// Frames are shown at 50% of the source size (2x pixel density).
+const SCALE = 0.5;
+const GAP = 48;
+const GROUP_GAP = 112;
+const SEC_H = 56;
+const ROW_GAP = 420;
+// Gap between rows of one group that wrapped; leaves room for the label above the next row.
+const WRAP_GAP = 96;
+const MAX_ROW_W = 2100;
+
+interface PlacedFrame {
+  src: string;
+  srcSmall?: string;
+  label: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+const sections: { name: string; x: number; y: number }[] = [];
+const frames: PlacedFrame[] = [];
+let x = 0;
+let y = SEC_H + 28;
+let maxW = 0;
+let rowH = 0;
+let frameW = 0;
+
+for (const group of prototype.groups) {
+  const sizes = group.frames.map((f) => ({
+    w: f.width * SCALE,
+    h: f.height * SCALE,
+  }));
+  const groupW =
+    sizes.reduce((sum, s) => sum + s.w, 0) + (sizes.length - 1) * GAP;
+  if (x > 0 && x + groupW > MAX_ROW_W) {
+    x = 0;
+    y += rowH + ROW_GAP + SEC_H;
+    rowH = 0;
+  }
+  sections.push({ name: group.name, x, y });
+  let fx = x;
+  group.frames.forEach((f, i) => {
+    const { w, h } = sizes[i];
+    // Wide groups wrap frame by frame; a group that fits keeps its row.
+    if (fx > 0 && fx + w > MAX_ROW_W) {
+      fx = 0;
+      y += rowH + WRAP_GAP;
+      rowH = 0;
+    }
+    frames.push({ src: f.src, srcSmall: f.srcSmall, label: f.label, x: fx, y, w, h });
+    fx += w + GAP;
+    rowH = Math.max(rowH, h);
+    frameW = Math.max(frameW, w);
+    maxW = Math.max(maxW, fx - GAP);
+  });
+  x = fx - GAP + GROUP_GAP;
+}
+const boundsH = y + rowH;
+const rects = frames.map((f) => [f.x, f.y, f.w, f.h]);
+---
+
+<Bare
+  title={`${prototype.title} — decoz`}
+  description={`Prototype ${prototype.title.replace("Prototype · ", "")}: lihat semua layar aplikasinya.`}
+  image={prototype.groups[0]?.frames[0]?.src}
+>
+  <main id="main">
+    <div
+      id="viewport"
+      tabindex="0"
+      role="application"
+      aria-label="Kanvas prototype, bisa digeser dan di-zoom"
+    >
+      <div
+        id="world"
+        data-bounds-w={maxW}
+        data-bounds-h={boundsH}
+        data-frame-w={frameW}
+        data-rects={JSON.stringify(rects)}
+      >
+        {sections.map((s) => (
+          <div class="sec" style={`left:${s.x}px;top:${s.y}px`}>
+            {s.name}
+          </div>
+        ))}
+        {frames.map((f, i) => (
+          <figure
+            class="frame"
+            style={`left:${f.x}px;top:${f.y}px;width:${f.w}px;height:${f.h}px`}
+          >
+            <figcaption class="lbl">{f.label}</figcaption>
+            <img
+              src={f.srcSmall ?? f.src}
+              data-full={f.srcSmall ? f.src : undefined}
+              width={f.w / SCALE}
+              height={f.h / SCALE}
+              alt={f.label}
+              draggable="false"
+              loading={i < 4 ? "eager" : "lazy"}
+            />
+          </figure>
+        ))}
+      </div>
+    </div>
+  </main>
+
+  <header class="chrome">
+    <a class="pill" id="back" href={`/works/${prototype.slug}`}>
+      ← Kembali
+    </a>
+    <h1 class="title">
+      <span class="title-long">{prototype.title}</span>
+      <span class="title-short">{shortTitle}</span>
+    </h1>
+    <WaCta
+      size="compact"
+      location="canvas"
+      label="Mau yang kayak gini? Chat WA"
+      shortLabel="Chat WA"
+      prefill={prototype.prefill}
+    />
+  </header>
+
+  <div class="toolbar" role="toolbar" aria-label="Kontrol zoom">
+    <button type="button" id="zout" aria-label="Perkecil">
+      <svg
+        viewBox="0 0 18 18"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      >
+        <path d="M3 9h12"></path>
+      </svg>
+    </button>
+    <button
+      type="button"
+      id="zval"
+      class="zoom"
+      aria-label="Atur ulang zoom ke 100 persen"
+    >
+      100%
+    </button>
+    <button type="button" id="zin" aria-label="Perbesar">
+      <svg
+        viewBox="0 0 18 18"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      >
+        <path d="M3 9h12M9 3v12"></path>
+      </svg>
+    </button>
+    <span class="sep" aria-hidden="true"></span>
+    <button type="button" id="fit">
+      Pas layar
+    </button>
+  </div>
+</Bare>
+
+<style is:global>
+  :root {
+    --canvas: #edebe5;
+    --dot: #c6c2b6;
+  }
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  body {
+    line-height: normal;
+    background: var(--canvas);
+  }
+  #viewport {
+    position: fixed;
+    inset: 0;
+    touch-action: none;
+    cursor: grab;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    background-color: var(--canvas);
+    background-image: radial-gradient(
+      circle,
+      var(--dot) 1.2px,
+      transparent 1.6px
+    );
+    background-size: calc(24px * var(--k, 1)) calc(24px * var(--k, 1));
+    background-position: var(--x, 0px) var(--y, 0px);
+  }
+  #viewport.drag {
+    cursor: grabbing;
+  }
+  #world {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform-origin: 0 0;
+    will-change: transform;
+  }
+  .frame {
+    position: absolute;
+  }
+  .frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow:
+      0 1px 2px rgba(23, 21, 15, 0.08),
+      0 12px 28px -12px rgba(23, 21, 15, 0.3);
+    pointer-events: none;
+    -webkit-user-drag: none;
+  }
+  .lbl {
+    opacity: var(--lo, 1);
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 8px / var(--k, 1));
+    transform: scale(calc(1 / var(--k, 1)));
+    transform-origin: 0 100%;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+  .sec {
+    position: absolute;
+    transform: translateY(calc(-100% - 34px / var(--k, 1)))
+      scale(calc(1 / var(--k, 1)));
+    transform-origin: 0 100%;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .chrome {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: max(12px, env(safe-area-inset-top))
+      max(16px, env(safe-area-inset-right)) 12px
+      max(16px, env(safe-area-inset-left));
+    pointer-events: none;
+  }
+  .chrome > * {
+    pointer-events: auto;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: var(--r-pill);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: 0 1px 2px rgba(23, 21, 15, 0.06);
+    font: inherit;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    color: var(--ink);
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .pill:hover {
+    background: #faf8f3;
+  }
+  .title {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    pointer-events: none;
+    line-height: normal;
+    letter-spacing: normal;
+  }
+  .title-short {
+    display: none;
+  }
+  .toolbar {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: max(16px, env(safe-area-inset-bottom));
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 4px;
+    border-radius: var(--r-pill);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow:
+      0 2px 4px rgba(23, 21, 15, 0.08),
+      0 12px 28px -12px rgba(23, 21, 15, 0.35);
+  }
+  .toolbar button {
+    min-width: 44px;
+    height: 44px;
+    border: 0;
+    background: transparent;
+    border-radius: var(--r-pill);
+    font: inherit;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    color: var(--ink);
+    cursor: pointer;
+    padding: 0 12px;
+    white-space: nowrap;
+  }
+  .toolbar button:hover {
+    background: #f2efe7;
+  }
+  .toolbar .zoom {
+    min-width: 64px;
+    font-variant-numeric: tabular-nums;
+  }
+  .toolbar .sep {
+    width: 1px;
+    height: 22px;
+    background: var(--line);
+    margin: 0 4px;
+  }
+  .toolbar svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+    margin: auto;
+  }
+  @media (max-width: 600px) {
+    .chrome {
+      gap: 8px;
+      padding-left: max(10px, env(safe-area-inset-left));
+      padding-right: max(10px, env(safe-area-inset-right));
+    }
+    .pill {
+      padding: 0 12px;
+      font-size: 0.875rem;
+    }
+    .title {
+      font-size: 0.8125rem;
+    }
+    .title-long {
+      display: none;
+    }
+    .title-short {
+      display: inline;
+    }
+  }
+</style>
+
+<script>
+  const MIN_K = 0.1;
+  const MAX_K = 4;
+  const STEP = 1.25;
+  const LABEL_MIN_PX = 90;
+
+  const vp = document.getElementById("viewport")!;
+  const world = document.getElementById("world")!;
+  const zval = document.getElementById("zval")!;
+  const boundsW = Number(world.dataset.boundsW);
+  const boundsH = Number(world.dataset.boundsH);
+  const frameW = Number(world.dataset.frameW);
+  const rects: number[][] = JSON.parse(world.dataset.rects ?? "[]");
+  const imgs = [...world.querySelectorAll<HTMLImageElement>("img")];
+  // Frames still showing their -800 file, with their index into rects.
+  let pending = imgs.flatMap((img, i) => (img.dataset.full ? [{ img, i }] : []));
+
+  const s = { x: 0, y: 0, k: 1 };
+  let raf = 0;
+  let touched = false;
+
+  const render = () => {
+    raf = 0;
+    world.style.transform = `translate(${s.x}px,${s.y}px) scale(${s.k})`;
+    vp.style.setProperty("--x", s.x + "px");
+    vp.style.setProperty("--y", s.y + "px");
+    vp.style.setProperty("--k", String(s.k));
+    vp.style.setProperty("--lo", s.k * frameW < LABEL_MIN_PX ? "0" : "1");
+    zval.textContent = Math.round(s.k * 100) + "%";
+    // The -800 files are enough until a frame would render above their pixel width.
+    // Only frames within about one viewport of the visible area are swapped; the rest wait for a later render.
+    if (pending.length && s.k * devicePixelRatio > 1) {
+      const vw = innerWidth / s.k;
+      const vh = innerHeight / s.k;
+      const left = -s.x / s.k - vw;
+      const top = -s.y / s.k - vh;
+      const right = left + vw * 3;
+      const bottom = top + vh * 3;
+      pending = pending.filter(({ img, i }) => {
+        const [fx, fy, fw, fh] = rects[i];
+        if (fx > right || fx + fw < left || fy > bottom || fy + fh < top) return true;
+        img.src = img.dataset.full!;
+        return false;
+      });
+    }
+  };
+  const schedule = () => {
+    if (!raf) raf = requestAnimationFrame(render);
+  };
+  const clampK = (k: number) => Math.min(MAX_K, Math.max(MIN_K, k));
+
+  function zoomAt(cx: number, cy: number, next: number) {
+    const k = clampK(next);
+    const r = k / s.k;
+    s.x = cx - (cx - s.x) * r;
+    s.y = cy - (cy - s.y) * r;
+    s.k = k;
+    touched = true;
+    schedule();
+  }
+  function fit() {
+    const vw = innerWidth;
+    const vh = innerHeight;
+    const top = 72;
+    const bottom = 88;
+    const pad = 56;
+    const k = clampK(
+      Math.min((vw - pad * 2) / boundsW, (vh - top - bottom - pad) / boundsH),
+    );
+    s.k = k;
+    s.x = (vw - boundsW * k) / 2;
+    s.y = top + (vh - top - bottom - boundsH * k) / 2;
+    schedule();
+  }
+  // Zoom so frame n fills ~85% of the free viewport height, centered on it.
+  function focus(n: number) {
+    const [fx, fy, fw, fh] = rects[n];
+    const vw = innerWidth;
+    const vh = innerHeight;
+    const top = 72;
+    const bottom = 88;
+    const free = vh - top - bottom;
+    const k = clampK(Math.min((free * 0.85) / fh, (vw * 0.9) / fw));
+    s.k = k;
+    s.x = vw / 2 - (fx + fw / 2) * k;
+    s.y = top + free / 2 - (fy + fh / 2) * k;
+    schedule();
+  }
+  const param = new URLSearchParams(location.search).get("f");
+  const target = param !== null && /^\d+$/.test(param) ? Number(param) : -1;
+  // Where "home" is: the deep-linked frame when ?f is valid, else everything.
+  let home = target >= 0 && target < rects.length ? () => focus(target) : fit;
+  // The page is static, so the deep-linked frame (and its neighbours) are only known here; eager kicks off their load.
+  if (target >= 0 && target < rects.length) {
+    for (let i = Math.max(0, target - 1); i <= Math.min(rects.length - 1, target + 1); i++) {
+      imgs[i].loading = "eager";
+    }
+  }
+  const center = (): [number, number] => [innerWidth / 2, innerHeight / 2];
+
+  // wheel / trackpad pinch = zoom around the cursor
+  vp.addEventListener(
+    "wheel",
+    (e) => {
+      e.preventDefault();
+      const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+      zoomAt(
+        e.clientX,
+        e.clientY,
+        s.k * Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.0015)),
+      );
+    },
+    { passive: false },
+  );
+
+  // pointers: one = pan, two = pinch
+  type Pt = { x: number; y: number };
+  const ptrs = new Map<number, Pt>();
+  let last: { d: number; cx: number; cy: number } | null = null;
+  const pinch = () => {
+    const [a, b] = [...ptrs.values()];
+    return {
+      d: Math.hypot(a.x - b.x, a.y - b.y),
+      cx: (a.x + b.x) / 2,
+      cy: (a.y + b.y) / 2,
+    };
+  };
+  vp.addEventListener("pointerdown", (e) => {
+    vp.setPointerCapture(e.pointerId);
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    vp.classList.add("drag");
+    last = ptrs.size === 2 ? pinch() : null;
+  });
+  vp.addEventListener("pointermove", (e) => {
+    const p = ptrs.get(e.pointerId);
+    if (!p) return;
+    const dx = e.clientX - p.x;
+    const dy = e.clientY - p.y;
+    p.x = e.clientX;
+    p.y = e.clientY;
+    if (ptrs.size === 1) {
+      s.x += dx;
+      s.y += dy;
+      touched = true;
+      schedule();
+    } else if (ptrs.size === 2) {
+      const n = pinch();
+      if (last && last.d > 0) {
+        s.x += n.cx - last.cx;
+        s.y += n.cy - last.cy;
+        zoomAt(n.cx, n.cy, (s.k * n.d) / last.d);
+      }
+      last = n;
+    }
+  });
+  const up = (e: PointerEvent) => {
+    ptrs.delete(e.pointerId);
+    last = ptrs.size === 2 ? pinch() : null;
+    if (!ptrs.size) vp.classList.remove("drag");
+  };
+  vp.addEventListener("pointerup", up);
+  vp.addEventListener("pointercancel", up);
+
+  // Arrow keys pan while the canvas has focus (Shift = bigger step).
+  vp.addEventListener("keydown", (e) => {
+    const step = e.shiftKey ? 160 : 40;
+    const move: Record<string, [number, number]> = {
+      ArrowLeft: [step, 0],
+      ArrowRight: [-step, 0],
+      ArrowUp: [0, step],
+      ArrowDown: [0, -step],
+    };
+    const d = move[e.key];
+    if (!d) return;
+    e.preventDefault();
+    s.x += d[0];
+    s.y += d[1];
+    touched = true;
+    schedule();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const [cx, cy] = center();
+    if (e.key === "+" || e.key === "=") zoomAt(cx, cy, s.k * STEP);
+    else if (e.key === "-" || e.key === "_") zoomAt(cx, cy, s.k / STEP);
+    else if (e.key === "0") {
+      touched = false;
+      home = fit;
+      fit();
+    }
+  });
+  document
+    .getElementById("zin")!
+    .addEventListener("click", () => zoomAt(...center(), s.k * STEP));
+  document
+    .getElementById("zout")!
+    .addEventListener("click", () => zoomAt(...center(), s.k / STEP));
+  zval.addEventListener("click", () => zoomAt(...center(), 1));
+  document.getElementById("fit")!.addEventListener("click", () => {
+    touched = false;
+    home = fit;
+    fit();
+  });
+  addEventListener("resize", () => {
+    if (!touched) home();
+  });
+
+  // Go back only when the previous page is on this site; otherwise the link's href (the work page) applies.
+  document.getElementById("back")!.addEventListener("click", (e) => {
+    if (history.length <= 1) return;
+    try {
+      if (new URL(document.referrer).origin !== location.origin) return;
+    } catch {
+      return;
+    }
+    e.preventDefault();
+    history.back();
+  });
+
+  home();
+  render();
+</script>

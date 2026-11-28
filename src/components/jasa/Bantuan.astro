@@ -1,0 +1,72 @@
+---
+import WaCta from "../WaCta.astro";
+import Testimoni from "../Testimoni.astro";
+import { TESTIMONIALS } from "../../data/testimonials";
+
+const third = TESTIMONIALS[2];
+---
+
+<section class:list={["bantuan", { "has-quote": !!third }]} id="bantuan" aria-labelledby="h-bantuan">
+  <div class="j-wrap">
+    <div class="panel">
+      <div class="main">
+        <h2 id="h-bantuan" data-magic>Bingung mulai dari mana? <span class="alt">(tanya dulu aja, gratis)</span></h2>
+        <div class="row" data-reveal style="--i:1">
+          <span class="av" aria-hidden="true">D</span>
+          <div class="txt">
+            <p>Tim Decoz bantu petain alurmu dulu sebelum ada biaya apa pun. Prototype-nya juga gratis, bayar nanti kalau udah cocok.</p>
+            <div class="acts">
+              <WaCta
+                size="compact"
+                location="bantuan"
+                label="Chat WhatsApp"
+                prefill="Halo kak, saya bingung mulai dari mana. Boleh dibantu petain alur usaha saya?"
+              />
+              <a class="j-btn ghost" href="#faq">Lihat pertanyaan umum</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {!third && <img class="illus desk-only nyambut" src="/images/illus/nyambut.svg" alt="" width="96" height="210" loading="lazy" decoding="async" data-reveal style="--i:2" />}
+      {third && <div class="quote"><Testimoni items={[third]} solo /></div>}
+    </div>
+  </div>
+</section>
+
+<style>
+  .bantuan { background: var(--bg); padding: clamp(40px, 5vw, 72px) 0 clamp(40px, 5vw, 72px); }
+  .bantuan.has-quote { padding-top: clamp(72px, 8vw, 104px); }
+  .panel { position: relative; border-radius: 16px; background: var(--hatch), var(--teal-band); color: var(--bg); padding: clamp(32px, 4.6vw, 64px) clamp(24px, 4.2vw, 60px); }
+  /* the character only renders when there is no quote card; with one, its slot is the quote */
+  .nyambut { transform: scaleX(-1); /* artwork faces right, we want it facing the buttons */ height: 210px; width: auto; right: clamp(24px, 10vw, 150px); bottom: clamp(32px, 4.6vw, 64px); }
+  @media (max-width: 1099px) { .nyambut { display: none; } } /* would overlap the text column and buttons */
+  .main { max-width: 640px; }
+  .bantuan h2 { margin: 0; color: var(--bg); font-size: clamp(32px, 3.6vw, 52px); font-weight: 800; line-height: 1.1; letter-spacing: -0.035em; text-wrap: balance; }
+  .alt { display: block; margin-top: 4px; font-size: clamp(26px, 3vw, 44px); font-weight: 400; letter-spacing: -0.03em; }
+  .row { display: flex; gap: 20px; align-items: flex-start; margin-top: clamp(24px, 3vw, 36px); }
+  .av { flex: none; width: 72px; height: 72px; border-radius: 50%; background: var(--accent); color: #fff; border: 2.5px solid var(--bg); display: grid; place-items: center; font-size: 28px; font-weight: 700; }
+  .txt p { margin: 0; color: var(--bg); font-size: clamp(17px, 1.5vw, 20px); line-height: 1.6; max-width: 46ch; }
+  .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+  .bantuan :global(.wa-cta) { --c-ink: var(--bg); }
+  .ghost { background: transparent; color: var(--bg); border-color: var(--bg); }
+  .ghost:hover { background: var(--bg); border-color: var(--bg); color: var(--teal-band); }
+  /* WaCta sets an ink focus ring (global rule), unreadable on teal; this beats it with a cream one */
+  .bantuan :global(.wa-cta:focus-visible), .bantuan :focus-visible { outline-color: var(--bg); }
+  /* wide: quote is a grid column, pulled up over the panel's top edge; the row grows with a long quote, so nothing overflows */
+  .has-quote .panel { display: grid; grid-template-columns: minmax(0, 1fr) min(40%, 464px); column-gap: 32px; }
+  .quote { grid-column: 2; grid-row: 1; align-self: start; justify-self: end; width: 100%; margin: calc(-1 * clamp(32px, 4.6vw, 64px) - 40px) calc(36px - clamp(24px, 4.2vw, 60px)) 0 0; }
+  @media (max-width: 1099px) {
+    .has-quote .panel { display: block; }
+    .quote { margin: 32px 0 0; }
+    .bantuan.has-quote { padding-top: clamp(40px, 5vw, 72px); }
+  }
+
+  @media (max-width: 899px) {
+    .row { flex-direction: column; gap: 16px; }
+    .av { width: 56px; height: 56px; font-size: 22px; }
+  }
+  @media (max-width: 480px) {
+    .acts > :global(*) { flex: 1 1 100%; justify-content: center; }
+    .acts :global(.wa-cta) { display: flex; }
+  }
+</style>
