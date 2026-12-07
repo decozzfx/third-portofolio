@@ -7,7 +7,6 @@ export type Testimonial = {
   avatar?: string;
 };
 
-// DRAFT (2026-12-04): written for the owner, waiting for each client's approval. Do not deploy until approved.
 export const TESTIMONIALS: Testimonial[] = [
   {
     quote: "Dulu order tiap outlet dicatat manual, sering nyelip. Sekarang kasir tinggal input, struk keluar, pelanggan dapat kabar di WhatsApp, dan saya lihat omzet semua outlet dari HP.",
