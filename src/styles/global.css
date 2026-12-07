@@ -25,8 +25,6 @@
   --amber-mark: #e8a33d; /* pen marks on dark bands */
   --teal-band: #2e6470; /* full-bleed comparison band */
   --hatch: repeating-linear-gradient(45deg, rgb(255 255 255 / 0.08) 0 1px, transparent 1px 4px); /* thin diagonal lines over --teal-band */
-  --salmon-band: #ebb08f; /* Nyambung band + tab */
-  --note-brown: #a8644a; /* Ribet display serif (4.1:1 on cream: large text only, >=24px) */
   --blush: #edd3c4; /* testimonial quote cards */
   --blush-mark: #b9a08f; /* big quote marks on --blush (decorative) */
   --sand: #f2e4d3; /* calm break band (Layanan) */
@@ -251,10 +249,10 @@ p {
    No z-index on purpose: images paint in DOM order (behind later cards). Where one must sit in
    front of or behind something, handle it in that component.
    Breakpoint tiers (all max-width, so "below X"):
-     900  .desk-only (hidden on mobile): santai, nunjuk, nyambut, mikir, presenter. Only robot and duduk stay.
+     900  .desk-only (hidden on mobile): santai, nunjuk, nyambut, mikir, presenter. Only robot stays.
      1100 too tight to sit beside text: nunjuk (Alur), nyambut (Bantuan) hide.
-     1200 santai (Layanan) hides (12px from the handwritten note at 1100); shrink to fit: robot (Ribet, also
-          narrows the note card), nunjuk (Alur, clears the sticky stage). */
+     1200 santai (Layanan) hides (12px from the handwritten note at 1100); shrink to fit: robot (CTA), nunjuk
+          (Alur, clears the sticky stage). */
 .illus {
   --illus-sink: 3px;
   position: absolute;
@@ -366,13 +364,15 @@ html.js-reveal [data-magic].m-now .mk path {
   html.js-reveal [data-reveal],
   html.js-reveal [data-magic],
   html.js-reveal [data-magic] .mw,
-  html.js-reveal .wb {
+  html.js-reveal .mv-old,
+  html.js-reveal .mv-new {
     opacity: 1 !important;
     translate: none !important;
     filter: none !important;
     transition: none !important;
   }
-  html.js-reveal .mk path {
+  html.js-reveal .mk path,
+  html.js-reveal .mv-arrow path {
     stroke-dashoffset: 0 !important;
   }
 }

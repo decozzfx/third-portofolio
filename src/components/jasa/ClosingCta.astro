@@ -4,6 +4,7 @@ import { EMAIL } from "../../data/contact";
 ---
 
 <section class="cta" id="kontak" aria-labelledby="h-cta">
+  <img class="illus robot" src="/images/illus/robot.svg" alt="" width="173" height="230" loading="lazy" decoding="async" />
   <div class="j-wrap cta-grid">
     <h2 id="h-cta" data-magic>Ceritain usahamu. <span class="j-nb">Prototype-nya</span> <span data-mark="circle">gratis</span>.</h2>
     <div class="act" data-reveal>
@@ -27,6 +28,9 @@ import { EMAIL } from "../../data/contact";
 <style>
   .cta { position: relative; isolation: isolate; --mark: var(--j-note-on-accent); --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.1'/%3E%3C/svg%3E"); background: var(--grain), var(--accent); color: #fff; padding: clamp(72px, 9vw, 128px) 0; font-size: 17px; line-height: 1.6; }
   .cta::before { content: ""; position: absolute; z-index: -1; pointer-events: none; top: -28px; height: 29px; left: max(var(--j-gutter), calc((100% - var(--j-wrap)) / 2 + var(--j-gutter))); width: calc(min(100%, var(--j-wrap)) * 0.4); background: var(--grain), var(--accent); border-radius: 16px 16px 0 0; }
+  /* robot stands on the band's top edge, right-aligned to the content column; the margin-top reserves cream room above the band on top of the FAQ's own bottom padding (.j-sec: clamp(56px, 7vw, 104px)) so it never touches the last question */
+  .cta { --rh: 230px; margin-top: calc(var(--rh) + 20px - clamp(56px, 7vw, 104px)); }
+  .robot { height: var(--rh); width: auto; right: max(var(--j-gutter), calc((100% - var(--j-wrap)) / 2 + var(--j-gutter))); bottom: calc(100% - var(--illus-sink)); }
   .cta-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
   .cta h2 { font-weight: 800; font-size: clamp(36px, 5.2vw, 72px); line-height: 1.06; letter-spacing: -0.035em; color: #fff; }
   .act { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
@@ -37,7 +41,11 @@ import { EMAIL } from "../../data/contact";
   .mail a { color: #fff; font-weight: 600; text-underline-offset: 4px; }
   .cta :focus-visible { outline-color: #fff; }
 
+  @media (max-width: 1199px) {
+    .cta { --rh: 190px; }
+  }
   @media (max-width: 899px) {
+    .cta { --rh: 115px; }
     .cta-grid { grid-template-columns: 1fr; }
   }
 </style>

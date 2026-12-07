@@ -201,6 +201,15 @@ const picSizes = (p: { phone?: boolean }) =>
       </div>
     </div>
   </div>
+
+  <aside class="bonus" aria-labelledby="bonus-lab">
+    <p class="lab" id="bonus-lab">Bonus tiap project</p>
+    <ul role="list">
+      <li>Server gratis 6 bulan pertama</li>
+      <li>Subdomain gratis selamanya</li>
+    </ul>
+    <a class="tnc" href="/syarat-ketentuan#t6">*S&amp;K berlaku</a>
+  </aside>
 </section>
 
 <section class="trusted" aria-labelledby="trusted-lab" data-reveal>
@@ -713,6 +722,82 @@ const picSizes = (p: { phone?: boolean }) =>
   }
   .gal.hov .gc:not(.is-h) {
     filter: blur(4px) saturate(0.7);
+  }
+
+  /* bonus ribbon: last child of the hero, sits right above the partner strip */
+  .bonus {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 28px;
+    padding: 14px var(--pad);
+    border-top: 1px solid var(--line);
+    font-size: var(--fs-small);
+    color: var(--ink-2);
+  }
+  .bonus .lab {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+  .bonus .lab::before {
+    content: "";
+    width: 28px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent);
+  }
+  .bonus ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 28px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+  .bonus li {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .bonus .tnc {
+    margin-left: auto;
+    padding: 2px 0;
+    color: var(--accent-dark);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .bonus .tnc:hover {
+    color: var(--ink);
+  }
+  .bonus .tnc:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  @media (max-width: 719px) {
+    .bonus {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .bonus ul {
+      flex-direction: column;
+    }
+    .bonus .tnc {
+      margin-left: 0;
+      padding-block: 10px;
+    }
+  }
+  @media print {
+    .bonus {
+      display: none;
+    }
   }
 
   /* credential band: names only (no logos), set as wordmarks */
