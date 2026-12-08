@@ -36,7 +36,7 @@ Real working process (confirmed by the owner):
 5. Build, with progress updates every 3–7 working days.
 6. Trial together before handover: tested until stable, migration from the old system (free), adjustments until the client is comfortable.
 7. Handover.
-8. Warranty, length depends on the project size.
+8. Warranty: 3 months after handover for every project (owner, 2026-12-08). Covers bug fixes, keeping the app online, how-to help over WhatsApp, small adjustments; new features outside the deal are paid separately.
 
 Primary contact: WhatsApp `6282322789429`. Secondary: email decozzfx@gmail.com. LinkedIn: linkedin.com/in/decozzfx.
 
@@ -48,7 +48,7 @@ Primary contact: WhatsApp `6282322789429`. Secondary: email decozzfx@gmail.com. 
 - URLs that must keep working: `/works/<slug>`, `/cv`, `/CV - Moch Fathurrozi.pdf`.
 - WhatsApp clicks must be measurable (analytics to be added; links carry `data-track="wa-click"`).
 - Terms (owner, 2026-11-26): payment in 3 stages — DP 30% at deal, 40% mid-build, 30% at handover; 3 revisions per build stage; source code is NOT included in the price (sold separately), client gets the running app + admin account + guide; after the 6 free server months the client either pays a monthly server fee (notified beforehand) or moves to their own server with help. Terms page: /syarat-ketentuan, linked from the footer.
-- **Open / undecided:** exact warranty lengths per project size (site says: depends on size, agreed before work starts); cancellation/refund rules (site says: agreed per project before DP); analytics provider. No `[draft]`/`[cek]` placeholder chips on the live site (owner, 2026-11-27).
+- **Open / undecided:** cancellation/refund rules (site says: agreed per project before DP); analytics provider. No `[draft]`/`[cek]` placeholder chips on the live site (owner, 2026-11-27).
 
 ## Brand Commitments
 

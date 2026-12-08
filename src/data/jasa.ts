@@ -83,7 +83,7 @@ export const STEPS: { title: string; desc: string }[] = [
   { title: "Dibangun", desc: "Kami kabarin perkembangannya tiap 3–7 hari kerja, jadi nggak ada kejutan di akhir." },
   { title: "Uji coba bareng", desc: "Kamu pakai dulu bareng kami: dites sampai stabil, data dari sistem lama kami pindahin, dan yang kurang pas kami sesuaikan. Serah terima setelah kamu nyaman." },
   { title: "Serah terima", desc: "Aplikasi kami pasang dan serahkan ke kamu, lengkap sama akun admin dan panduan pakai." },
-  { title: "Garansi", desc: "Ada masa garansi setelah selesai. Lamanya tergantung besaran project." },
+  { title: "Garansi", desc: "Garansi 3 bulan setelah serah terima. Error kami benerin gratis, aplikasinya kami jaga tetap online, dan kamu bebas tanya cara pakainya." },
 ];
 
 /** Answer paragraph pieces: plain text, or a no-wrap run. */
@@ -135,6 +135,9 @@ export const FAQS: { q: string; open?: boolean; answer: Seg[][] }[] = [
   },
   {
     q: "Ada garansi?",
-    answer: [["Ada. Lama garansinya tergantung besaran project."]],
+    answer: [
+      ["Ada, 3 bulan setelah serah terima. Selama itu, error atau fitur yang nggak jalan kami benerin gratis, aplikasinya kami jaga tetap online, kamu bebas tanya cara pakai lewat WhatsApp, dan penyesuaian kecil (misalnya teks, tampilan struk, atau kolom laporan) juga gratis."],
+      ["Fitur baru di luar kesepakatan dihitung terpisah."],
+    ],
   },
 ];
