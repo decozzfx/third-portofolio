@@ -20,7 +20,7 @@ const list = solo ? items.slice(0, 1) : items;
       <figure class:list={["card", n % 2 === 0 ? "tr" : "tl"]} data-reveal style={`--i:${n}`}>
         <div class="body">
           <span class="qm open" aria-hidden="true">“</span>
-          <blockquote><p>{t.quote}</p></blockquote>
+          <blockquote><p>{t.quote.split("**").map((s, i) => (i % 2 ? <mark>{s}</mark> : s))}</p></blockquote>
           <span class="qm close" aria-hidden="true">”</span>
         </div>
         <figcaption class="by">
@@ -45,6 +45,7 @@ const list = solo ? items.slice(0, 1) : items;
   .tl .body { border-radius: var(--r) var(--r) var(--r) 0; }
   blockquote { margin: 0; }
   blockquote p { margin: 0; max-width: 46ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; color: var(--ink); }
+  blockquote mark { font-weight: 700; color: var(--ink); background: linear-gradient(transparent 58%, color-mix(in oklab, var(--accent) 28%, transparent) 58%, color-mix(in oklab, var(--accent) 28%, transparent) 92%, transparent 92%); padding: 0 0.08em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
   .qm { position: absolute; font: 400 120px / 1 var(--font-note); color: var(--blush-mark); pointer-events: none; }
   .open { left: 24px; top: 30px; }
   .close { right: 24px; bottom: -44px; }
