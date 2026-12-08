@@ -10,14 +10,14 @@ export type Testimonial = {
 
 export const TESTIMONIALS: Testimonial[] = [
   {
-    quote: "Dulu order tiap outlet dicatat manual, sering nyelip. Sekarang kasir tinggal input, struk keluar, **pelanggan dapat kabar di WhatsApp**, dan **saya lihat omzet semua outlet dari HP**.",
+    quote: "Order yang diantar sama yang diambil sendiri sekarang **gampang diatur**. Tugas ke pekerja tinggal dibagi, barangnya dicek langsung dari HP, kondisi di lapangan kayak gimana pun tetap kecatat. **Dari cucian diterima sampai balik ke tangan pelanggan, nggak ribet lagi.**",
     name: "Top Laundry",
     role: "Pemilik",
   },
   {
-    quote: "Orang gudang input barang masuk-keluar langsung dari HP, riwayatnya rapi, salah input tinggal dikoreksi. **Stok di sistem akhirnya sama dengan yang di rak**.",
+    quote: "Dari bikin PO, nota digital, pantau stok di gudang, sampai barang ke tangan pelanggan, **semuanya on track, nggak bingung lagi**. **Udah di-handle admin AI, kami tinggal kasih perintah.**",
     name: "Cendana Plastindo",
-    role: "Admin gudang",
+    role: "Pemilik",
   },
   {
     quote: "Alur tukar pulsanya kami jelasin sekali, **prototipenya langsung jadi dan bisa dicoba sebelum bayar apa pun**. Sekarang pelanggan bisa transaksi sendiri lewat web dan Android, **kami tinggal pantau**.",
