@@ -34,8 +34,9 @@ Real working process (confirmed by the owner):
 3. Prototype is shown **before** the deal / DP, and it is **free**.
 4. Deal + DP.
 5. Build, with progress updates every 3–7 working days.
-6. Handover.
-7. Warranty, length depends on the project size.
+6. Trial together before handover: tested until stable, migration from the old system (free), adjustments until the client is comfortable.
+7. Handover.
+8. Warranty, length depends on the project size.
 
 Primary contact: WhatsApp `6282322789429`. Secondary: email decozzfx@gmail.com. LinkedIn: linkedin.com/in/decozzfx.
 

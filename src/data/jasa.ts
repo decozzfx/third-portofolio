@@ -81,6 +81,7 @@ export const STEPS: { title: string; desc: string }[] = [
   { title: "Prototype gratis", desc: "Kamu lihat dan coba tampilannya dulu — gratis, sebelum ada deal dan DP." },
   { title: "Deal & DP", desc: "Udah cocok? Baru kita sepakati proposal dan DP-nya." },
   { title: "Dibangun", desc: "Kami kabarin perkembangannya tiap 3–7 hari kerja, jadi nggak ada kejutan di akhir." },
+  { title: "Uji coba bareng", desc: "Kamu pakai dulu bareng kami: dites sampai stabil, data dari sistem lama kami pindahin, dan yang kurang pas kami sesuaikan. Serah terima setelah kamu nyaman." },
   { title: "Serah terima", desc: "Aplikasi kami pasang dan serahkan ke kamu, lengkap sama akun admin dan panduan pakai." },
   { title: "Garansi", desc: "Ada masa garansi setelah selesai. Lamanya tergantung besaran project." },
 ];

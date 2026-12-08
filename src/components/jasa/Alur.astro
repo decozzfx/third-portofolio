@@ -113,6 +113,18 @@ const thumbOf = (src: string) =>
         </div>
 
         <div class="j-scene" data-i="5">
+          <div class="j-bar"><span class="j-dot"></span>Uji coba bareng<small>sebelum serah terima</small></div>
+          <div class="j-body j-trial">
+            <ul class="j-upd">
+              <li class="j-a" style="--d:.2s"><span class="j-ic"><svg class="j-i"><use href="#j-i-check"></use></svg></span><div><b>Dites sampai stabil</b><span>Dipakai harian di usahamu, error kami beresin</span></div></li>
+              <li class="j-a" style="--d:.8s"><span class="j-ic"><svg class="j-i"><use href="#j-i-up"></use></svg></span><div><b>Data lama dipindahin</b><span>Dari Excel atau buku ke sistem baru</span></div></li>
+              <li class="j-a" style="--d:1.4s"><span class="j-ic"><svg class="j-i"><use href="#j-i-update"></use></svg></span><div><b>Disesuaikan</b><span>Yang kurang pas kami ubah sampai enak dipakai</span></div></li>
+              <li class="next j-a" style="--d:2.1s">Udah nyaman? Baru kita serah terima.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="j-scene" data-i="6">
           <div class="j-bar"><span class="j-dot"></span>Serah terima</div>
           <div class="j-body j-hand">
             <ul>
@@ -123,7 +135,7 @@ const thumbOf = (src: string) =>
           </div>
         </div>
 
-        <div class="j-scene" data-i="6">
+        <div class="j-scene" data-i="7">
           <div class="j-bar"><span class="j-dot"></span>Garansi</div>
           <div class="j-body j-warr">
             <svg class="j-shield" viewBox="0 0 64 72" aria-hidden="true"><path pathLength="1" d="M32 4l24 8v20c0 18-10 31-24 36C18 63 8 50 8 32V12z"></path><path pathLength="1" d="M21 36l8 8 15-17"></path></svg>
@@ -284,7 +296,10 @@ const thumbOf = (src: string) =>
   .j-upd span { font-size: 16px; color: var(--ink-3); }
   .j-upd li.next { border-style: dashed; background: none; color: var(--ink-3); font-size: 15px; grid-template-columns: 1fr; }
 
-  /* 6 handover */
+  /* 6 trial */
+  .j-trial { gap: 26px; justify-content: center; }
+
+  /* 7 handover */
   .j-hand { gap: 14px; justify-content: center; }
   .j-hand ul { display: grid; gap: 14px; }
   .j-hand li { display: grid; grid-template-columns: 56px 1fr 32px; gap: 18px; align-items: center; padding: 18px 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--bg); }
@@ -293,7 +308,7 @@ const thumbOf = (src: string) =>
   .j-hand span { font-size: 15px; color: var(--ink-3); }
   .j-hand .j-tick { color: var(--accent); width: 32px; height: 32px; }
 
-  /* 7 warranty */
+  /* 8 warranty */
   .j-warr { align-items: center; justify-content: center; text-align: center; gap: 14px; }
   .j-warr .j-shield { width: clamp(120px, 16vw, 168px); height: auto; color: var(--accent); stroke-width: 2; }
   .j-warr b { font-size: clamp(34px, 4vw, 48px); font-weight: 800; letter-spacing: -0.035em; line-height: 1; }
@@ -310,10 +325,11 @@ const thumbOf = (src: string) =>
     .j-step .j-scene { position: relative; inset: auto; height: 420px; margin-top: 20px; opacity: 1; transform: none; filter: none; pointer-events: auto; transition: none; }
     .j-step[data-i="0"] .j-scene { height: auto; min-height: 440px; }
     .j-step[data-i="1"] .j-scene { height: auto; min-height: 556px; }
+    .j-step[data-i="5"] .j-scene { height: auto; min-height: 440px; }
     .j-step.active .j-num { transform: none; }
   }
   @media (max-width: 520px) {
-    .j-prog { gap: 18px; justify-content: flex-start; }
+    .j-prog, .j-trial { gap: 18px; justify-content: flex-start; }
     .j-upd { gap: 10px; }
     .j-upd li { padding: 14px 16px; grid-template-columns: 40px 1fr; gap: 14px; }
     .j-upd .j-ic { width: 40px; height: 40px; }
