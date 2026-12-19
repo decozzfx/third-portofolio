@@ -10,7 +10,7 @@ import { WHATSAPP_PREFILL, whatsappUrl } from "../data/contact";
 >
   <div class="teaser" id="teaser">
     <button class="go" type="button" id="teaserGo">
-      Mau bikin aplikasi? 👋
+      Konsultasi gratis, tanya aja 👋
     </button>
     <button class="dx" type="button" id="teaserX" aria-label="Tutup">
       <svg
@@ -31,7 +31,7 @@ import { WHATSAPP_PREFILL, whatsappUrl } from "../data/contact";
       </div>
       <div class="t">
         <b id="panelTitle">Tim Decoz</b>
-        <span>Contoh obrolan</span>
+        <span class="online"><i aria-hidden="true"></i>Online 24/7 · di luar jam kerja balasnya bisa beberapa jam</span>
       </div>
       <button class="close" type="button" id="close" aria-label="Tutup chat">
         <svg
@@ -303,6 +303,21 @@ import { WHATSAPP_PREFILL, whatsappUrl } from "../data/contact";
   .ph-head span {
     font-size: 0.75rem;
     color: #cde8df;
+  }
+  .ph-head .online {
+    display: flex;
+    gap: 6px;
+    align-items: flex-start;
+    line-height: 1.3;
+    margin-top: 2px;
+  }
+  .ph-head .online i {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-top: 0.3em;
+    border-radius: 50%;
+    background: var(--bubble-me);
   }
   .ph-head .close {
     width: 36px;
@@ -629,6 +644,11 @@ import { WHATSAPP_PREFILL, whatsappUrl } from "../data/contact";
     border-radius: var(--r-pill);
     box-shadow: 0 8px 20px -8px rgba(23, 21, 15, 0.35);
     white-space: nowrap;
+    max-width: calc(100vw - 68px - 16px);
+  }
+  @media (max-width: 380px) {
+    .teaser { white-space: normal; }
+    .teaser .go { text-align: left; line-height: 1.3; }
   }
   .teaser.show {
     display: flex;

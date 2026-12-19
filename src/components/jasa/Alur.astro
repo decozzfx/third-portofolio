@@ -20,8 +20,9 @@ const thumbOf = (src: string) =>
     <div class="j-flow">
       <ol class="j-steps">
         {STEPS.map((s, i) => (
-          <li class="j-step" data-i={i}>
-            <div class="j-step-btn"><span class="j-num">{i + 1}</span><span><span class="j-t">{s.title}</span><span class="j-d">{s.desc}</span></span></div>
+          <li class={`j-step${s.group ? ` grp grp-${s.group}` : ""}`} data-i={i}>
+            <div class="j-step-btn"><span class="j-num">{i + 1}</span><span><span class="j-t">{s.title}{s.chip?.tone === "free" && <span class="j-badge free">{s.chip.label}</span>}</span><span class="j-d">{s.desc}</span>{s.chip?.tone === "pay" && <span class="j-badge pay">{s.chip.label}</span>}{s.note && <span class="hnote j-snote">{s.note}</span>}</span></div>
+            {s.group && <span class="j-br" aria-hidden="true"></span>}
           </li>
         ))}
       </ol>
@@ -113,13 +114,13 @@ const thumbOf = (src: string) =>
         </div>
 
         <div class="j-scene" data-i="5">
-          <div class="j-bar"><span class="j-dot"></span>Uji coba bareng<small>sebelum serah terima</small></div>
+          <div class="j-bar"><span class="j-dot"></span>Uji coba bareng<small>pelunasan di sini</small></div>
           <div class="j-body j-trial">
             <ul class="j-upd">
               <li class="j-a" style="--d:.2s"><span class="j-ic"><svg class="j-i"><use href="#j-i-check"></use></svg></span><div><b>Dites sampai stabil</b><span>Dipakai harian di usahamu, error kami beresin</span></div></li>
               <li class="j-a" style="--d:.8s"><span class="j-ic"><svg class="j-i"><use href="#j-i-up"></use></svg></span><div><b>Data lama dipindahin</b><span>Dari Excel atau buku ke sistem baru</span></div></li>
               <li class="j-a" style="--d:1.4s"><span class="j-ic"><svg class="j-i"><use href="#j-i-update"></use></svg></span><div><b>Disesuaikan</b><span>Yang kurang pas kami ubah sampai enak dipakai</span></div></li>
-              <li class="next j-a" style="--d:2.1s">Udah nyaman? Baru kita serah terima.</li>
+              <li class="next j-a" style="--d:2.1s">Sesuai? Pelunasan, lalu serah terima.</li>
             </ul>
           </div>
         </div>
@@ -182,6 +183,16 @@ const thumbOf = (src: string) =>
   .j-step.done .j-t, .j-step.done .j-d { color: var(--ink-2); }
   .j-step.active .j-t, .j-step.active .j-d { color: var(--ink); }
   .j-step.active .j-d { color: var(--ink-2); }
+  .j-badge { display: inline-block; vertical-align: middle; margin-left: 10px; padding: 2px 10px; border-radius: var(--r-pill); font: 700 13px/1.5 var(--font); letter-spacing: 0; }
+  .j-badge.free { background: var(--wa-soft); color: var(--wa-head); border: 1px solid var(--wa-line); }
+  .j-badge.pay { margin: 12px 0 0; background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-line); }
+  .j-snote { display: block; margin-top: 8px; font-size: 24px; transform: rotate(-1.5deg); transform-origin: left; }
+  .j-step.grp .j-step-btn { padding-right: 32px; }
+  /* green bracket on the right edge grouping the three free steps */
+  .j-br { position: absolute; right: 0; width: 14px; border: 2px solid var(--wa); border-left: 0; pointer-events: none; }
+  .j-step.grp-start .j-br { top: 38%; bottom: 0; border-bottom: 0; border-top-right-radius: 8px; }
+  .j-step.grp.grp-mid .j-br { top: 0; bottom: 0; border-top: 0; border-bottom: 0; }
+  .j-step.grp-end .j-br { top: 0; bottom: 38%; border-top: 0; border-bottom-right-radius: 8px; }
   .j-stage { --sh: min(560px, calc(100vh - 96px)); position: sticky; top: calc(50vh - var(--sh) / 2); height: var(--sh); align-self: start; }
 
   /* scenes = the mini screens */
@@ -341,6 +352,8 @@ const thumbOf = (src: string) =>
     .j-step[data-i="5"] .j-scene { height: auto; min-height: 440px; }
     .j-step[data-i="7"] .j-scene { height: auto; min-height: 440px; }
     .j-step.active .j-num { transform: none; }
+    .j-br { display: none; }
+    .j-step.grp:not(.grp-end) { padding-bottom: 36px; }
   }
   @media (max-width: 520px) {
     .j-prog, .j-trial { gap: 18px; justify-content: flex-start; }

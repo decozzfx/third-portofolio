@@ -1,3 +1,5 @@
+import { WORK_HOURS } from "./contact";
+
 export interface Service {
   title: string;
   tag: string;
@@ -75,24 +77,28 @@ export const HOSTING_NOTE: { text: string; bold?: boolean }[] = [
   { text: "." },
 ];
 
-export const STEPS: { title: string; desc: string }[] = [
-  { title: "Chat WhatsApp", desc: "Kamu kirim pesan singkat soal usahamu. Nggak perlu bahasa teknis." },
-  { title: "Ngobrol kebutuhan", desc: "Kami tanya dulu apa yang bikin repot sekarang, terus kami catat yang beneran kamu butuhin." },
-  { title: "Prototype gratis", desc: "Kamu lihat dan coba tampilannya dulu — gratis, sebelum ada deal dan DP." },
-  { title: "Deal & DP", desc: "Udah cocok? Baru kita sepakati proposal dan DP-nya." },
+export const STEPS: { title: string; desc: string; chip?: { label: string; tone: "free" | "pay" }; note?: string; group?: "start" | "mid" | "end" }[] = [
+  { title: "Chat WhatsApp", desc: "Kamu kirim pesan singkat soal usahamu. Nggak perlu bahasa teknis.", chip: { label: "Gratis", tone: "free" }, group: "start" },
+  { title: "Ngobrol kebutuhan", desc: "Tanya-tanya dan konsultasi dulu, gratis dan nggak wajib lanjut. Kami catat yang beneran kamu butuhin.", chip: { label: "Gratis", tone: "free" }, group: "mid" },
+  { title: "Prototype gratis", desc: "Kamu lihat dan coba tampilannya dulu — gratis, sebelum ada deal dan DP.", chip: { label: "Gratis", tone: "free" }, group: "end", note: "sampai sini belum bayar apa-apa" },
+  { title: "Deal & DP", desc: "Udah cocok? Cukup DP 10% buat persiapan pengerjaan, terus langsung kami kerjain.", chip: { label: "DP 10%", tone: "pay" }, note: "sisanya nanti, setelah aplikasinya kepake" },
   { title: "Dibangun", desc: "Kami kabarin perkembangannya tiap 3–7 hari kerja, jadi nggak ada kejutan di akhir." },
-  { title: "Uji coba bareng", desc: "Kamu pakai dulu bareng kami: dites sampai stabil, data dari sistem lama kami pindahin, dan yang kurang pas kami sesuaikan. Serah terima setelah kamu nyaman." },
-  { title: "Serah terima", desc: "Aplikasi kami pasang dan serahkan ke kamu, lengkap sama akun admin dan panduan pakai." },
+  { title: "Uji coba bareng", desc: "Kamu pakai dulu bareng kami: dites sampai stabil, data dari sistem lama kami pindahin, dan yang kurang pas kami sesuaikan. Pelunasan di tahap ini, setelah sesuai. Kalau nggak sesuai sama yang disepakati, sisanya nggak perlu dibayar.", chip: { label: "Pelunasan di sini", tone: "pay" } },
+  { title: "Serah terima", desc: "Setelah lunas, aplikasi kami pasang dan serahkan ke kamu, lengkap sama akun admin dan panduan pakai." },
   { title: "Garansi", desc: "Garansi 3 bulan setelah serah terima. Error kami benerin gratis, aplikasinya kami jaga tetap online, dan kamu bebas tanya cara pakainya." },
 ];
 
 /** Answer paragraph pieces: plain text, or a no-wrap run. */
 export type Seg = string | { chip: string } | { nb: string };
 
-export const FAQS: { q: string; open?: boolean; answer: Seg[][] }[] = [
+export const FAQS: { q: string; open?: boolean; strip?: boolean; answer: Seg[][] }[] = [
+  {
+    q: "Konsultasi bayar nggak?",
+    open: true,
+    answer: [["Nggak, gratis. Tanya-tanya, konsultasi, sampai lihat prototype semuanya gratis dan kamu nggak wajib lanjut. Baru bayar DP kalau udah deal."]],
+  },
   {
     q: "Berapa biayanya?",
-    open: true,
     answer: [
       [
         "Website mulai Rp190rb, aplikasi kasir mulai Rp1,5jt, dashboard AI mulai Rp2,9jt — tergantung besar kecilnya kebutuhan. Gratis biaya server 6 bulan pertama dan gratis domain selamanya. ",
@@ -110,11 +116,9 @@ export const FAQS: { q: string; open?: boolean; answer: Seg[][] }[] = [
   },
   {
     q: "Bayarnya gimana?",
+    strip: true,
     answer: [
-      [
-        { nb: "Prototype-nya" },
-        " gratis. Kalau cocok, pembayarannya 3 tahap: DP 30% waktu deal, 40% di tengah pengerjaan, dan 30% waktu serah terima.",
-      ],
+      ["Konsultasi dan prototype gratis. Kalau cocok, cukup DP 10% buat persiapan pengerjaan. Sisanya kamu bayar setelah aplikasinya kepake dan sesuai. Kalau nggak sesuai sama yang disepakati, kamu nggak perlu bayar sisanya."],
     ],
   },
   {
@@ -138,6 +142,12 @@ export const FAQS: { q: string; open?: boolean; answer: Seg[][] }[] = [
     answer: [
       ["Ada, 3 bulan setelah serah terima. Selama itu, error atau fitur yang nggak jalan kami benerin gratis, aplikasinya kami jaga tetap online, kamu bebas tanya cara pakai lewat WhatsApp, dan penyesuaian kecil (misalnya teks, tampilan struk, atau kolom laporan) juga gratis."],
       ["Fitur baru di luar kesepakatan dihitung terpisah."],
+    ],
+  },
+  {
+    q: "Bisa dihubungi kapan aja?",
+    answer: [
+      [`Bisa. WhatsApp kami aktif 24/7, termasuk malam dan hari libur. Di jam kerja (${WORK_HOURS}) biasanya cepat dibalas. Di luar jam itu balasannya bisa beberapa jam, tergantung kondisi.`],
     ],
   },
 ];

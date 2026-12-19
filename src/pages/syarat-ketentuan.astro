@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import WaCta from "../components/WaCta.astro";
-import { EMAIL, whatsappUrl } from "../data/contact";
+import { EMAIL, WORK_HOURS, whatsappUrl } from "../data/contact";
 
 const wa = whatsappUrl(
   "Halo kak, saya mau tanya soal syarat dan ketentuan.",
@@ -11,17 +11,18 @@ const wa = whatsappUrl(
 
 <Base
   title="Syarat & Ketentuan — decoz"
-  description="Syarat & ketentuan pengerjaan website dan aplikasi di Decoz: prototype gratis, harga, pembayaran, revisi, server, dan serah terima."
+  description="Syarat & ketentuan pengerjaan website dan aplikasi di Decoz: konsultasi dan prototype gratis, DP 10%, pelunasan setelah uji coba, revisi, server, dan serah terima."
 >
   <article class="terms">
     <header>
       <h1>Syarat &amp; Ketentuan</h1>
-      <p class="updated">Terakhir diperbarui: 26 November 2026</p>
+      <p class="updated">Terakhir diperbarui: 16 Desember 2026</p>
     </header>
 
+    {/* ids are stable anchors, not visible numbers */}
     <section aria-labelledby="t1">
-      <h2 id="t1"><span class="n">1</span>Prototype gratis</h2>
-      <p>Sebelum deal dan DP, kami bikinin prototype dulu supaya kamu bisa lihat dan coba tampilannya. Gratis, dan kamu nggak wajib lanjut.</p>
+      <h2 id="t1"><span class="n">1</span>Konsultasi &amp; prototype gratis</h2>
+      <p>Tanya-tanya dan konsultasi soal kebutuhanmu gratis. Sebelum deal dan DP, kami bikinin prototype dulu supaya kamu bisa lihat dan coba tampilannya, juga gratis. Kamu nggak wajib lanjut.</p>
     </section>
 
     <section aria-labelledby="t2">
@@ -38,12 +39,12 @@ const wa = whatsappUrl(
 
     <section aria-labelledby="t3">
       <h2 id="t3"><span class="n">3</span>Pembayaran</h2>
-      <p>Pembayaran dibagi 3 tahap:</p>
-      <ul>
-        <li>DP 30% waktu deal</li>
-        <li>40% di tengah pengerjaan</li>
-        <li>30% waktu serah terima</li>
-      </ul>
+      <ol>
+        <li>DP 10% dari harga yang disepakati, waktu deal. DP dipakai buat persiapan pengerjaan dan tidak dikembalikan.</li>
+        <li>Pelunasan setelah aplikasinya kamu pakai di tahap uji coba bareng dan sudah sesuai dengan prototype dan proposal yang disepakati.</li>
+        <li>Kalau hasilnya tidak sesuai dengan yang disepakati, kamu tidak perlu membayar sisanya.</li>
+        <li>Selama uji coba, aplikasi berjalan di server kami. Akun admin dan serah terima diberikan setelah pelunasan.</li>
+      </ol>
     </section>
 
     <section aria-labelledby="t4">
@@ -77,11 +78,16 @@ const wa = whatsappUrl(
 
     <section aria-labelledby="t9">
       <h2 id="t9"><span class="n">9</span>Pembatalan &amp; pengembalian dana</h2>
-      <p>Kalau mau batal, kabari kami lewat WhatsApp. Aturan pengembalian dana untuk tiap project dibahas dan disepakati sebelum DP.</p>
+      <p>Kalau mau batal, kabari kami lewat WhatsApp. Kalau batal sebelum serah terima, DP tidak dikembalikan dan sisanya tidak ditagih.</p>
+    </section>
+
+    <section aria-labelledby="t-jam">
+      <h2 id="t-jam"><span class="n">10</span>Jam respons</h2>
+      <p>WhatsApp kami aktif 24/7. Di jam kerja ({WORK_HOURS}) pesan biasanya cepat dibalas. Di luar jam kerja balasannya bisa beberapa jam, tergantung kondisi.</p>
     </section>
 
     <section aria-labelledby="t10">
-      <h2 id="t10"><span class="n">10</span>Kontak</h2>
+      <h2 id="t10"><span class="n">11</span>Kontak</h2>
       <p>Pertanyaan soal syarat ini? Chat lewat <a href={wa} target="_blank" rel="noopener noreferrer">WhatsApp</a> atau email ke <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
     </section>
 
@@ -127,7 +133,8 @@ const wa = whatsappUrl(
     font-variant-numeric: tabular-nums;
   }
   p,
-  ul {
+  ul,
+  ol {
     color: var(--ink-2);
   }
   p + p,
@@ -135,7 +142,8 @@ const wa = whatsappUrl(
   ul + p {
     margin-top: 10px;
   }
-  ul {
+  ul,
+  ol {
     padding-left: 1.25rem;
     display: grid;
     gap: 6px;

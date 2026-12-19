@@ -1,0 +1,124 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+import { PHOTOS } from "../../data/about";
+import { works } from "../../data/works";
+
+// shortcut: dev shows placeholders for missing photos; production renders only the photos that exist in
+// public/images/kenalan/ (and nothing at all without the portrait). Remove the dev placeholders once all 10 exist.
+const all = PHOTOS.map((p, i) => ({
+  ...p,
+  n: i + 1,
+  exists: fs.existsSync(path.join(process.cwd(), "public", p.src)),
+}));
+const photos = import.meta.env.DEV ? all : all.filter((p) => p.exists);
+const show = import.meta.env.DEV || all[0].exists;
+const portrait = photos[0];
+const thumbs = photos.slice(1, 4);
+const more = photos.length - 4;
+---
+
+{show && <section class="j-sec kenalan" id="kenalan" aria-labelledby="h-kenalan">
+  <div class="j-wrap k-grid">
+    <div class="k-text">
+      <h2 id="h-kenalan" data-magic>Kenalan sama yang <span data-mark="underline">ngerjain</span></h2>
+      <p class="k-body" data-reveal style="--i:1">Halo, aku Ozi. Aku yang ngobrol sama kamu dari chat pertama, bikin prototype-nya, sampai aplikasimu jalan dan dipakai. Udah 4+ tahun jadi Product Engineer: bikin sistem buat laundry, distributor, toko voucher, sampai proyek instansi pemerintah. Tinggal di Semarang, ngerjain project buat klien dari mana aja. Kalau project-nya besar, aku ajak tim yang biasa kerja bareng, tapi ngobrolnya tetap sama aku.</p>
+      <ul class="k-facts" data-reveal style="--i:2">
+        <li>4+ tahun</li>
+        <li>{works.length} project</li>
+        <li>Semarang</li>
+      </ul>
+    </div>
+
+    <div class="k-gallery">
+      <p class="hnote k-note" data-note data-reveal style="--i:1">
+        yang bales chat kamu, ya aku
+        <svg class="hpen" width="44" height="30" viewBox="0 0 44 30" aria-hidden="true"><path pathLength="1" d="M4 6C18 4 32 12 38 24"></path><path pathLength="1" d="M26 24l12 2 1-12"></path></svg>
+      </p>
+      <div class="k-pw" data-reveal style="--i:2">
+      <button type="button" class="ph k-portrait" data-open="0" aria-label={`Lihat semua foto, mulai dari: ${portrait.alt}`}>
+        {portrait.exists ? <img src={portrait.src} alt={portrait.alt} width="800" height="1000" loading="lazy" decoding="async" /> : <span>Foto 1</span>}
+      </button>
+      </div>
+      <div class="k-strip" data-reveal style="--i:3">
+        {thumbs.map((p, i) => (
+          <button type="button" class="ph k-thumb" data-open={i + 1} aria-label={`Lihat foto ${p.n}: ${p.alt}`}>
+            {p.exists ? <img src={p.src} alt={p.alt} width="320" height="320" loading="lazy" decoding="async" /> : <span>Foto {p.n}</span>}
+          </button>
+        ))}
+        {more > 0 && <button type="button" class="ph k-thumb k-more" data-open="4" aria-label={`Lihat semua ${photos.length} foto`}>+{more} · lihat semua ({photos.length})</button>}
+      </div>
+    </div>
+  </div>
+
+  <dialog class="k-box" id="kBox" aria-label="Foto Ozi">
+    <button type="button" class="k-close" id="kClose">Tutup</button>
+    <ul class="k-all">
+      {photos.map((p, i) => (
+        <li id={`k-p-${i}`}>
+          {p.exists ? <img src={p.src} alt={p.alt} width="800" height="1000" loading="lazy" decoding="async" /> : <span class="ph k-ph"><span>Foto {p.n}</span></span>}
+        </li>
+      ))}
+    </ul>
+  </dialog>
+</section>}
+
+<style>
+  .k-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .k-body { margin-top: 24px; color: var(--ink-2); max-width: 52ch; }
+  .k-facts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; padding: 0; list-style: none; }
+  .k-facts li { padding: 4px 16px; border: 1px solid var(--line); border-radius: var(--r-pill); background: var(--surface); font-size: 15px; font-weight: 600; }
+
+  .k-gallery { display: grid; gap: 12px; }
+  .k-note { justify-self: end; font-size: clamp(22px, 2vw, 26px); align-items: center; }
+  .k-note svg { width: 36px; height: 24px; }
+  .ph { display: grid; place-items: center; padding: 0; overflow: hidden; background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r-card); color: var(--ink-3); font: 500 14px/1.3 var(--font); cursor: pointer; transition: border-color 0.2s, transform 0.2s var(--ease-out); }
+  button.ph:hover { border-color: var(--ink-3); transform: translateY(-2px); }
+  .ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .k-portrait { aspect-ratio: 4 / 5; width: 100%; }
+  .k-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .k-thumb { aspect-ratio: 1; width: 100%; }
+  .k-more { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-dark); font-weight: 700; padding: 6px; text-align: center; }
+
+  .k-box { width: min(1000px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--bg); color: var(--ink); overflow: auto; overscroll-behavior: contain; opacity: 0; transform: scale(0.97); transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out), overlay 0.2s allow-discrete, display 0.2s allow-discrete; }
+  .k-box[open] { opacity: 1; transform: none; }
+  @starting-style { .k-box[open] { opacity: 0; transform: scale(0.97); } }
+  .k-box::backdrop { background: rgb(23 21 15 / 0.6); }
+  .k-close { position: sticky; top: 12px; z-index: 1; float: right; margin: 12px 12px 0 0; min-height: 44px; padding: 0 20px; border: 1.5px solid var(--ink); border-radius: 6px; background: var(--ink); color: var(--bg); font: 600 16px/1 var(--font); cursor: pointer; }
+  .k-close:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+  .k-all { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 12px; padding: 12px; margin: 0; list-style: none; clear: both; }
+  .k-all li { scroll-margin: 72px; }
+  .k-all img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-card); }
+  .k-ph { aspect-ratio: 4 / 5; cursor: default; }
+
+  @media (max-width: 899px) {
+    .k-grid { grid-template-columns: 1fr; }
+    .k-gallery { display: contents; }
+    .k-pw { order: -2; }
+    .k-note { order: -1; justify-self: start; margin-top: -4px; }
+    .k-note svg { order: -1; transform: scaleY(-1); }
+    .k-text { order: 0; }
+    .k-strip { order: 1; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--j-gutter); scrollbar-width: none; margin: 0 calc(var(--j-gutter) * -1); padding: 0 var(--j-gutter); }
+    .k-thumb { flex: none; width: 112px; scroll-snap-align: start; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .k-box, .ph { transition: none; }
+  }
+</style>
+
+<script>
+  const box = document.querySelector<HTMLDialogElement>("#kBox")!;
+  let opener: HTMLElement | null = null;
+
+  document.querySelectorAll<HTMLElement>(".kenalan [data-open]").forEach((b) =>
+    b.addEventListener("click", () => {
+      opener = b;
+      box.showModal();
+      document.getElementById(`k-p-${b.dataset.open}`)?.scrollIntoView({ block: "center" });
+    }),
+  );
+  document.querySelector("#kClose")!.addEventListener("click", () => box.close());
+  // click on the backdrop (the dialog element itself) closes too
+  box.addEventListener("click", (e) => e.target === box && box.close());
+  box.addEventListener("close", () => opener?.focus());
+</script>

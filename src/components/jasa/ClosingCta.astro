@@ -1,12 +1,15 @@
 ---
 import WaCta from "../WaCta.astro";
-import { EMAIL } from "../../data/contact";
+import { EMAIL, WORK_HOURS } from "../../data/contact";
 ---
 
 <section class="cta" id="kontak" aria-labelledby="h-cta">
   <img class="illus robot" src="/images/illus/robot.svg" alt="" width="173" height="230" loading="lazy" decoding="async" />
   <div class="j-wrap cta-grid">
-    <h2 id="h-cta" data-magic>Ceritain usahamu. <span class="j-nb">Prototype-nya</span> <span data-mark="circle">gratis</span>.</h2>
+    <div class="head">
+      <h2 id="h-cta" data-magic>Ceritain usahamu. <span class="j-nb">Prototype-nya</span> <span data-mark="circle">gratis</span>.</h2>
+      <p class="free" data-reveal>Tanya-tanya &amp; konsultasi gratis, nggak wajib lanjut.</p>
+    </div>
     <div class="act" data-reveal>
       <p class="hnote" data-note>
         nggak perlu paham teknis, cukup cerita
@@ -20,6 +23,10 @@ import { EMAIL } from "../../data/contact";
         prefill="Halo kak, saya mau tanya soal bikin aplikasi atau website buat usaha saya."
       />
       <p class="sub">Kamu ngobrol langsung sama tim yang ngerjain, tanpa perantara.</p>
+      <p class="hours">
+        <svg class="j-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+        <span>Online 24/7 · jam kerja {WORK_HOURS}, di luar itu balasan bisa beberapa jam</span>
+      </p>
       <p class="mail">Atau lewat email: <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
     </div>
   </div>
@@ -36,6 +43,9 @@ import { EMAIL } from "../../data/contact";
   .act { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
   .cta .hnote { color: var(--j-note-on-accent); font-size: clamp(26px, 2.6vw, 34px); flex-direction: column; align-items: flex-start; max-width: 17ch; }
   .cta .hnote svg { margin-left: 24px; }
+  .free { margin-top: 20px; font-size: 20px; font-weight: 600; color: #fff; max-width: 34ch; }
+  .hours { display: flex; gap: 10px; align-items: flex-start; font-size: 16px; color: #fff4ee; max-width: 40ch; }
+  .hours svg { width: 20px; height: 20px; margin-top: 3px; }
   .sub { font-size: 19px; color: #fff4ee; max-width: 34ch; }
   .mail { font-size: 17px; color: #fff4ee; }
   .mail a { color: #fff; font-weight: 600; text-underline-offset: 4px; }
