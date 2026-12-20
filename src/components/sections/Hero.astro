@@ -72,7 +72,7 @@ const picSizes = (p: { phone?: boolean }) =>
           aria-label="Alur kerja: chat, prototype, DP, jadi"
           data-draw
         >
-          <li class="st s-chat"><b>1</b>Chat</li>
+          <li class="st s-chat"><b>1</b> Chat</li>
           <li class="arr" aria-hidden="true">
             <svg viewBox="0 0 18 10"
               ><path d="M1 6 C5 3 9 8 16 5 M12 2 L16 5 L12 8"></path></svg
@@ -93,13 +93,13 @@ const picSizes = (p: { phone?: boolean }) =>
               ><path d="M1 5 C5 8 9 2 16 5 M12 2 L16 5 L12 8"></path></svg
             >
           </li>
-          <li class="st s-dp"><b>3</b>DP</li>
+          <li class="st s-dp"><b>3</b> DP</li>
           <li class="arr" aria-hidden="true">
             <svg viewBox="0 0 18 10"
               ><path d="M1 6 C5 3 9 8 16 5 M12 2 L16 5 L12 8"></path></svg
             >
           </li>
-          <li class="st s-done"><b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg></b>Jadi</li>
+          <li class="st s-done"><b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg></b> Jadi</li>
         </ol>
 
         <div class="proof">
@@ -205,8 +205,18 @@ const picSizes = (p: { phone?: boolean }) =>
   <aside class="bonus" aria-labelledby="bonus-lab">
     <p class="lab" id="bonus-lab">Bonus tiap project</p>
     <ul role="list">
-      <li>Server gratis 6 bulan pertama</li>
-      <li>Subdomain gratis selamanya</li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg>
+        <span><b>Prototype gratis</b> Lihat dan coba dulu aplikasinya sebelum bayar apa pun</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"></rect><rect x="3" y="14" width="18" height="6" rx="1.5"></rect><path d="M7 7h.01M7 17h.01"></path></svg>
+        <span><b>Server gratis 6 bulan</b> Aplikasimu langsung online, tanpa sewa server</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg>
+        <span><b>Subdomain gratis selamanya</b> <span class="url">namausahamu.decoz.top</span></span>
+      </li>
     </ul>
     <a class="tnc" href="/syarat-ketentuan#t6">*S&amp;K berlaku</a>
   </aside>
@@ -754,19 +764,48 @@ const picSizes = (p: { phone?: boolean }) =>
     background: var(--accent);
   }
   .bonus ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2px 28px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
     padding: 0;
     margin: 0;
     list-style: none;
+    flex: 1 1 100%;
+    order: 2;
   }
   .bonus li {
-    font-weight: 600;
-    color: var(--ink);
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 12px 14px;
+    background: var(--wa-soft);
+    border: 1px solid var(--wa-line);
+    border-radius: var(--r-card);
+    color: var(--ink-2);
+    font-size: var(--fs-small);
+    line-height: 1.4;
+  }
+  .bonus li svg {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: var(--wa-head);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .bonus li b {
+    display: block;
+    color: var(--wa-head);
+    font-weight: 700;
+  }
+  .bonus li .url {
+    overflow-wrap: anywhere;
   }
   .bonus .tnc {
     margin-left: auto;
+    order: 1;
     padding: 2px 0;
     color: var(--accent-dark);
     font-weight: 600;
@@ -781,15 +820,17 @@ const picSizes = (p: { phone?: boolean }) =>
     outline-offset: 3px;
     border-radius: 4px;
   }
-  @media (max-width: 719px) {
+  @media (max-width: 859px) {
     .bonus {
       flex-direction: column;
       align-items: flex-start;
     }
     .bonus ul {
-      flex-direction: column;
+      grid-template-columns: 1fr;
+      width: 100%;
     }
     .bonus .tnc {
+      order: 3;
       margin-left: 0;
       padding-block: 10px;
     }

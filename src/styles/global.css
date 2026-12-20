@@ -22,7 +22,7 @@
   --amber: #7d5200;
   --amber-soft: #f8eed2;
   --amber-line: #d9bd7a;
-  --amber-mark: #e8a33d; /* pen marks on dark bands */
+  --amber-mark: #e8a33d; /* pen marks on dark bands; also the testimonial highlighter on light blush cards */
   --teal-band: #2e6470; /* full-bleed comparison band */
   --hatch: repeating-linear-gradient(45deg, rgb(255 255 255 / 0.08) 0 1px, transparent 1px 4px); /* thin diagonal lines over --teal-band */
   --blush: #edd3c4; /* testimonial quote cards */

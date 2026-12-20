@@ -5,7 +5,7 @@ import { PHOTOS } from "../../data/about";
 import { works } from "../../data/works";
 
 // shortcut: dev shows placeholders for missing photos; production renders only the photos that exist in
-// public/images/kenalan/ (and nothing at all without the portrait). Remove the dev placeholders once all 10 exist.
+// public/images/kenalan/ (and nothing at all without the portrait). Remove the dev placeholders once every photo listed in PHOTOS exists.
 const all = PHOTOS.map((p, i) => ({
   ...p,
   n: i + 1,
