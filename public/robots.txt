@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /wa/
 
-Sitemap: https://decoz.top/sitemap.xml
+Sitemap: https://decoz.id/sitemap.xml

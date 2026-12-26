@@ -7,7 +7,7 @@ Static `dist/` plus a Pages Function (`functions/wa/[loc].ts`) that counts Whats
 - Build command: `npm run build`
 - Build output directory: `dist`
 - Node version: read from `.nvmrc` (24). If needed, set env var `NODE_VERSION=24`.
-- Custom domain: add `decoz.top` under Custom domains.
+- Custom domains: add `decoz.id` and `www.decoz.id` under Custom domains.
 - `wrangler.toml` (repo root) is the source of config, including the Analytics Engine binding.
 
 ## Page views
