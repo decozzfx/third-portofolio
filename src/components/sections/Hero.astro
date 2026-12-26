@@ -201,25 +201,6 @@ const picSizes = (p: { phone?: boolean }) =>
       </div>
     </div>
   </div>
-
-  <aside class="bonus" aria-labelledby="bonus-lab">
-    <p class="lab" id="bonus-lab">Bonus tiap project</p>
-    <ul role="list">
-      <li>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg>
-        <span><b>Prototype gratis</b> Lihat dan coba dulu aplikasinya sebelum bayar apa pun</span>
-      </li>
-      <li>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"></rect><rect x="3" y="14" width="18" height="6" rx="1.5"></rect><path d="M7 7h.01M7 17h.01"></path></svg>
-        <span><b>Server gratis 6 bulan</b> Aplikasimu langsung online, tanpa sewa server</span>
-      </li>
-      <li>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg>
-        <span><b>Subdomain gratis selamanya</b> <span class="url">namausahamu.decoz.id</span></span>
-      </li>
-    </ul>
-    <a class="tnc" href="/syarat-ketentuan#t6">*S&amp;K berlaku</a>
-  </aside>
 </section>
 
 <section class="trusted" aria-labelledby="trusted-lab" data-reveal>
@@ -734,112 +715,6 @@ const picSizes = (p: { phone?: boolean }) =>
     filter: blur(4px) saturate(0.7);
   }
 
-  /* bonus ribbon: last child of the hero, sits right above the partner strip */
-  .bonus {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 28px;
-    padding: 14px var(--pad);
-    border-top: 1px solid var(--line);
-    font-size: var(--fs-small);
-    color: var(--ink-2);
-  }
-  .bonus .lab {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--ink-2);
-    white-space: nowrap;
-  }
-  .bonus .lab::before {
-    content: "";
-    width: 28px;
-    height: 2px;
-    border-radius: 2px;
-    background: var(--accent);
-  }
-  .bonus ul {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-    padding: 0;
-    margin: 0;
-    list-style: none;
-    flex: 1 1 100%;
-    order: 2;
-  }
-  .bonus li {
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
-    padding: 12px 14px;
-    background: var(--wa-soft);
-    border: 1px solid var(--wa-line);
-    border-radius: var(--r-card);
-    color: var(--ink-2);
-    font-size: var(--fs-small);
-    line-height: 1.4;
-  }
-  .bonus li svg {
-    flex: none;
-    width: 24px;
-    height: 24px;
-    fill: none;
-    stroke: var(--wa-head);
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  .bonus li b {
-    display: block;
-    color: var(--wa-head);
-    font-weight: 700;
-  }
-  .bonus li .url {
-    overflow-wrap: anywhere;
-  }
-  .bonus .tnc {
-    margin-left: auto;
-    order: 1;
-    padding: 2px 0;
-    color: var(--accent-dark);
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  .bonus .tnc:hover {
-    color: var(--ink);
-  }
-  .bonus .tnc:focus-visible {
-    outline: 3px solid var(--accent);
-    outline-offset: 3px;
-    border-radius: 4px;
-  }
-  @media (max-width: 859px) {
-    .bonus {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-    .bonus ul {
-      grid-template-columns: 1fr;
-      width: 100%;
-    }
-    .bonus .tnc {
-      order: 3;
-      margin-left: 0;
-      padding-block: 10px;
-    }
-  }
-  @media print {
-    .bonus {
-      display: none;
-    }
-  }
 
   /* credential band: names only (no logos), set as wordmarks */
   .trusted {
