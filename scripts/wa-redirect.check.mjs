@@ -5,7 +5,7 @@ import { onRequestGet } from "../functions/wa/[loc].ts";
 
 const call = (loc, qs = "", env = {}, referer) =>
   onRequestGet({
-    request: new Request(`https://decoz.top/wa/${loc}${qs}`, {
+    request: new Request(`https://decoz.id/wa/${loc}${qs}`, {
       headers: referer ? { referer } : {},
     }),
     params: { loc },
@@ -15,7 +15,7 @@ const call = (loc, qs = "", env = {}, referer) =>
 const points = [];
 const env = { WA_CLICKS: { writeDataPoint: (p) => points.push(p) } };
 
-let r = call("hero", "?text=Halo%20kak%20%26%20hi", env, "https://decoz.top/works/x?secret=1");
+let r = call("hero", "?text=Halo%20kak%20%26%20hi", env, "https://decoz.id/works/x?secret=1");
 assert.equal(r.status, 302);
 assert.equal(r.headers.get("cache-control"), "no-store");
 const loc = new URL(r.headers.get("location"));
