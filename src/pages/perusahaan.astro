@@ -89,10 +89,7 @@ const works = hasilWorks.slice(0, 4).map(({ slug, title, type }) => ({
       <h2 id="services">Layanan</h2>
       <ul class="services">
         {SERVICES.map((s) => (
-          <li>
-            <h3>{s.title}</h3>
-            <p>{s.items[0]}</p>
-          </li>
+          <li>{s.title}</li>
         ))}
       </ul>
     </section>
@@ -169,7 +166,6 @@ const works = hasilWorks.slice(0, 4).map(({ slug, title, type }) => ({
     padding-bottom: 0;
   }
   dt,
-  .services p,
   .works p {
     color: var(--ink-2);
   }
@@ -192,7 +188,8 @@ const works = hasilWorks.slice(0, 4).map(({ slug, title, type }) => ({
   }
   .services {
     display: grid;
-    gap: 20px;
+    gap: 8px;
+    font-weight: 600;
   }
   .works {
     display: grid;
