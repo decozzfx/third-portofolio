@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import WaCta from "../components/WaCta.astro";
-import { EMAIL, WORK_HOURS, whatsappUrl } from "../data/contact";
+import { COMPANY, EMAIL, WORK_HOURS, whatsappUrl } from "../data/contact";
 
 const wa = whatsappUrl(
   "Halo kak, saya mau tanya soal syarat dan ketentuan.",
@@ -16,7 +16,8 @@ const wa = whatsappUrl(
   <article class="terms">
     <header>
       <h1>Syarat &amp; Ketentuan</h1>
-      <p class="updated">Terakhir diperbarui: 16 Desember 2026</p>
+      <p class="updated">Terakhir diperbarui: 30 Desember 2026</p>
+      <p class="intro">Decoz adalah merek dari <a href="/perusahaan">{COMPANY.legalName}</a>.</p>
     </header>
 
     {/* ids are stable anchors, not visible numbers */}
@@ -113,6 +114,9 @@ const wa = whatsappUrl(
     margin-top: 12px;
     font-size: var(--fs-small);
     color: var(--ink-3);
+  }
+  header .intro {
+    margin-top: 12px;
   }
   section {
     padding: 28px 0;

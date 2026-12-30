@@ -24,6 +24,7 @@ src/
 │   ├── works/index.astro   # works list
 │   ├── works/[slug].astro  # work detail (getStaticPaths from works data)
 │   ├── cv.astro            # embedded CV PDF
+│   ├── perusahaan.astro    # company profile for verifiers (facts from COMPANY in data/contact.ts)
 │   └── 404.astro
 ├── components/
 │   ├── WaCta.astro         # WhatsApp CTA button (size hero|compact, hand-drawn outline)

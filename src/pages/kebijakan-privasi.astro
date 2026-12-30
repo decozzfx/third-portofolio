@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import WaCta from "../components/WaCta.astro";
-import { EMAIL, whatsappUrl } from "../data/contact";
+import { COMPANY, EMAIL, whatsappUrl } from "../data/contact";
 
 const wa = whatsappUrl(
   "Halo kak, saya mau tanya soal kebijakan privasi.",
@@ -16,13 +16,13 @@ const wa = whatsappUrl(
   <article class="terms">
     <header>
       <h1>Kebijakan Privasi</h1>
-      <p class="updated">Terakhir diperbarui: 27 November 2026</p>
+      <p class="updated">Terakhir diperbarui: 30 Desember 2026</p>
       <p class="intro">Halaman ini menjelaskan data apa yang kami kumpulkan lewat situs ini dan apa yang kami lakukan dengannya. Lihat juga <a href="/syarat-ketentuan">Syarat &amp; Ketentuan</a>.</p>
     </header>
 
     <section aria-labelledby="t1">
       <h2 id="t1"><span class="n">1</span>Siapa kami</h2>
-      <p>Kami adalah Decoz (decoz.id), berbasis di Semarang. Kamu bisa menghubungi kami lewat WhatsApp <span class="nb">+62 823-2278-9429</span> atau email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+      <p>Kami adalah Decoz (decoz.id), merek dari <a href="/perusahaan">{COMPANY.legalName}</a>, berbasis di Semarang. Kamu bisa menghubungi kami lewat WhatsApp <span class="nb">+62 823-2278-9429</span> atau email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
     </section>
 
     <section aria-labelledby="t2">

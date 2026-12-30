@@ -3,7 +3,7 @@ import "@fontsource-variable/plus-jakarta-sans";
 import "@fontsource/instrument-serif/400-italic.css";
 import "../styles/global.css";
 import sansUrl from "@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url";
-import { EMAIL, LINKEDIN_URL, whatsappUrl } from "../data/contact";
+import { COMPANY, EMAIL, LINKEDIN_URL, whatsappUrl } from "../data/contact";
 import WaCta from "../components/WaCta.astro";
 import WaWidget from "../components/WaWidget.astro";
 
@@ -26,11 +26,13 @@ const path = Astro.url.pathname.replace(/(\/index)?\.html$/, "").replace(/(.)\/$
 const canonical = Astro.site && path !== "/404" ? new URL(path, Astro.site) : undefined;
 const ogImage = Astro.site ? new URL(image, Astro.site) : undefined;
 const wa = whatsappUrl(undefined, "footer");
+const ORG_ID = "https://decoz.id/#organization";
 const jsonLd =
   path === "/"
     ? {
         "@context": "https://schema.org",
         "@type": "ProfessionalService",
+        "@id": ORG_ID,
         name: "Decoz",
         url: "https://decoz.id",
         description,
@@ -45,7 +47,26 @@ const jsonLd =
         },
         sameAs: [LINKEDIN_URL],
       }
-    : undefined;
+    : path === "/perusahaan"
+      ? {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "@id": ORG_ID,
+          name: COMPANY.brand,
+          legalName: COMPANY.legalName,
+          url: "https://decoz.id",
+          telephone: COMPANY.phoneE164,
+          email: COMPANY.email,
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: COMPANY.address.street,
+            addressLocality: COMPANY.address.locality,
+            addressRegion: COMPANY.address.region,
+            postalCode: COMPANY.address.postalCode,
+            addressCountry: "ID",
+          },
+        }
+      : undefined;
 ---
 
 <!doctype html>
@@ -127,7 +148,7 @@ const jsonLd =
     </main>
 
     <footer class="site-footer">
-      <span>© {new Date().getFullYear()} decoz</span>
+      <span>© {new Date().getFullYear()} decoz · <a href="/perusahaan">{COMPANY.legalName}</a></span>
       <nav aria-label="Kontak">
         <a
           href={wa}

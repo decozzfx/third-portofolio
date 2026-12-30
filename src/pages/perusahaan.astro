@@ -1,0 +1,228 @@
+---
+import Base from "../layouts/Base.astro";
+import { COMPANY, COMPANY_ADDRESS } from "../data/contact";
+import { SERVICES } from "../data/jasa";
+import { hasilWorks } from "../data/hasil-kerja";
+import { getWorkBySlug } from "../data/works";
+
+const works = hasilWorks.slice(0, 4).map(({ slug, title, type }) => ({
+  slug,
+  title,
+  type,
+  image: getWorkBySlug(slug)?.images[0],
+}));
+---
+
+<Base
+  title={`Profil Perusahaan ${COMPANY.legalName} — ${COMPANY.brand}`}
+  description={`${COMPANY.legalName} adalah perusahaan di balik ${COMPANY.brand}, jasa pembuatan website, aplikasi kasir, dan dashboard. Lihat data pendaftaran, alamat, dan kontak resminya.`}
+>
+  <article class="company wrap">
+    <header>
+      <h1>{COMPANY.legalName}</h1>
+      <p class="lead">
+        {COMPANY.brand} adalah merek dari {COMPANY.legalName},{" "}
+        {COMPANY.legalForm.toLowerCase()} yang terdaftar di {COMPANY.registrar}.
+        Kami membuat website, aplikasi kasir, dan dashboard untuk usaha.
+      </p>
+    </header>
+
+    <section aria-labelledby="data">
+      <h2 id="data">Data perusahaan</h2>
+      <dl>
+        <div>
+          <dt>Nama resmi</dt>
+          <dd>{COMPANY.legalName}</dd>
+        </div>
+        <div>
+          <dt>Bentuk badan usaha</dt>
+          <dd>{COMPANY.legalForm}</dd>
+        </div>
+        <div>
+          <dt>Merek</dt>
+          <dd>{COMPANY.brand}</dd>
+        </div>
+        <div>
+          <dt>Nomor pendaftaran</dt>
+          <dd>{COMPANY.registrationNumber}</dd>
+        </div>
+        <div>
+          <dt>Tanggal terdaftar</dt>
+          <dd>{COMPANY.registeredDate}</dd>
+        </div>
+        <div>
+          <dt>Terdaftar di</dt>
+          <dd>{COMPANY.registrar}</dd>
+        </div>
+        <div>
+          <dt>Bidang usaha</dt>
+          <dd>
+            KBLI {COMPANY.kbli.code}, {COMPANY.kbli.title}
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="contact">
+      <h2 id="contact">Alamat dan kontak</h2>
+      <dl>
+        <div>
+          <dt>Alamat</dt>
+          <dd>{COMPANY_ADDRESS}</dd>
+        </div>
+        <div>
+          <dt>Telepon</dt>
+          <dd>
+            <a href={`tel:${COMPANY.phoneE164}`}>{COMPANY.phoneDisplay}</a>
+          </dd>
+        </div>
+        <div>
+          <dt>Email</dt>
+          <dd>
+            <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="services">
+      <h2 id="services">Layanan</h2>
+      <ul class="services">
+        {SERVICES.map((s) => (
+          <li>{s.title}</li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="works">
+      <h2 id="works">Beberapa karya kami</h2>
+      <div>
+        <ul class="works">
+          {works.map((w) => (
+            <li>
+              <a href={`/works/${w.slug}`}>
+                {w.image && <img src={w.image} alt="" loading="lazy" />}
+                <h3>{w.title}</h3>
+                <p>{w.type}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a class="link" href="/works">
+          Lihat semua karya
+        </a>
+      </div>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .company {
+    padding-top: clamp(40px, 6vw, 88px);
+    padding-bottom: clamp(56px, 8vw, 112px);
+    font-size: 1.0625rem;
+  }
+  header {
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--ink);
+  }
+  .lead {
+    margin-top: 16px;
+    font-size: var(--fs-sub);
+    color: var(--ink-2);
+  }
+  section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  section > * {
+    min-width: 0;
+  }
+  h2 {
+    font-size: 1.375rem;
+  }
+  h3 {
+    font-size: 1.125rem;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+  dl > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+  }
+  dl > div:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+  dl > div:last-child {
+    padding-bottom: 0;
+  }
+  dt,
+  .works p {
+    color: var(--ink-2);
+  }
+  dd {
+    color: var(--ink);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  dd a {
+    display: inline-block;
+    /* tall tap target; stacked rows keep the focus ring off the dt above */
+    padding-block: 10px;
+    margin-bottom: -10px;
+    outline-offset: 0;
+    text-underline-offset: 4px;
+  }
+  dd a:hover,
+  .works a:hover h3 {
+    color: var(--accent);
+  }
+  .services {
+    display: grid;
+    gap: 8px;
+    font-weight: 600;
+  }
+  .works {
+    display: grid;
+    gap: 24px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    margin-bottom: 16px;
+  }
+  .works a {
+    display: block;
+    text-decoration: none;
+  }
+  img {
+    aspect-ratio: 16 / 10;
+    width: 100%;
+    object-fit: cover;
+    object-position: top;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    margin-bottom: 12px;
+  }
+
+  @media (min-width: 900px) {
+    section {
+      grid-template-columns: 16rem minmax(0, 1fr);
+      gap: 48px;
+    }
+    dl > div {
+      grid-template-columns: 14rem minmax(0, 1fr);
+      gap: 24px;
+    }
+    dd a {
+      margin-top: -10px;
+    }
+  }
+</style>
