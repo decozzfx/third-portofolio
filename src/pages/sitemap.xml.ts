@@ -4,6 +4,7 @@ import { works } from "../data/works";
 // build.format "file": routes are served without a trailing slash.
 const paths = [
   "/",
+  "/perusahaan",
   "/syarat-ketentuan",
   "/kebijakan-privasi",
   "/works",

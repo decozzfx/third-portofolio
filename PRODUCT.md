@@ -55,7 +55,7 @@ Primary contact: WhatsApp `6282322789429`. Secondary: email decozzfx@gmail.com. 
 
 ## Brand Commitments
 
-- Names: brand "Decoz" with tagline "Solusi digital untuk usaha" (future legal entity name, if any: "Decoz Solusi Digital"), WhatsApp persona "Tim Decoz"; founder "Moch Fathurrozi" / "Ozi" (never "Fathur") appears on /cv and, by name ("Ozi"), in the Kenalan section of the landing page (owner, 2026-12-16); wordmark "decoz".
+- Names: brand "Decoz" with tagline "Solusi digital untuk usaha" (legal entity: PT Decoz Korpo Digital, perseroan perorangan; facts in `COMPANY` in `src/data/contact.ts`), WhatsApp persona "Tim Decoz"; founder "Moch Fathurrozi" / "Ozi" (never "Fathur") appears on /cv and, by name ("Ozi"), in the Kenalan section of the landing page (owner, 2026-12-16); wordmark "decoz".
 - The owner rejected photo-heavy, attraction-heavy portfolio styles (tobiadonadon.com, 2026-11-26): "kurang menonjolkan hasil, orang Indonesia gak suka". He likes fibery.com's calm warm ground, handwritten annotations, and motion that explains rather than decorates.
 - Motion is allowed only when it explains something (e.g. the chat-to-prototype flow). No shaders, 3D, custom cursors, marquees, or decorative loops — except the owner-requested partner strip (2026-11-27): a slow continuous loop of partner names under the hero, paused on hover, static under reduced motion. Owner-pinned exception (2026-11-26): the hero's app screenshots are an auto-advancing gallery of big cards (floating zero-gravity field was tried and dropped); each card links to its work detail. Owner request (2026-11-27): sections reveal on scroll and section titles get an in-view word rise + hand-drawn pen mark.
 
